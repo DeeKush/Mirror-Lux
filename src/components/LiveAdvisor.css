@@ -150,6 +150,25 @@
   }
 }
 
+@media (max-width: 480px) {
+  .advisor-wrap {
+    right: .6rem;
+    left: .6rem;
+    bottom: calc(5.1rem + env(safe-area-inset-bottom));
+  }
+
+  .advisor-panel {
+    width: 100%;
+    height: min(70vh, 500px);
+    margin-bottom: .6rem;
+  }
+
+  .advisor-fab {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
 /* Dark mode */
 body.theme-dark .advisor-panel {
   background: #1f2128;

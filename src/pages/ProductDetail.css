@@ -589,6 +589,149 @@
   border-radius: var(--radius-md);
 }
 
+/* Dark mode: reviews */
+body.theme-dark .review-form,
+body.theme-dark .review-filters {
+  background: #1f2128;
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+body.theme-dark .review-form label,
+body.theme-dark .review-filters label,
+body.theme-dark .review-card p,
+body.theme-dark .review-right small {
+  color: var(--gray-500);
+}
+
+body.theme-dark .review-form input,
+body.theme-dark .review-form textarea,
+body.theme-dark .review-form select,
+body.theme-dark .review-filters select {
+  background: #141720;
+  color: var(--gray-800);
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+body.theme-dark .review-form input::placeholder,
+body.theme-dark .review-form textarea::placeholder {
+  color: rgba(243, 244, 247, 0.58);
+}
+
+body.theme-dark .review-form input:focus,
+body.theme-dark .review-form textarea:focus,
+body.theme-dark .review-form select:focus,
+body.theme-dark .review-filters select:focus {
+  border-color: #f0a0b5;
+}
+
+body.theme-dark .review-card,
+body.theme-dark .empty-review {
+  background: #1f2128;
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+body.theme-dark .review-photo {
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+body.theme-dark .review-delete-btn {
+  background: #3a2730;
+  border-color: #6b3e4b;
+  color: #ffb9ca;
+}
+
+body.theme-dark .review-delete-btn:hover {
+  background: #482d38;
+  border-color: #8a5160;
+}
+
+body.theme-dark .review-edit-btn {
+  background: #1a1d26;
+  border-color: rgba(255, 255, 255, 0.2);
+  color: var(--gray-800);
+}
+
+body.theme-dark .review-edit-btn:hover {
+  background: #232735;
+  color: #ffc6d3;
+}
+
+/* Dark mode: product detail actions + tabs + sticky bar */
+body.theme-dark .quantity-control {
+  border-color: rgba(255, 255, 255, 0.2);
+  background: #1a1d26;
+}
+
+body.theme-dark .quantity-control button {
+  color: var(--gray-800);
+}
+
+body.theme-dark .quantity-control button:hover {
+  background: #252937;
+}
+
+body.theme-dark .add-to-cart-main {
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+}
+
+body.theme-dark .add-to-cart-main:disabled {
+  opacity: 0.45;
+}
+
+body.theme-dark .wish-action-btn {
+  border-color: rgba(255, 255, 255, 0.2);
+  background: #1a1d26;
+  color: var(--gray-600);
+}
+
+body.theme-dark .wish-action-btn:hover,
+body.theme-dark .wish-action-btn.active {
+  background: #2a1f28;
+  color: #ffc4d3;
+  border-color: #f2a0b7;
+}
+
+body.theme-dark .pd-tabs-section {
+  border-top-color: rgba(255, 255, 255, 0.12);
+}
+
+body.theme-dark .pd-tabs {
+  border-bottom-color: rgba(255, 255, 255, 0.14);
+}
+
+body.theme-dark .pd-tab-content,
+body.theme-dark .ingredient-note-chip span {
+  color: var(--gray-600);
+}
+
+body.theme-dark .ingredient-note-chip {
+  background: #1f2128;
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+body.theme-dark .ingredient-note-chip strong,
+body.theme-dark .review-form h3,
+body.theme-dark .review-card h4 {
+  color: var(--black);
+}
+
+body.theme-dark .review-filters input[type="checkbox"] {
+  accent-color: #f2a0b7;
+}
+
+body.theme-dark .sticky-pdp-bar {
+  background: rgba(20, 23, 32, 0.92);
+  border-top-color: rgba(255, 255, 255, 0.14);
+}
+
+body.theme-dark .sticky-pdp-inner p {
+  color: var(--gray-600);
+}
+
+body.theme-dark .sticky-pdp-inner span {
+  color: var(--black);
+}
+
 .sticky-pdp-bar {
   position: sticky;
   bottom: 0;

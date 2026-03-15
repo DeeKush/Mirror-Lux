@@ -196,6 +196,34 @@
   .footer-bottom-inner { flex-direction: column; text-align: center; }
 }
 
+@media (max-width: 420px) {
+  .footer-top {
+    padding-left: .9rem;
+    padding-right: .9rem;
+  }
+
+  .newsletter-form {
+    flex-direction: column;
+    border-radius: var(--radius-md);
+  }
+
+  .newsletter-form input,
+  .newsletter-form button {
+    width: 100%;
+    border-radius: 0;
+  }
+
+  .newsletter-form button {
+    padding: .7rem 1rem;
+  }
+
+  .payment-icons {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .45rem;
+  }
+}
+
 /* Dark mode */
 body.theme-dark .footer {
   background: #0f1117;
