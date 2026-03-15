@@ -34,7 +34,14 @@ if (hasCoreFirebaseConfig) {
 export const app = appInstance;
 
 // Initialize Firebase Services
-export const googleProvider = new GoogleAuthProvider();
+let googleProviderInstance = null;
+if (app) {
+    googleProviderInstance = new GoogleAuthProvider();
+    googleProviderInstance.addScope('email');
+    googleProviderInstance.addScope('profile');
+    googleProviderInstance.setCustomParameters({ prompt: 'select_account' });
+}
+export const googleProvider = googleProviderInstance;
 export const auth = app ? getAuth(app) : null;
 export const db = app ? getFirestore(app) : null;
 export const storage = app ? getStorage(app) : null;

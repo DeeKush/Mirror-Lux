@@ -60,6 +60,7 @@ export default function Login() {
   const handleLogin = async (e) => {
     e.preventDefault()
     setAuthError('')
+    if (!auth) { setAuthError('Authentication service is unavailable. Please try again later.'); return }
     const errs = validateLogin()
     if (Object.keys(errs).length > 0) { setErrors(errs); return }
     setLoading(true)
@@ -83,6 +84,7 @@ export default function Login() {
   const handleSignup = async (e) => {
     e.preventDefault()
     setAuthError('')
+    if (!auth) { setAuthError('Authentication service is unavailable. Please try again later.'); return }
     const errs = validateSignup()
     if (Object.keys(errs).length > 0) { setErrors(errs); return }
     setLoading(true)
@@ -105,13 +107,17 @@ export default function Login() {
   }
 
   const handleGoogleLogin = async () => {
-    setLoading(true)
     setAuthError('')
+    if (!auth || !googleProvider) {
+      setAuthError('Authentication service is unavailable. Please try again later.')
+      return
+    }
+    setLoading(true)
     try {
       const result = await signInWithPopup(auth, googleProvider)
       const u = result.user
       login({
-        name: u.displayName,
+        name: u.displayName || u.email?.split('@')[0] || 'User',
         email: u.email,
         avatar: u.photoURL,
         uid: u.uid
@@ -119,14 +125,25 @@ export default function Login() {
       navigate('/')
     } catch (err) {
       console.error(err)
-      setAuthError('Google sign in failed')
+      const code = err?.code || ''
+      if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') {
+        // user closed the popup — no error shown
+      } else if (code === 'auth/popup-blocked') {
+        setAuthError('Popup was blocked by your browser. Please allow popups for this site and try again.')
+      } else if (code === 'auth/unauthorized-domain') {
+        setAuthError('This domain is not authorised for Google sign-in. Please contact support.')
+      } else if (code === 'auth/network-request-failed') {
+        setAuthError('Network error. Check your internet connection and try again.')
+      } else {
+        setAuthError('Google sign in failed. Please try again.')
+      }
     } finally {
       setLoading(false)
     }
   }
 
   const setupRecaptcha = () => {
-    if (window.recaptchaVerifier) return
+    if (!auth || window.recaptchaVerifier) return
     window.recaptchaVerifier = new RecaptchaVerifier(auth, 'recaptcha-container', {
       size: 'invisible',
       callback: () => { }
@@ -135,6 +152,7 @@ export default function Login() {
 
   const handleSendOtp = async (e) => {
     e.preventDefault()
+    if (!auth) { setAuthError('Authentication service is unavailable. Please try again later.'); return }
     if (!phone) { setAuthError('Phone number required'); return }
     setLoading(true)
     setAuthError('')
