@@ -15,19 +15,34 @@ const firebaseConfig = {
     measurementId: import.meta.env.VITE_FIREBASE_MEASUREMENT_ID,
 };
 
-// Initialize Firebase App
-export const app = initializeApp(firebaseConfig);
+const hasCoreFirebaseConfig = Boolean(
+    firebaseConfig.apiKey &&
+    firebaseConfig.authDomain &&
+    firebaseConfig.projectId &&
+    firebaseConfig.appId,
+);
+
+// Initialize Firebase App safely. Missing/invalid config should not crash the whole app.
+let appInstance = null;
+if (hasCoreFirebaseConfig) {
+    try {
+        appInstance = initializeApp(firebaseConfig);
+    } catch {
+        appInstance = null;
+    }
+}
+export const app = appInstance;
 
 // Initialize Firebase Services
-export const auth = getAuth(app);
 export const googleProvider = new GoogleAuthProvider();
-export const db = getFirestore(app);
-export const storage = getStorage(app);
+export const auth = app ? getAuth(app) : null;
+export const db = app ? getFirestore(app) : null;
+export const storage = app ? getStorage(app) : null;
 
 // Analytics (only runs in the browser, not during SSR)
 let analyticsInstance = null;
 
-if (typeof window !== "undefined" && firebaseConfig.measurementId) {
+if (app && typeof window !== "undefined" && firebaseConfig.measurementId) {
     try {
         analyticsInstance = getAnalytics(app);
     } catch {
