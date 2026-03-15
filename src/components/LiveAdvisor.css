@@ -1,0 +1,208 @@
+.advisor-wrap {
+  position: fixed;
+  right: 1rem;
+  bottom: 5.4rem;
+  z-index: 50;
+}
+
+.advisor-fab {
+  border: none;
+  border-radius: 999px;
+  padding: .65rem 1rem;
+  font-size: .85rem;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(135deg, #c14562, #db6f87);
+  box-shadow: 0 12px 30px rgba(193, 69, 98, .35);
+}
+
+.advisor-panel {
+  width: min(360px, calc(100vw - 2rem));
+  height: 460px;
+  margin-bottom: .75rem;
+  border-radius: 18px;
+  border: 1px solid #f5d3de;
+  background: #fff;
+  box-shadow: 0 24px 50px rgba(29, 18, 22, .18);
+  display: grid;
+  grid-template-rows: auto 1fr auto auto;
+  overflow: hidden;
+}
+
+.advisor-panel header {
+  padding: .8rem .9rem;
+  border-bottom: 1px solid #f7dfe6;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: .6rem;
+  background: #fff8fb;
+}
+
+.advisor-panel header strong {
+  font-size: .92rem;
+}
+
+.advisor-panel header p {
+  margin-top: .25rem;
+  font-size: .74rem;
+  color: #6f5c62;
+}
+
+.advisor-panel header button {
+  border: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #ffeaf0;
+  color: #b34b65;
+  font-weight: 700;
+}
+
+.advisor-messages {
+  overflow: auto;
+  padding: .85rem;
+  display: grid;
+  align-content: start;
+  gap: .55rem;
+  background: linear-gradient(180deg, #fff 0%, #fff8fb 100%);
+}
+
+.advisor-msg {
+  max-width: 85%;
+  border-radius: 14px;
+  padding: .55rem .7rem;
+  font-size: .8rem;
+  line-height: 1.45;
+}
+
+.advisor-msg.advisor {
+  background: #fff;
+  border: 1px solid #f5d3de;
+}
+
+.advisor-msg.user {
+  margin-left: auto;
+  background: #c14562;
+  color: #fff;
+}
+
+.advisor-quick-replies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+  padding: .65rem .8rem;
+  border-top: 1px solid #f7dfe6;
+  background: #fff;
+}
+
+.advisor-quick-replies button {
+  border: 1px solid #f0bfd0;
+  border-radius: 999px;
+  background: #fff7fa;
+  color: #8a3d53;
+  font-size: .72rem;
+  padding: .25rem .55rem;
+}
+
+.advisor-input {
+  border-top: 1px solid #f7dfe6;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: .5rem;
+  padding: .7rem .8rem;
+}
+
+.advisor-input input {
+  border: 1px solid #f0bfd0;
+  border-radius: 999px;
+  padding: .45rem .75rem;
+  font-size: .82rem;
+  outline: none;
+}
+
+.advisor-input input:focus {
+  border-color: #d76784;
+}
+
+.advisor-input button {
+  border: none;
+  border-radius: 999px;
+  padding: .45rem .9rem;
+  background: #c14562;
+  color: #fff;
+  font-weight: 600;
+  font-size: .78rem;
+}
+
+.advisor-input button:disabled {
+  opacity: .45;
+}
+
+@media (max-width: 768px) {
+  .advisor-wrap {
+    right: .75rem;
+    bottom: 5rem;
+  }
+
+  .advisor-panel {
+    height: 420px;
+  }
+}
+
+/* Dark mode */
+body.theme-dark .advisor-panel {
+  background: #1f2128;
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 24px 50px rgba(0, 0, 0, .45);
+}
+
+body.theme-dark .advisor-panel header {
+  background: #262a33;
+  border-bottom-color: rgba(255, 255, 255, 0.12);
+}
+
+body.theme-dark .advisor-panel header p {
+  color: var(--gray-600);
+}
+
+body.theme-dark .advisor-panel header button {
+  background: #332635;
+  color: #f2a0b7;
+}
+
+body.theme-dark .advisor-messages {
+  background: linear-gradient(180deg, #1f2128 0%, #171920 100%);
+}
+
+body.theme-dark .advisor-msg.advisor {
+  background: #171922;
+  border-color: rgba(255, 255, 255, 0.12);
+  color: var(--gray-800);
+}
+
+body.theme-dark .advisor-quick-replies {
+  background: #1f2128;
+  border-top-color: rgba(255, 255, 255, 0.12);
+}
+
+body.theme-dark .advisor-quick-replies button {
+  background: #171922;
+  border-color: rgba(255, 255, 255, 0.14);
+  color: var(--gray-800);
+}
+
+body.theme-dark .advisor-input {
+  border-top-color: rgba(255, 255, 255, 0.12);
+  background: #1f2128;
+}
+
+body.theme-dark .advisor-input input {
+  background: #141720;
+  color: var(--gray-800);
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+body.theme-dark .advisor-input input::placeholder {
+  color: var(--gray-400);
+}
