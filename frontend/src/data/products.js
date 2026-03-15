@@ -20,7 +20,7 @@ export const products = [
     howToUse: "Apply 3–4 drops to clean skin morning and evening. Gently pat until absorbed.",
     images: [
       "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=800&q=80",
-      "https://images.unsplash.com/photo-1599305090598-fe179d501227?w=800&q=80",
+      "https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?w=800&q=80",
     ],
   },
   {
@@ -40,8 +40,8 @@ export const products = [
     ingredients: "Shea Butter, Ceramide NP, Oat Extract, Jojoba Oil, Squalane",
     howToUse: "Apply to face and neck after serum. Use morning and evening.",
     images: [
+      "https://images.unsplash.com/photo-1617897903246-719242758050?w=800&q=80",
       "https://images.unsplash.com/photo-1615397323628-6ced2fb67246?w=800&q=80",
-      "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?w=800&q=80",
     ],
   },
   {
@@ -62,7 +62,7 @@ export const products = [
     howToUse: "After cleansing, sweep across face with a cotton pad morning and night.",
     images: [
       "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=800&q=80",
-      "https://images.unsplash.com/photo-1556228720-195a672e8a03?w=800&q=80",
+      "https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?w=800&q=80",
     ],
   },
   {
@@ -83,7 +83,7 @@ export const products = [
     howToUse: "Wet face, massage a small amount in circular motions, rinse with lukewarm water.",
     images: [
       "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?w=800&q=80",
-      "https://images.unsplash.com/photo-1615397323628-6ced2fb67246?w=800&q=80",
+      "https://images.unsplash.com/photo-1556228720-195a672e8a03?w=800&q=80",
     ],
   },
   {
@@ -104,7 +104,7 @@ export const products = [
     howToUse: "Gently pat around the eye area morning and evening using your ring finger.",
     images: [
       "https://images.unsplash.com/photo-1599305090598-fe179d501227?w=800&q=80",
-      "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=800&q=80",
+      "https://images.unsplash.com/photo-1571781565036-d3f759be73e4?w=800&q=80",
     ],
   },
   {
@@ -124,8 +124,8 @@ export const products = [
     ingredients: "Zinc Oxide, Titanium Dioxide, Niacinamide, Hyaluronic Acid",
     howToUse: "Apply as last step of skincare routine before makeup. Reapply every 2 hours.",
     images: [
-      "https://images.unsplash.com/photo-1556228720-195a672e8a03?w=800&q=80",
-      "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=800&q=80",
+      "https://images.unsplash.com/photo-1526797890073-8676e9b9ac93?w=800&q=80",
+      "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=800&q=80",
     ],
   },
 
@@ -148,7 +148,7 @@ export const products = [
     howToUse: "Lather on wet hair, massage for 2 minutes, rinse thoroughly.",
     images: [
       "https://images.unsplash.com/photo-1535585209827-a15fcdbc4c2d?w=800&q=80",
-      "https://images.unsplash.com/photo-1626015525042-83b6e82811fd?w=800&q=80",
+      "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=800&q=80",
     ],
   },
   {
@@ -169,7 +169,7 @@ export const products = [
     howToUse: "Apply to damp hair after shampooing. Leave for 10–15 minutes, rinse well.",
     images: [
       "https://images.unsplash.com/photo-1626015525042-83b6e82811fd?w=800&q=80",
-      "https://images.unsplash.com/photo-1535585209827-a15fcdbc4c2d?w=800&q=80",
+      "https://images.unsplash.com/photo-1527799820374-dcf8d9d4a388?w=800&q=80",
     ],
   },
   {
@@ -189,8 +189,8 @@ export const products = [
     ingredients: "Rose Water, Panthenol (Vitamin B5), Glycerin, Argan Oil",
     howToUse: "Spritz on damp or dry hair. Comb through. Can be used daily.",
     images: [
-      "https://images.unsplash.com/photo-1594035910387-fea47794261f?w=800&q=80",
-      "https://images.unsplash.com/photo-1556228720-195a672e8a03?w=800&q=80",
+      "https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=800&q=80",
+      "https://images.unsplash.com/photo-1535585209827-a15fcdbc4c2d?w=800&q=80",
     ],
   },
 
@@ -213,7 +213,7 @@ export const products = [
     howToUse: "Apply with a foundation brush or beauty sponge starting from the center of the face.",
     images: [
       "https://images.unsplash.com/photo-1512496015851-a90fb38ba796?w=800&q=80",
-      "https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=800&q=80",
+      "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=800&q=80",
     ],
   },
   {
@@ -234,7 +234,7 @@ export const products = [
     howToUse: "Apply directly from the wand. Layer for more intense colour and shine.",
     images: [
       "https://images.unsplash.com/photo-1586495777744-4413f21062fa?w=800&q=80",
-      "https://images.unsplash.com/photo-1512496015851-a90fb38ba796?w=800&q=80",
+      "https://images.unsplash.com/photo-1631730359585-38a4935cbec4?w=800&q=80",
     ],
   },
   {
@@ -255,7 +255,7 @@ export const products = [
     howToUse: "Use short, hair-like strokes to fill and define brows. Blend with spoolie end.",
     images: [
       "https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=800&q=80",
-      "https://images.unsplash.com/photo-1586495777744-4413f21062fa?w=800&q=80",
+      "https://images.unsplash.com/photo-1512496015851-a90fb38ba796?w=800&q=80",
     ],
   },
 
@@ -277,8 +277,8 @@ export const products = [
     ingredients: "Bulgarian Rose Absolute, Oud Extract, White Musk, Bergamot, Sandalwood",
     howToUse: "Spray on pulse points — wrists, neck, and behind ears. Do not rub.",
     images: [
+      "https://images.unsplash.com/photo-1541643600914-78b084683702?w=800&q=80",
       "https://images.unsplash.com/photo-1594035910387-fea47794261f?w=800&q=80",
-      "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=800&q=80",
     ],
   },
   {
@@ -298,8 +298,8 @@ export const products = [
     ingredients: "Peach Extract, Vanilla Absolute, Jasmine, Aqua",
     howToUse: "Spray liberally over body after bathing. Can be layered with matching lotion.",
     images: [
-      "https://images.unsplash.com/photo-1556228720-195a672e8a03?w=800&q=80",
-      "https://images.unsplash.com/photo-1594035910387-fea47794261f?w=800&q=80",
+      "https://images.unsplash.com/photo-1547555999-14e818e09e33?w=800&q=80",
+      "https://images.unsplash.com/photo-1563170351-be82bc888aa4?w=800&q=80",
     ],
   },
 
@@ -321,8 +321,8 @@ export const products = [
     ingredients: "Brown Sugar, Coconut Oil, Gold Flakes, Sweet Almond Oil, Rose Hip",
     howToUse: "Massage onto damp skin in circular motions, focus on rough areas, rinse thoroughly.",
     images: [
-      "https://images.unsplash.com/photo-1615397323628-6ced2fb67246?w=800&q=80",
-      "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?w=800&q=80",
+      "https://images.unsplash.com/photo-1607006344380-b6775a0824a7?w=800&q=80",
+      "https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?w=800&q=80",
     ],
   },
   {
@@ -342,8 +342,8 @@ export const products = [
     ingredients: "Shea Butter, Mango Butter, Silk Proteins, Avocado Oil, Vitamin E",
     howToUse: "Scoop a small amount and massage over body after bathing. Focus on dry areas.",
     images: [
+      "https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=800&q=80",
       "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?w=800&q=80",
-      "https://images.unsplash.com/photo-1615397323628-6ced2fb67246?w=800&q=80",
     ],
   },
 ];
@@ -399,7 +399,8 @@ export const bannerSlides = [
     description: "Skincare that actually works. No sticky feeling, just hydrated, bouncy skin that thrives in heat and humidity.",
     cta: "Shop Sahista's Picks",
     ctaLink: "/products",
-    image: "https://images.unsplash.com/photo-1556228720-195a672e8a03?w=1400&q=80",
+    image: "https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=1400&q=80",
+    fallback: "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=1400&q=80",
     badge: "Founder's Choice",
   },
   {
@@ -409,7 +410,8 @@ export const bannerSlides = [
     description: "A scent that lingers. Our signature Rose Oud wears beautifully from morning meetings to evening dinners.",
     cta: "Discover the Scent",
     ctaLink: "/products?category=fragrance",
-    image: "https://images.unsplash.com/photo-1594035910387-fea47794261f?w=1400&q=80",
+    image: "https://images.unsplash.com/photo-1541643600914-78b084683702?w=1400&q=80",
+    fallback: "https://images.unsplash.com/photo-1594035910387-fea47794261f?w=1400&q=80",
     badge: "Back In Stock",
   },
   {
@@ -419,7 +421,8 @@ export const bannerSlides = [
     description: "Our whipped butters and golden scrubs melt instantly on contact for long-lasting, deep-layer softness.",
     cta: "Explore Body Care",
     ctaLink: "/products?category=body",
-    image: "https://images.unsplash.com/photo-1615397323628-6ced2fb67246?w=1400&q=80",
+    image: "https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=1400&q=80",
+    fallback: "https://images.unsplash.com/photo-1607006344380-b6775a0824a7?w=1400&q=80",
     badge: "Trending Now",
   },
 ];

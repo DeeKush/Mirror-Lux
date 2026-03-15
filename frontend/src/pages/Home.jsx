@@ -40,7 +40,7 @@ export default function Home() {
       <section className="banner">
         {bannerSlides.map((slide, index) => (
           <div key={slide.id} className={`banner-slide ${index === activeSlide ? 'active' : ''}`}>
-            <img src={slide.image} alt={slide.title} />
+            <img src={slide.image} alt={slide.title} onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = slide.fallback || slide.image }} />
           </div>
         ))}
         <div className="banner-overlay" />
