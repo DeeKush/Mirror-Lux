@@ -210,9 +210,9 @@ export default function Navbar() {
           </div>
 
           {/* Theme Toggle */}
-          <button className="icon-btn theme-toggle" onClick={toggleTheme} aria-label="Toggle theme">
+          {/* <button className="icon-btn theme-toggle" onClick={toggleTheme} aria-label="Toggle theme">
             {theme === 'dark' ? '☀️' : '🌙'}
-          </button>
+          </button> */}
 
           {/* Wishlist */}
           <Link to="/wishlist" className="icon-btn" aria-label="Wishlist">
