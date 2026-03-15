@@ -45,6 +45,18 @@
   gap: .5rem;
 }
 
+.admin-field-help-wrap {
+  display: grid;
+  gap: .2rem;
+}
+
+.admin-help-text {
+  margin-top: -.15rem;
+  margin-bottom: .2rem;
+  font-size: .76rem;
+  color: var(--gray-600);
+}
+
 .admin-count {
   margin-top: .6rem;
   color: var(--gray-600);

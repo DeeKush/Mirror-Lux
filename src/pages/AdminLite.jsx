@@ -59,14 +59,38 @@ export default function AdminLite() {
 
         <article className="admin-card">
           <h2>Add Promo</h2>
+          <p className="admin-note">
+            Example: Code <strong>SAVE10</strong>, Type <strong>Percent</strong>, Value <strong>10</strong> for 10% off.
+            For free shipping choose <strong>Shipping</strong> type (value is ignored).
+          </p>
           <div className="admin-form-grid">
-            <input placeholder="Code" value={promoForm.code} onChange={(e) => setPromoForm({ ...promoForm, code: e.target.value.toUpperCase() })} />
+            <input
+              placeholder="Coupon code (e.g. SAVE10)"
+              value={promoForm.code}
+              onChange={(e) => setPromoForm({ ...promoForm, code: e.target.value.toUpperCase() })}
+            />
             <select value={promoForm.type} onChange={(e) => setPromoForm({ ...promoForm, type: e.target.value })}>
               <option value="percent">Percent</option>
               <option value="shipping">Shipping</option>
             </select>
-            <input type="number" placeholder="Value" value={promoForm.value} onChange={(e) => setPromoForm({ ...promoForm, value: Number(e.target.value) })} />
-            <input type="number" placeholder="Minimum subtotal" value={promoForm.minSubtotal} onChange={(e) => setPromoForm({ ...promoForm, minSubtotal: Number(e.target.value) })} />
+            <div className="admin-field-help-wrap">
+              <input
+                type="number"
+                placeholder={promoForm.type === 'percent' ? 'Discount value % (e.g. 10)' : 'Shipping promo value (ignored)'}
+                value={promoForm.value}
+                onChange={(e) => setPromoForm({ ...promoForm, value: Number(e.target.value) })}
+              />
+              <p className="admin-help-text">This is the discount value (e.g. 10 = 10% off).</p>
+            </div>
+            <div className="admin-field-help-wrap">
+              <input
+                type="number"
+                placeholder="Minimum order amount condition (e.g. 999)"
+                value={promoForm.minSubtotal}
+                onChange={(e) => setPromoForm({ ...promoForm, minSubtotal: Number(e.target.value) })}
+              />
+              <p className="admin-help-text">This is the minimum cart amount condition (e.g. 999).</p>
+            </div>
             <input type="date" value={promoForm.expiresAt} onChange={(e) => setPromoForm({ ...promoForm, expiresAt: e.target.value })} />
             <label className="admin-check">
               <input type="checkbox" checked={promoForm.oneTime} onChange={(e) => setPromoForm({ ...promoForm, oneTime: e.target.checked })} />

@@ -33,6 +33,18 @@ function getPromoMap(customPromos = []) {
   return { ...PROMOS, ...mappedCustom }
 }
 
+function isPromoExpired(expiresAt) {
+  if (!expiresAt) return false
+
+  const dateOnlyPattern = /^\d{4}-\d{2}-\d{2}$/
+  const expiryDate = dateOnlyPattern.test(expiresAt)
+    ? new Date(`${expiresAt}T23:59:59.999`)
+    : new Date(expiresAt)
+
+  if (Number.isNaN(expiryDate.getTime())) return false
+  return expiryDate.getTime() < Date.now()
+}
+
 export function calcDiscount(subtotal, shipping, couponCode, customPromos = []) {
   const promoMap = getPromoMap(customPromos)
   const normalized = (couponCode || '').trim().toUpperCase()
@@ -60,7 +72,7 @@ export function validateCoupon(code, { subtotal = 0, usedCoupons = [], customPro
     return { valid: false, normalized, message: 'Invalid coupon code' }
   }
 
-  if (promo.expiresAt && new Date(promo.expiresAt).getTime() < Date.now()) {
+  if (isPromoExpired(promo.expiresAt)) {
     return { valid: false, normalized, message: 'Coupon has expired' }
   }
 
