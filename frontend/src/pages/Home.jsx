@@ -3,7 +3,10 @@ import { Link } from 'react-router-dom'
 import { bannerSlides, categories, products, testimonials } from '../data/products'
 import ProductCard from '../components/ProductCard'
 import { useStore } from '../context/StoreContext'
+import { Truck, Leaf, Gift, Star, Sparkle, Wind, Palette, Drop, HandHeart, Quotes } from '@phosphor-icons/react'
 import './Home.css'
+
+const IconMap = { Sparkle, Wind, Palette, Drop, HandHeart }
 
 export default function Home() {
   const { customProducts, recentlyViewed, orders, membership, user } = useStore()
@@ -27,7 +30,7 @@ export default function Home() {
   useEffect(() => {
     const interval = window.setInterval(() => {
       setActiveSlide((current) => (current + 1) % bannerSlides.length)
-    }, 5000)
+    }, 6000)
 
     return () => window.clearInterval(interval)
   }, [])
@@ -64,74 +67,99 @@ export default function Home() {
 
       <section className="marquee-strip">
         <div className="marquee-track">
-          {['Free shipping over ₹5,000', 'Luxury skincare rituals', 'Exclusive members-only offers', 'Cruelty-free formulas', 'New arrivals every week', 'Glow starts here'].concat(['Free shipping over ₹5,000', 'Luxury skincare rituals', 'Exclusive members-only offers', 'Cruelty-free formulas', 'New arrivals every week', 'Glow starts here']).map((item, index) => (
+          {['Free shipping over ₹5,000', 'Formulated for Indian weather', 'Dermatologist tested', 'Exclusive app-only drops', 'Earn points on every order', 'Sahista\'s edits'].concat(['Free shipping over ₹5,000', 'Formulated for Indian weather', 'Dermatologist tested', 'Exclusive app-only drops', 'Earn points on every order', 'Sahista\'s edits']).map((item, index) => (
             <span key={`${item}-${index}`} className="marquee-item">{item}</span>
           ))}
         </div>
       </section>
 
+      {/* Asymmetric Features Layout */}
       <section className="features-section">
-        <div className="container features-grid">
-          <article className="feature-card">
-            <span className="feat-icon">🚚</span>
+        <div className="container features-layout">
+          <article className="feature-card highlight">
+            <span className="feat-icon"><Truck size={36} weight="duotone" color="var(--pink-dark)" /></span>
             <div>
-              <h4>Fast Shipping</h4>
-              <p>Swift dispatch with premium packaging.</p>
+              <h4>Fast Dispatch</h4>
+              <p>Swift delivery straight to your door with premium, climate-controlled packaging across all major Indian cities.</p>
             </div>
           </article>
-          <article className="feature-card">
-            <span className="feat-icon">🌿</span>
-            <div>
-              <h4>Clean Formulas</h4>
-              <p>Skincare that feels as good as it looks.</p>
-            </div>
-          </article>
-          <article className="feature-card">
-            <span className="feat-icon">🎁</span>
-            <div>
-              <h4>Gift-Ready</h4>
-              <p>Thoughtful presentation for every order.</p>
-            </div>
-          </article>
-          <article className="feature-card">
-            <span className="feat-icon">✨</span>
-            <div>
-              <h4>Curated Luxe</h4>
-              <p>Editor-approved beauty across every category.</p>
-            </div>
-          </article>
+          <div className="features-secondary">
+            <article className="feature-card sm">
+              <span className="feat-icon"><Leaf size={24} weight="duotone" color="var(--pink-dark)" /></span>
+              <div>
+                <h4>Formula First</h4>
+                <p>Gentle, weather-tested ingredients.</p>
+              </div>
+            </article>
+            <article className="feature-card sm">
+              <span className="feat-icon"><Gift size={24} weight="duotone" color="var(--pink-dark)" /></span>
+              <div>
+                <h4>Gift-Ready</h4>
+                <p>Thoughtful unboxing experience.</p>
+              </div>
+            </article>
+            <article className="feature-card sm">
+              <span className="feat-icon"><Star size={24} weight="duotone" color="var(--pink-dark)" /></span>
+              <div>
+                <h4>Curated Luxe</h4>
+                <p>Expertly chosen everyday essentials.</p>
+              </div>
+            </article>
+          </div>
         </div>
       </section>
 
       <section className="categories-section">
         <div className="container">
-          <div className="section-title">
-            <h2>Shop by Category</h2>
-            <p className="subtitle">Discover rituals, icons, and everyday indulgence</p>
-            <div className="title-divider" />
+          {/* Split Heading Pattern */}
+          <div className="categories-header split">
+            <h2>Shop by Routine</h2>
+            <p>From quick 5-minute morning prep to deep Sunday night recovery.</p>
           </div>
           <div className="categories-grid">
-            {categories.map((category) => (
-              <Link key={category.id} to={`/products?category=${category.id}`} className="cat-card" style={{ backgroundColor: category.color }}>
-                <div className="cat-img-wrap">
-                  <img src={category.image} alt={category.label} />
-                </div>
-                <div className="cat-info">
-                  <span className="cat-icon">{category.icon}</span>
-                  <h3>{category.label}</h3>
-                  <p>{category.description}</p>
-                </div>
-              </Link>
-            ))}
+            {categories.map((category) => {
+              const IconCmp = IconMap[category.iconName]
+              return (
+                <Link key={category.id} to={`/products?category=${category.id}`} className="cat-card" style={{ backgroundColor: category.color }}>
+                  <div className="cat-img-wrap">
+                    <img src={category.image} alt={category.label} />
+                  </div>
+                  <div className="cat-info">
+                    <span className="cat-icon">{IconCmp && <IconCmp size={24} weight="duotone" />}</span>
+                    <h3>{category.label}</h3>
+                    <p>{category.description}</p>
+                  </div>
+                </Link>
+              )
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* Founder Section - Brand Authenticity Signal */}
+      <section className="founder-section">
+        <div className="container founder-grid">
+          <div className="founder-image">
+            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=800&q=80" alt="Sahista, Founder" />
+          </div>
+          <div className="founder-content">
+            <span className="badge badge-gold">Founder's Note</span>
+            <h2>"I built ZaraBeauty because I couldn't find skincare that felt luxurious but was still gentle enough for Indian weather."</h2>
+            <p>Most premium products I tried either melted off in the humidity or stripped my skin barrier. I wanted textures that actually sink in, active ingredients that perform without irritation, and scents that feel like a ritual. Everything here is tested, loved, and approved by our team before it reaches your vanity.</p>
+            <div className="founder-sig">
+              <span className="sig-name">Sahista</span>
+              <span className="sig-title">Founder, ZaraBeauty</span>
+            </div>
           </div>
         </div>
       </section>
 
       <section className="featured-section">
         <div className="container">
+          {/* Classic Centered Header */}
           <div className="section-title">
-            <h2>Featured Products</h2>
-            <p className="subtitle">Our bestselling beauty picks, chosen for glow and performance</p>
+            <h2>The Bestsellers</h2>
+            <p className="subtitle">The formulas our community keeps repurchasing.</p>
             <div className="title-divider" />
           </div>
           <div className="products-grid">
@@ -145,10 +173,9 @@ export default function Home() {
 
       <section className="personalized-section">
         <div className="container">
-          <div className="section-title">
-            <h2>Just For You{user?.name ? `, ${user.name.split(' ')[0]}` : ''}</h2>
-            <p className="subtitle">Personalized picks based on your recent beauty journey</p>
-            <div className="title-divider" />
+          {/* Mini Header Pattern Without Divider */}
+          <div className="section-title mini">
+            <h2>Your Custom Edit{user?.name ? `, ${user.name.split(' ')[0]}` : ''}</h2>
           </div>
 
           <div className="insider-strip">
@@ -166,8 +193,7 @@ export default function Home() {
         <section className="reorder-section">
           <div className="container">
             <div className="section-title">
-              <h2>Reorder Your Favorites</h2>
-              <p className="subtitle">Your last order picks are one tap away</p>
+              <h2>Top Up Your Shelf</h2>
               <div className="title-divider" />
             </div>
             <div className="products-grid">
@@ -181,8 +207,8 @@ export default function Home() {
         <div className="container nab-inner">
           <div className="nab-text">
             <span className="badge badge-pink">Just Landed</span>
-            <h2>Fresh formulas for your next ritual</h2>
-            <p>From luminous eye care to restorative hair masks, our newest launches are designed to elevate everyday beauty into something indulgent.</p>
+            <h2>Fresh drops for the new season</h2>
+            <p>We've been quietly working on these behind the scenes. From lightweight sun-protection to deep hydration masks, meet the newest members of our lineup.</p>
             <Link to="/products?tag=new" className="btn btn-primary">Shop New Arrivals</Link>
           </div>
           <div className="nab-image">
@@ -191,27 +217,50 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Asymmetric Testimonials Layout */}
       <section className="testimonials-section">
         <div className="container">
-          <div className="section-title">
-            <h2>What Our Customers Say</h2>
-            <p className="subtitle">Real routines, real glow, real results</p>
-            <div className="title-divider" />
+          {/* Left Aligned Header Pattern */}
+          <div className="section-title left-aligned">
+            <h2>Real routines, real results.</h2>
+            <p className="subtitle">What the community is saying</p>
           </div>
-          <div className="testimonials-grid">
-            {testimonials.map((item) => (
-              <article key={item.id} className="testimonial-card">
-                <div className="tcard-header">
-                  <img className="tcard-avatar" src={item.avatar} alt={item.name} />
-                  <div>
-                    <h3 className="tcard-name">{item.name}</h3>
-                    <div className="stars">{'★'.repeat(item.rating)}</div>
+
+          <div className="testimonials-asym">
+            {/* The Featured Large Testimonial */}
+            <div className="t-col-main">
+              <article key={testimonials[0].id} className="testimonial-card featured">
+                <Quotes size={42} weight="duotone" color="var(--pink)" className="t-quote-icon" />
+                <p className="tcard-text">"{testimonials[0].text}"</p>
+                <div className="tcard-footer">
+                  <div className="tcard-user-info">
+                    <img className="tcard-avatar" src={testimonials[0].avatar} alt={testimonials[0].name} />
+                    <div>
+                      <h3 className="tcard-name">{testimonials[0].name}</h3>
+                      <p className="tcard-city">{testimonials[0].city}</p>
+                    </div>
+                  </div>
+                  <div className="tcard-meta">
+                    <div className="stars">{'★'.repeat(testimonials[0].rating)}{'☆'.repeat(5 - testimonials[0].rating)}</div>
+                    <span className="tcard-product">{testimonials[0].product}</span>
                   </div>
                 </div>
-                <p className="tcard-text">“{item.text}”</p>
-                <p className="tcard-product">Loved: {item.product}</p>
               </article>
-            ))}
+            </div>
+
+            {/* The Secondary Testimonials Stack */}
+            <div className="t-col-side">
+              {testimonials.slice(1, 3).map((item) => (
+                <article key={item.id} className="testimonial-card small">
+                  <div className="stars">{'★'.repeat(item.rating)}{'☆'.repeat(5 - item.rating)}</div>
+                  <p className="tcard-text">"{item.text}"</p>
+                  <div className="tcard-user-small">
+                    <h3 className="tcard-name">{item.name}</h3>
+                    <span className="tcard-city">• {item.city}</span>
+                  </div>
+                </article>
+              ))}
+            </div>
           </div>
         </div>
       </section>

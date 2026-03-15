@@ -1,6 +1,18 @@
 import { useState, useEffect, useRef } from 'react'
 import { Link, NavLink, useNavigate } from 'react-router-dom'
 import { useStore } from '../context/StoreContext'
+import {
+  Flower,
+  Sun,
+  Moon,
+  Heart,
+  ShoppingCart,
+  Package,
+  ChatCircle,
+  UserCircle,
+  Bell,
+  Wrench,
+} from '@phosphor-icons/react'
 import './Navbar.css'
 
 function normalizeSearchTerm(term, correctionMap) {
@@ -118,7 +130,7 @@ export default function Navbar() {
 
         {/* Logo */}
         <Link to="/" className="navbar-logo" onClick={() => setMenuOpen(false)}>
-          <span className="logo-icon">🌸</span>
+          <Flower size={28} weight="duotone" className="logo-icon" color="#D8A48F" />
           <span className="logo-text">ZaraBeauty</span>
         </Link>
 
@@ -157,7 +169,7 @@ export default function Navbar() {
               />
               <button type="submit" className="search-submit" aria-label="Search">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                  <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+                  <circle cx="11" cy="11" r="8" /><path d="m21 21-4.35-4.35" />
                 </svg>
               </button>
             </form>
@@ -204,20 +216,20 @@ export default function Navbar() {
             )}
             <button className="icon-btn" onClick={() => setSearchOpen(v => !v)} aria-label="Toggle search">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+                <circle cx="11" cy="11" r="8" /><path d="m21 21-4.35-4.35" />
               </svg>
             </button>
           </div>
 
           {/* Theme Toggle */}
           <button className="icon-btn theme-toggle" onClick={toggleTheme} aria-label="Toggle theme">
-            {theme === 'dark' ? '☀️' : '🌙'}
+            {theme === 'dark' ? <Sun size={20} weight="duotone" /> : <Moon size={20} weight="duotone" />}
           </button>
 
           {/* Wishlist */}
           <Link to="/wishlist" className="icon-btn" aria-label="Wishlist">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
             </svg>
             {wishlist.length > 0 && <span className="badge-count">{wishlist.length}</span>}
           </Link>
@@ -225,7 +237,7 @@ export default function Navbar() {
           {/* Cart */}
           <Link to="/cart" className="icon-btn" aria-label="Cart">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-              <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/>
+              <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" /><line x1="3" y1="6" x2="21" y2="6" /><path d="M16 10a4 4 0 0 1-8 0" />
             </svg>
             {cartCount > 0 && <span className="badge-count">{cartCount}</span>}
           </Link>
@@ -241,7 +253,7 @@ export default function Navbar() {
                 ? <span className="user-avatar">{user.name[0].toUpperCase()}</span>
                 : (
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" /><circle cx="12" cy="7" r="4" />
                   </svg>
                 )
               }
@@ -257,15 +269,15 @@ export default function Navbar() {
                         <p className="email">{user.email}</p>
                       </div>
                     </div>
-                    <Link to="/wishlist" className="dropdown-item" onClick={() => setUserMenuOpen(false)}>❤️ My Wishlist</Link>
-                    <Link to="/cart" className="dropdown-item" onClick={() => setUserMenuOpen(false)}>🛒 My Cart</Link>
-                    <Link to="/orders" className="dropdown-item" onClick={() => setUserMenuOpen(false)}>📦 My Orders</Link>
-                    <Link to="/support" className="dropdown-item" onClick={() => setUserMenuOpen(false)}>💬 Support Center</Link>
-                    <Link to="/account" className="dropdown-item" onClick={() => setUserMenuOpen(false)}>👤 Account</Link>
+                    <Link to="/wishlist" className="dropdown-item" onClick={() => setUserMenuOpen(false)}><Heart size={16} weight="duotone" /> My Wishlist</Link>
+                    <Link to="/cart" className="dropdown-item" onClick={() => setUserMenuOpen(false)}><ShoppingCart size={16} weight="duotone" /> My Cart</Link>
+                    <Link to="/orders" className="dropdown-item" onClick={() => setUserMenuOpen(false)}><Package size={16} weight="duotone" /> My Orders</Link>
+                    <Link to="/support" className="dropdown-item" onClick={() => setUserMenuOpen(false)}><ChatCircle size={16} weight="duotone" /> Support Center</Link>
+                    <Link to="/account" className="dropdown-item" onClick={() => setUserMenuOpen(false)}><UserCircle size={16} weight="duotone" /> Account</Link>
                     <Link to="/notifications" className="dropdown-item" onClick={() => setUserMenuOpen(false)}>
-                      🔔 Notifications {notifications.some((note) => !note.read) ? '•' : ''}
+                      <Bell size={16} weight="duotone" /> Notifications {notifications.some((note) => !note.read) ? '•' : ''}
                     </Link>
-                    <Link to="/admin-lite" className="dropdown-item" onClick={() => setUserMenuOpen(false)}>🛠️ Admin Lite</Link>
+                    <Link to="/admin-lite" className="dropdown-item" onClick={() => setUserMenuOpen(false)}><Wrench size={16} weight="duotone" /> Admin Lite</Link>
                     <div className="dropdown-divider" />
                     <button className="dropdown-item danger" onClick={() => { logout(); setUserMenuOpen(false) }}>Sign Out</button>
                   </>
@@ -319,10 +331,10 @@ export default function Navbar() {
           <>
             <div className="mobile-menu-section-label">My Account</div>
             <div className="mobile-account-actions">
-              <Link to="/wishlist" className="mobile-quick-link" onClick={() => setMenuOpen(false)}>❤️ My Wishlist</Link>
-              <Link to="/orders" className="mobile-quick-link" onClick={() => setMenuOpen(false)}>📦 My Orders</Link>
-              <Link to="/account" className="mobile-quick-link" onClick={() => setMenuOpen(false)}>👤 Account</Link>
-              <Link to="/support" className="mobile-quick-link" onClick={() => setMenuOpen(false)}>💬 Support Center</Link>
+              <Link to="/wishlist" className="mobile-quick-link" onClick={() => setMenuOpen(false)}><Heart size={16} weight="duotone" /> My Wishlist</Link>
+              <Link to="/orders" className="mobile-quick-link" onClick={() => setMenuOpen(false)}><Package size={16} weight="duotone" /> My Orders</Link>
+              <Link to="/account" className="mobile-quick-link" onClick={() => setMenuOpen(false)}><UserCircle size={16} weight="duotone" /> Account</Link>
+              <Link to="/support" className="mobile-quick-link" onClick={() => setMenuOpen(false)}><ChatCircle size={16} weight="duotone" /> Support Center</Link>
             </div>
           </>
         )}
