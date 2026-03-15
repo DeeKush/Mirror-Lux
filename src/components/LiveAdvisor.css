@@ -3,6 +3,15 @@
   right: 1rem;
   bottom: 5.4rem;
   z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  pointer-events: none;
+}
+
+.advisor-wrap .advisor-panel,
+.advisor-wrap .advisor-fab {
+  pointer-events: auto;
 }
 
 .advisor-fab {
@@ -153,19 +162,22 @@
 @media (max-width: 480px) {
   .advisor-wrap {
     right: .6rem;
-    left: .6rem;
+    left: auto;
     bottom: calc(5.1rem + env(safe-area-inset-bottom));
   }
 
   .advisor-panel {
-    width: 100%;
-    height: min(70vh, 500px);
+    width: min(320px, calc(100vw - 1.2rem));
+    height: min(62vh, 420px);
     margin-bottom: .6rem;
   }
 
   .advisor-fab {
-    width: 100%;
+    max-width: min(82vw, 210px);
+    padding: .52rem .8rem;
+    font-size: .76rem;
     justify-content: center;
+    box-shadow: 0 8px 20px rgba(193, 69, 98, .28);
   }
 }
 
