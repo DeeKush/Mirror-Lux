@@ -301,7 +301,6 @@ export default function Navbar() {
                 className={({ isActive }) => isActive ? 'mobile-strip-link active' : 'mobile-strip-link'}
                 onClick={() => {
                   setMenuOpen(false)
-                  setMobileStripAccountOpen(false)
                 }}
               >
                 {link.label}
