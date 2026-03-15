@@ -4,6 +4,7 @@ import { useStore } from '../context/StoreContext'
 import { formatINR } from '../utils/currency'
 import { applyImageFallback } from '../utils/media'
 import { calcDiscount, suggestBestCoupon, validateCoupon } from '../services/promoService'
+import { createRazorpayOrder, verifyPayment } from '../services/apiClient'
 import './Checkout.css'
 
 function getAddressErrors(form) {
@@ -109,23 +110,83 @@ export default function Checkout() {
     setAppliedCoupon(result.valid ? normalized : '')
   }
 
-  const onPlaceOrder = (e) => {
+  const onPlaceOrder = async (e) => {
     e.preventDefault()
     setAttemptedSubmit(true)
     if (!cart.length || !isAddressValid || isPlacingOrder) return
 
     setIsPlacingOrder(true)
-    window.setTimeout(() => {
-      const order = placeOrder({
-        address: { ...form, deliverySlot, giftMessage },
-        paymentMethod,
-        couponCode: appliedCoupon,
-        discount: summary.discount,
-        shipping: summary.finalShipping,
-      })
-      setPlacedOrder(order)
+    try {
+      // Step 1: Get or mock an order ID from the backend
+      const orderRes = await createRazorpayOrder(summary.total)
+      if (!orderRes.success) throw new Error('Failed to initialize payment')
+
+      // DEV MODE BYPASS: If window.Razorpay is not loaded (no real key), skip the modal
+      // and place the order directly. This lets you test the full checkout flow locally.
+      if (!window.Razorpay || !import.meta.env.VITE_RAZORPAY_KEY_ID) {
+        console.warn('[DEV MODE] Razorpay not available — placing order directly without payment modal.')
+        const order = placeOrder({
+          address: { ...form, deliverySlot, giftMessage },
+          paymentMethod: 'Mock Payment (Dev)',
+          couponCode: appliedCoupon,
+          discount: summary.discount,
+          shipping: summary.finalShipping,
+        })
+        setPlacedOrder(order)
+        return
+      }
+
+      // Step 2: Initialize Razorpay Checkout Options (production flow)
+      const options = {
+        key: import.meta.env.VITE_RAZORPAY_KEY_ID,
+        amount: orderRes.order.amount,
+        currency: 'INR',
+        name: 'ZaraBeauty',
+        description: 'Luxury Skincare Order',
+        order_id: orderRes.order.id,
+        handler: async function (response) {
+          try {
+            const verifyRes = await verifyPayment({
+              razorpay_order_id: response.razorpay_order_id,
+              razorpay_payment_id: response.razorpay_payment_id,
+              razorpay_signature: response.razorpay_signature,
+            })
+            if (verifyRes.success) {
+              const order = placeOrder({
+                address: { ...form, deliverySlot, giftMessage },
+                paymentMethod: 'Razorpay / UPI',
+                couponCode: appliedCoupon,
+                discount: summary.discount,
+                shipping: summary.finalShipping,
+                backendPaymentId: response.razorpay_payment_id,
+              })
+              setPlacedOrder(order)
+            } else {
+              alert('Payment verification failed. Please contact support.')
+            }
+          } catch (err) {
+            console.error(err)
+            alert('Error verifying payment.')
+          }
+        },
+        prefill: { name: form.fullName, email: form.email, contact: form.phone },
+        theme: { color: '#D8A48F' },
+      }
+
+      // Step 3: Open Razorpay Modal
+      const rzp1 = new window.Razorpay(options)
+      rzp1.on('payment.failed', function (response) {
+        console.error(response.error);
+        alert(`Payment Failed: ${response.error.description}`);
+      });
+      rzp1.open();
+
+    } catch (error) {
+      console.error("Order error", error);
+      alert("Something went wrong initializing checkout.");
+    } finally {
       setIsPlacingOrder(false)
-    }, 700)
+    }
   }
 
   if (placedOrder) {
