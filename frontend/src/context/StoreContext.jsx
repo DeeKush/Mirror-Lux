@@ -34,15 +34,69 @@ const initialState = {
 
 const STORAGE_KEY = 'zarabeauty-store'
 
+function normalizeUser(user) {
+  if (!user || typeof user !== 'object') return null
+
+  const safeName = typeof user.name === 'string' && user.name.trim()
+    ? user.name.trim()
+    : 'Guest User'
+  const safeEmail = typeof user.email === 'string' ? user.email : ''
+
+  return {
+    ...user,
+    name: safeName,
+    email: safeEmail,
+  }
+}
+
+function normalizeProduct(product, fallbackId) {
+  if (!product || typeof product !== 'object') return null
+
+  const safeImages = Array.isArray(product.images)
+    ? product.images.filter((img) => typeof img === 'string' && img.trim())
+    : (typeof product.images === 'string' && product.images.trim() ? [product.images.trim()] : [])
+
+  const safeTags = Array.isArray(product.tags)
+    ? product.tags.filter((tag) => typeof tag === 'string' && tag.trim())
+    : []
+
+  const safePrice = Number(product.price)
+  const safeOriginalPrice = Number(product.originalPrice)
+  const safeStock = Number(product.stock)
+  const safeRating = Number(product.rating)
+  const safeReviews = Number(product.reviews)
+
+  return {
+    ...product,
+    id: product.id ?? fallbackId,
+    name: typeof product.name === 'string' && product.name.trim() ? product.name.trim() : 'Custom Product',
+    brand: typeof product.brand === 'string' && product.brand.trim() ? product.brand.trim() : 'ZaraBeauty',
+    category: typeof product.category === 'string' && product.category.trim() ? product.category.trim() : 'skincare',
+    price: Number.isFinite(safePrice) ? safePrice : 0,
+    originalPrice: Number.isFinite(safeOriginalPrice)
+      ? safeOriginalPrice
+      : (Number.isFinite(safePrice) ? safePrice : 0),
+    stock: Number.isFinite(safeStock) ? safeStock : 20,
+    rating: Number.isFinite(safeRating) ? safeRating : 4.5,
+    reviews: Number.isFinite(safeReviews) ? safeReviews : 0,
+    tags: safeTags.length ? safeTags : ['new'],
+    images: safeImages.length ? safeImages : [BEAUTY_FALLBACK_IMAGE],
+  }
+}
+
 function loadInitialState() {
   const parsed = loadJsonStorage(STORAGE_KEY, null)
   if (!parsed) return initialState
+
+  const normalizedProducts = (Array.isArray(parsed.customProducts) ? parsed.customProducts : [])
+    .map((item, index) => normalizeProduct(item, `custom-${index + 1}`))
+    .filter(Boolean)
 
   return {
     ...initialState,
     cart: Array.isArray(parsed.cart) ? parsed.cart : [],
     wishlist: Array.isArray(parsed.wishlist) ? parsed.wishlist : [],
-    user: parsed.user || null,
+    user: normalizeUser(parsed.user),
     recentlyViewed: Array.isArray(parsed.recentlyViewed) ? parsed.recentlyViewed : [],
     orders: Array.isArray(parsed.orders) ? parsed.orders : [],
     productReviews: parsed.productReviews && typeof parsed.productReviews === 'object' ? parsed.productReviews : {},
@@ -53,7 +107,7 @@ function loadInitialState() {
     usedCoupons: Array.isArray(parsed.usedCoupons) ? parsed.usedCoupons : [],
     savedAddresses: Array.isArray(parsed.savedAddresses) ? parsed.savedAddresses : [],
     paymentPreference: parsed.paymentPreference || 'upi',
-    customProducts: Array.isArray(parsed.customProducts) ? parsed.customProducts : [],
+    customProducts: normalizedProducts,
     customPromos: Array.isArray(parsed.customPromos) ? parsed.customPromos : [],
     membership: parsed.membership || { points: 0, tier: 'Silver' },
     outOfStockAlerts: Array.isArray(parsed.outOfStockAlerts) ? parsed.outOfStockAlerts : [],
@@ -534,7 +588,7 @@ export function StoreProvider({ children }) {
   const setPaymentPreference = (method) => dispatch({ type: 'SET_PAYMENT_PREFERENCE', method })
 
   const addCustomProduct = (productInput) => {
-    const product = {
+    const product = normalizeProduct({
       id: Date.now(),
       rating: 4.5,
       reviews: 0,
@@ -543,7 +597,7 @@ export function StoreProvider({ children }) {
       stock: productInput.stock || 20,
       images: productInput.images?.length ? productInput.images : [BEAUTY_FALLBACK_IMAGE],
       ...productInput,
-    }
+    }, Date.now())
     dispatch({ type: 'ADD_CUSTOM_PRODUCT', product })
     showToast('Custom product added', 'success')
   }
