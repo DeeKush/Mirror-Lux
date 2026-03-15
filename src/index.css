@@ -318,7 +318,14 @@ body.theme-dark .order-item-info p {
   max-width: 320px;
 }
 
-.install-prompt span {
+.install-title {
+  margin: 0;
+  font-size: .9rem;
+  font-weight: 700;
+  color: var(--black);
+}
+
+.install-subtitle {
   font-size: .82rem;
   color: var(--gray-600);
 }
@@ -326,6 +333,31 @@ body.theme-dark .order-item-info p {
 .install-actions {
   display: flex;
   gap: .45rem;
+}
+
+body.theme-dark .install-prompt {
+  border-color: rgba(242, 160, 183, .28);
+  background: linear-gradient(145deg, rgba(28, 31, 42, .98), rgba(21, 23, 31, .98));
+  box-shadow: 0 16px 42px rgba(0, 0, 0, .58);
+}
+
+body.theme-dark .install-title {
+  color: #ffe4ee;
+}
+
+body.theme-dark .install-subtitle {
+  color: var(--gray-800);
+}
+
+body.theme-dark .install-prompt .install-later-btn {
+  color: #ffd8e4;
+  border-color: rgba(242, 160, 183, .55);
+  background: rgba(242, 160, 183, .08);
+}
+
+body.theme-dark .install-prompt .install-later-btn:hover {
+  background: rgba(242, 160, 183, .2);
+  color: #ffe8ef;
 }
 
 /* Grid layouts */
