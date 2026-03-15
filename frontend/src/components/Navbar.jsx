@@ -124,6 +124,10 @@ export default function Navbar() {
     { to: '/products?category=haircare', label: 'Hair Care' },
   ]
 
+  const userInitial = typeof user?.name === 'string' && user.name.trim()
+    ? user.name.trim()[0].toUpperCase()
+    : 'U'
+
   return (
     <header className={`navbar ${scrolled ? 'scrolled' : ''}`}>
       <div className="navbar-inner container">
@@ -251,7 +255,7 @@ export default function Navbar() {
               aria-label="Account"
             >
               {user
-                ? <span className="user-avatar">{user.name[0].toUpperCase()}</span>
+                ? <span className="user-avatar">{userInitial}</span>
                 : (
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
                     <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" /><circle cx="12" cy="7" r="4" />
@@ -264,7 +268,7 @@ export default function Navbar() {
                 {user ? (
                   <>
                     <div className="dropdown-header">
-                      <span className="user-avatar lg">{user.name[0].toUpperCase()}</span>
+                      <span className="user-avatar lg">{userInitial}</span>
                       <div>
                         <p className="name">{user.name}</p>
                         <p className="email">{user.email}</p>
@@ -307,7 +311,7 @@ export default function Navbar() {
       <div className={`mobile-menu ${menuOpen ? 'open' : ''}`}>
         {user && (
           <div className="mobile-menu-profile">
-            <span className="user-avatar lg">{user.name[0].toUpperCase()}</span>
+            <span className="user-avatar lg">{userInitial}</span>
             <div>
               <p className="mobile-user-name">{user.name}</p>
               <p className="mobile-user-email">{user.email}</p>
