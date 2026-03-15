@@ -35,6 +35,71 @@ body.theme-dark .navbar.scrolled {
   height: 68px;
 }
 
+.mobile-nav-strip {
+  display: none;
+  border-top: 1px solid rgba(244, 167, 185, .18);
+  border-bottom: 1px solid rgba(244, 167, 185, .18);
+  background: rgba(255,255,255,.92);
+  backdrop-filter: blur(16px);
+}
+
+.mobile-nav-strip-inner {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  padding-top: .55rem;
+  padding-bottom: .55rem;
+}
+
+.mobile-nav-scroll {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.mobile-nav-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.mobile-strip-link {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  padding: .45rem .85rem;
+  border: 1px solid var(--pink-light);
+  border-radius: 999px;
+  background: #fff8fb;
+  color: var(--gray-700);
+  font-size: .82rem;
+  font-weight: 600;
+}
+
+.mobile-strip-link.active {
+  background: linear-gradient(135deg, var(--pink-dark), var(--pink));
+  border-color: var(--pink-dark);
+  color: var(--white);
+}
+
+body.theme-dark .mobile-nav-strip {
+  background: rgba(18, 20, 28, .95);
+  border-top-color: rgba(255, 255, 255, .08);
+  border-bottom-color: rgba(255, 255, 255, .08);
+}
+
+body.theme-dark .mobile-strip-link {
+  background: #221d27;
+  border-color: rgba(242, 160, 183, .2);
+  color: var(--gray-800);
+}
+
+body.theme-dark .mobile-strip-link.active {
+  color: var(--white);
+}
+
 /* Logo */
 .navbar-logo {
   display: flex;
@@ -535,6 +600,7 @@ body.theme-dark .mobile-quick-link {
   .navbar-links { display: none; }
   .hamburger { display: flex; }
   .mobile-menu { display: flex; }
+  .mobile-nav-strip { display: block; }
   .search-wrapper.open .search-form { max-width: 160px; }
   .search-form input { width: 120px; }
 }
@@ -553,5 +619,19 @@ body.theme-dark .mobile-quick-link {
     width: min(300px, calc(100vw - 1.25rem));
     right: 0;
     left: auto;
+  }
+
+  .mobile-strip-link {
+    font-size: .76rem;
+  }
+}
+
+.layout-main {
+  padding-top: 70px;
+}
+
+@media (max-width: 900px) {
+  .layout-main {
+    padding-top: 122px;
   }
 }

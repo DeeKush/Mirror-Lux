@@ -32,7 +32,7 @@ function Layout({ children }) {
   return (
     <>
       <Navbar />
-      <main style={{ paddingTop: '70px' }}>{children}</main>
+      <main className="layout-main">{children}</main>
       <Footer />
       <Toast />
       <MobileBottomNav />

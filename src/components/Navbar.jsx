@@ -290,6 +290,27 @@ export default function Navbar() {
         </div>
       </div>
 
+      <nav className="mobile-nav-strip" aria-label="Mobile quick navigation">
+        <div className="mobile-nav-strip-inner container">
+          <div className="mobile-nav-scroll">
+            {navLinks.map((link) => (
+              <NavLink
+                key={`mobile-strip-${link.to}`}
+                to={link.to}
+                end={link.to === '/'}
+                className={({ isActive }) => isActive ? 'mobile-strip-link active' : 'mobile-strip-link'}
+                onClick={() => {
+                  setMenuOpen(false)
+                  setMobileStripAccountOpen(false)
+                }}
+              >
+                {link.label}
+              </NavLink>
+            ))}
+          </div>
+        </div>
+      </nav>
+
       {/* Mobile Menu */}
       <div className={`mobile-menu ${menuOpen ? 'open' : ''}`}>
         {user && (
