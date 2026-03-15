@@ -25,4 +25,14 @@ export const db = getFirestore(app);
 export const storage = getStorage(app);
 
 // Analytics (only runs in the browser, not during SSR)
-export const analytics = typeof window !== "undefined" ? getAnalytics(app) : null;
+let analyticsInstance = null;
+
+if (typeof window !== "undefined" && firebaseConfig.measurementId) {
+    try {
+        analyticsInstance = getAnalytics(app);
+    } catch {
+        analyticsInstance = null;
+    }
+}
+
+export const analytics = analyticsInstance;
