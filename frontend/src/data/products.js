@@ -19,8 +19,8 @@ export const products = [
     ingredients: "Aqua, Rose Hip Extract, Hyaluronic Acid, Niacinamide, Glycerin, Vitamin C",
     howToUse: "Apply 3–4 drops to clean skin morning and evening. Gently pat until absorbed.",
     images: [
-      "https://cdn.dummyjson.com/product-images/skin-care/vaseline-men-body-and-face-lotion/1.webp",
-      "https://cdn.dummyjson.com/product-images/skin-care/vaseline-men-body-and-face-lotion/2.webp",
+      "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=800&q=80",
+      "https://images.unsplash.com/photo-1599305090598-fe179d501227?w=800&q=80",
     ],
   },
   {
@@ -40,8 +40,8 @@ export const products = [
     ingredients: "Shea Butter, Ceramide NP, Oat Extract, Jojoba Oil, Squalane",
     howToUse: "Apply to face and neck after serum. Use morning and evening.",
     images: [
-      "https://cdn.dummyjson.com/product-images/skin-care/olay-ultra-moisture-shea-butter-body-wash/1.webp",
-      "https://cdn.dummyjson.com/product-images/skin-care/olay-ultra-moisture-shea-butter-body-wash/2.webp",
+      "https://images.unsplash.com/photo-1615397323628-6ced2fb67246?w=800&q=80",
+      "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?w=800&q=80",
     ],
   },
   {
@@ -61,8 +61,8 @@ export const products = [
     ingredients: "Vitamin C 5%, Green Tea Extract, Witch Hazel, Aloe Vera",
     howToUse: "After cleansing, sweep across face with a cotton pad morning and night.",
     images: [
-      "https://cdn.dummyjson.com/product-images/skin-care/attitude-super-leaves-hand-soap/1.webp",
-      "https://cdn.dummyjson.com/product-images/skin-care/attitude-super-leaves-hand-soap/2.webp",
+      "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=800&q=80",
+      "https://images.unsplash.com/photo-1556228720-195a672e8a03?w=800&q=80",
     ],
   },
   {
@@ -82,8 +82,8 @@ export const products = [
     ingredients: "Cherry Blossom Extract, Salicylic Acid 0.5%, Aloe Vera, Cucumber Extract",
     howToUse: "Wet face, massage a small amount in circular motions, rinse with lukewarm water.",
     images: [
-      "https://cdn.dummyjson.com/product-images/skin-care/attitude-super-leaves-hand-soap/2.webp",
-      "https://cdn.dummyjson.com/product-images/skin-care/attitude-super-leaves-hand-soap/3.webp",
+      "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?w=800&q=80",
+      "https://images.unsplash.com/photo-1615397323628-6ced2fb67246?w=800&q=80",
     ],
   },
   {
@@ -103,8 +103,8 @@ export const products = [
     ingredients: "24K Gold Particles, Caffeine, Retinol, Peptides, Collagen",
     howToUse: "Gently pat around the eye area morning and evening using your ring finger.",
     images: [
-      "https://cdn.dummyjson.com/product-images/skin-care/vaseline-men-body-and-face-lotion/2.webp",
-      "https://cdn.dummyjson.com/product-images/skin-care/vaseline-men-body-and-face-lotion/3.webp",
+      "https://images.unsplash.com/photo-1599305090598-fe179d501227?w=800&q=80",
+      "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=800&q=80",
     ],
   },
   {
@@ -124,8 +124,8 @@ export const products = [
     ingredients: "Zinc Oxide, Titanium Dioxide, Niacinamide, Hyaluronic Acid",
     howToUse: "Apply as last step of skincare routine before makeup. Reapply every 2 hours.",
     images: [
-      "https://cdn.dummyjson.com/product-images/skin-care/olay-ultra-moisture-shea-butter-body-wash/2.webp",
-      "https://cdn.dummyjson.com/product-images/skin-care/olay-ultra-moisture-shea-butter-body-wash/3.webp",
+      "https://images.unsplash.com/photo-1556228720-195a672e8a03?w=800&q=80",
+      "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=800&q=80",
     ],
   },
 
@@ -147,8 +147,8 @@ export const products = [
     ingredients: "Argan Oil, Keratin Protein, Panthenol, Biotin",
     howToUse: "Lather on wet hair, massage for 2 minutes, rinse thoroughly.",
     images: [
-      "https://cdn.dummyjson.com/product-images/fragrances/dior-j'adore/1.webp",
-      "https://cdn.dummyjson.com/product-images/skin-care/attitude-super-leaves-hand-soap/3.webp",
+      "https://images.unsplash.com/photo-1535585209827-a15fcdbc4c2d?w=800&q=80",
+      "https://images.unsplash.com/photo-1626015525042-83b6e82811fd?w=800&q=80",
     ],
   },
   {
@@ -168,8 +168,8 @@ export const products = [
     ingredients: "Coconut Milk, Silk Amino Acids, Castor Oil, Vitamin E",
     howToUse: "Apply to damp hair after shampooing. Leave for 10–15 minutes, rinse well.",
     images: [
-      "https://cdn.dummyjson.com/product-images/beauty/red-nail-polish/1.webp",
-      "https://cdn.dummyjson.com/product-images/skin-care/olay-ultra-moisture-shea-butter-body-wash/3.webp",
+      "https://images.unsplash.com/photo-1626015525042-83b6e82811fd?w=800&q=80",
+      "https://images.unsplash.com/photo-1535585209827-a15fcdbc4c2d?w=800&q=80",
     ],
   },
   {
@@ -189,8 +189,8 @@ export const products = [
     ingredients: "Rose Water, Panthenol (Vitamin B5), Glycerin, Argan Oil",
     howToUse: "Spritz on damp or dry hair. Comb through. Can be used daily.",
     images: [
-      "https://cdn.dummyjson.com/product-images/fragrances/gucci-bloom-eau-de/2.webp",
-      "https://cdn.dummyjson.com/product-images/fragrances/gucci-bloom-eau-de/3.webp",
+      "https://images.unsplash.com/photo-1594035910387-fea47794261f?w=800&q=80",
+      "https://images.unsplash.com/photo-1556228720-195a672e8a03?w=800&q=80",
     ],
   },
 
@@ -212,8 +212,8 @@ export const products = [
     ingredients: "Hyaluronic Acid, Niacinamide, SPF 15, Vitamin E",
     howToUse: "Apply with a foundation brush or beauty sponge starting from the center of the face.",
     images: [
-      "https://cdn.dummyjson.com/product-images/beauty/eyeshadow-palette-with-mirror/1.webp",
-      "https://cdn.dummyjson.com/product-images/beauty/powder-canister/1.webp",
+      "https://images.unsplash.com/photo-1512496015851-a90fb38ba796?w=800&q=80",
+      "https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=800&q=80",
     ],
   },
   {
@@ -233,8 +233,8 @@ export const products = [
     ingredients: "Cherry Blossom Extract, Vitamin E, Castor Oil, Jojoba Esters",
     howToUse: "Apply directly from the wand. Layer for more intense colour and shine.",
     images: [
-      "https://cdn.dummyjson.com/product-images/beauty/red-lipstick/1.webp",
-      "https://cdn.dummyjson.com/product-images/beauty/red-nail-polish/1.webp",
+      "https://images.unsplash.com/photo-1586495777744-4413f21062fa?w=800&q=80",
+      "https://images.unsplash.com/photo-1512496015851-a90fb38ba796?w=800&q=80",
     ],
   },
   {
@@ -254,8 +254,8 @@ export const products = [
     ingredients: "Carnauba Wax, Mica, Vitamin E",
     howToUse: "Use short, hair-like strokes to fill and define brows. Blend with spoolie end.",
     images: [
-      "https://cdn.dummyjson.com/product-images/beauty/essence-mascara-lash-princess/1.webp",
-      "https://cdn.dummyjson.com/product-images/beauty/eyeshadow-palette-with-mirror/1.webp",
+      "https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=800&q=80",
+      "https://images.unsplash.com/photo-1586495777744-4413f21062fa?w=800&q=80",
     ],
   },
 
@@ -277,8 +277,8 @@ export const products = [
     ingredients: "Bulgarian Rose Absolute, Oud Extract, White Musk, Bergamot, Sandalwood",
     howToUse: "Spray on pulse points — wrists, neck, and behind ears. Do not rub.",
     images: [
-      "https://cdn.dummyjson.com/product-images/fragrances/chanel-coco-noir-eau-de/1.webp",
-      "https://cdn.dummyjson.com/product-images/fragrances/chanel-coco-noir-eau-de/2.webp",
+      "https://images.unsplash.com/photo-1594035910387-fea47794261f?w=800&q=80",
+      "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=800&q=80",
     ],
   },
   {
@@ -298,8 +298,8 @@ export const products = [
     ingredients: "Peach Extract, Vanilla Absolute, Jasmine, Aqua",
     howToUse: "Spray liberally over body after bathing. Can be layered with matching lotion.",
     images: [
-      "https://cdn.dummyjson.com/product-images/fragrances/dolce-shine-eau-de/2.webp",
-      "https://cdn.dummyjson.com/product-images/fragrances/dolce-shine-eau-de/3.webp",
+      "https://images.unsplash.com/photo-1556228720-195a672e8a03?w=800&q=80",
+      "https://images.unsplash.com/photo-1594035910387-fea47794261f?w=800&q=80",
     ],
   },
 
@@ -321,8 +321,8 @@ export const products = [
     ingredients: "Brown Sugar, Coconut Oil, Gold Flakes, Sweet Almond Oil, Rose Hip",
     howToUse: "Massage onto damp skin in circular motions, focus on rough areas, rinse thoroughly.",
     images: [
-      "https://cdn.dummyjson.com/product-images/fragrances/gucci-bloom-eau-de/1.webp",
-      "https://cdn.dummyjson.com/product-images/skin-care/olay-ultra-moisture-shea-butter-body-wash/1.webp",
+      "https://images.unsplash.com/photo-1615397323628-6ced2fb67246?w=800&q=80",
+      "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?w=800&q=80",
     ],
   },
   {
@@ -342,8 +342,8 @@ export const products = [
     ingredients: "Shea Butter, Mango Butter, Silk Proteins, Avocado Oil, Vitamin E",
     howToUse: "Scoop a small amount and massage over body after bathing. Focus on dry areas.",
     images: [
-      "https://cdn.dummyjson.com/product-images/skin-care/vaseline-men-body-and-face-lotion/3.webp",
-      "https://cdn.dummyjson.com/product-images/skin-care/olay-ultra-moisture-shea-butter-body-wash/2.webp",
+      "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?w=800&q=80",
+      "https://images.unsplash.com/photo-1615397323628-6ced2fb67246?w=800&q=80",
     ],
   },
 ];
@@ -353,7 +353,7 @@ export const categories = [
     id: "skincare",
     label: "Skincare",
     description: "Glow-boosting routines",
-    icon: "✨",
+    iconName: "Sparkle",
     color: "#fde8ef",
     image: "https://images.unsplash.com/photo-1556228720-195a672e8a03?w=400&q=80",
   },
@@ -361,7 +361,7 @@ export const categories = [
     id: "haircare",
     label: "Hair Care",
     description: "Nourish every strand",
-    icon: "💇‍♀️",
+    iconName: "Wind",
     color: "#f5e6d8",
     image: "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=400&q=80",
   },
@@ -369,7 +369,7 @@ export const categories = [
     id: "makeup",
     label: "Makeup",
     description: "Beauty that speaks",
-    icon: "💄",
+    iconName: "Palette",
     color: "#fef9e7",
     image: "https://images.unsplash.com/photo-1512496015851-a90fb38ba796?w=400&q=80",
   },
@@ -377,7 +377,7 @@ export const categories = [
     id: "fragrance",
     label: "Fragrance",
     description: "Scents for the soul",
-    icon: "🌸",
+    iconName: "Drop",
     color: "#f0e6f6",
     image: "https://images.unsplash.com/photo-1563170351-be82bc888aa4?w=400&q=80",
   },
@@ -385,7 +385,7 @@ export const categories = [
     id: "body",
     label: "Body Care",
     description: "Head-to-toe luxury",
-    icon: "🫧",
+    iconName: "HandHeart",
     color: "#e8f5f0",
     image: "https://images.unsplash.com/photo-1607006344380-b6775a0824a7?w=400&q=80",
   },
@@ -394,67 +394,71 @@ export const categories = [
 export const bannerSlides = [
   {
     id: 1,
-    title: "Unlock Your Natural Glow",
-    subtitle: "New Spring Collection",
-    description: "Discover our award-winning skincare serums crafted with rose gold botanicals.",
-    cta: "Shop Now",
+    title: "Sahista's Edit",
+    subtitle: "Curated For Indian Weather",
+    description: "Skincare that actually works. No sticky feeling, just hydrated, bouncy skin that thrives in heat and humidity.",
+    cta: "Shop Sahista's Picks",
     ctaLink: "/products",
-    image: "https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=1400&q=80",
-    badge: "New Arrivals",
+    image: "https://images.unsplash.com/photo-1556228720-195a672e8a03?w=1400&q=80",
+    badge: "Founder's Choice",
   },
   {
     id: 2,
-    title: "Luxury Fragrances",
-    subtitle: "Rose Oud Collection",
-    description: "Indulge in our signature Rose Oud Eau de Parfum — a scent story like no other.",
-    cta: "Explore",
+    title: "The Oud Ritual",
+    subtitle: "Bestselling Fragrance",
+    description: "A scent that lingers. Our signature Rose Oud wears beautifully from morning meetings to evening dinners.",
+    cta: "Discover the Scent",
     ctaLink: "/products?category=fragrance",
-    image: "https://images.unsplash.com/photo-1563170351-be82bc888aa4?w=1400&q=80",
-    badge: "Limited Edition",
+    image: "https://images.unsplash.com/photo-1594035910387-fea47794261f?w=1400&q=80",
+    badge: "Back In Stock",
   },
   {
     id: 3,
-    title: "Glow from Head to Toe",
-    subtitle: "Body Care Essentials",
-    description: "Treat yourself to our golden sugar scrubs and silky body butters.",
-    cta: "Discover",
+    title: "Restorative Body Care",
+    subtitle: "Skip the Heavy Lotions",
+    description: "Our whipped butters and golden scrubs melt instantly on contact for long-lasting, deep-layer softness.",
+    cta: "Explore Body Care",
     ctaLink: "/products?category=body",
-    image: "https://images.unsplash.com/photo-1607006344380-b6775a0824a7?w=1400&q=80",
-    badge: "Bestsellers",
+    image: "https://images.unsplash.com/photo-1615397323628-6ced2fb67246?w=1400&q=80",
+    badge: "Trending Now",
   },
 ];
 
 export const testimonials = [
   {
     id: 1,
-    name: "Sophia M.",
-    avatar: "https://i.pravatar.cc/80?img=1",
+    name: "Ayesha Rahman",
+    city: "Mumbai",
+    avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200&q=80",
     rating: 5,
-    text: "ZaraBeauty's Rose Glow Serum completely transformed my skin in just 2 weeks. My friends keep asking what my glow is from!",
+    text: "This serum took about a week before I noticed a difference, but my skin definitely feels much smoother now. Makeup sits so nicely on top of it.",
     product: "Rose Glow Hydrating Serum",
   },
   {
     id: 2,
-    name: "Aisha R.",
-    avatar: "https://i.pravatar.cc/80?img=5",
-    rating: 5,
-    text: "The packaging is gorgeous and the products actually work. Been using the Velvet Cream for a month — my skin has never been softer.",
+    name: "Neha Patel",
+    city: "Ahmedabad",
+    avatar: "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=200&q=80",
+    rating: 4,
+    text: "I usually despise body creams because of the humidity here, but the Velvet Cream genuinely sinks in without that tacky feeling. Wish it came in a bigger tub though.",
     product: "Velvet Moisturizing Cream",
   },
   {
     id: 3,
-    name: "Emma K.",
-    avatar: "https://i.pravatar.cc/80?img=9",
+    name: "Priya S.",
+    city: "Bangalore",
+    avatar: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=200&q=80",
     rating: 5,
-    text: "Rose Oud EDP is absolutely divine. I get compliments every single day. Worth every penny!",
+    text: "Can we talk about the packaging? It feels so premium on my vanity. The scent is strong at first spray but settles into a gorgeous woody rose.",
     product: "Rose Oud Eau de Parfum",
   },
   {
     id: 4,
-    name: "Layla B.",
-    avatar: "https://i.pravatar.cc/80?img=20",
-    rating: 5,
-    text: "The Coconut Silk Hair Mask is truly magical. My hair was dry and brittle — now it's shiny and bouncy again!",
+    name: "Farah K.",
+    city: "Delhi",
+    avatar: "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=200&q=80",
+    rating: 4,
+    text: "My hair was severely damaged from coloring. This mask brought back my curl pattern. I use it once a week as a deep treatment.",
     product: "Coconut Silk Hair Mask",
   },
 ];

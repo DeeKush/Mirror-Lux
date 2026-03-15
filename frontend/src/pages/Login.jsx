@@ -1,6 +1,16 @@
 import { useState, useEffect } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { useStore } from '../context/StoreContext'
+import {
+  signInWithEmailAndPassword,
+  createUserWithEmailAndPassword,
+  signInWithPopup,
+  signInWithPhoneNumber,
+  RecaptchaVerifier,
+  updateProfile
+} from 'firebase/auth'
+import { auth, googleProvider } from '../lib/firebase'
+import { Sparkle, Eye, EyeSlash, Envelope, Lock, User, Phone, ShieldCheck, Gift, Truck, Lightning } from '@phosphor-icons/react'
 import './Login.css'
 
 export default function Login() {
@@ -10,11 +20,18 @@ export default function Login() {
 
   const [loginData, setLoginData] = useState({ email: '', password: '' })
   const [signupData, setSignupData] = useState({ name: '', email: '', password: '', confirm: '' })
+  const [phone, setPhone] = useState('')
+  const [otp, setOtp] = useState('')
+  const [otpSent, setOtpSent] = useState(false)
+  const [phoneMode, setPhoneMode] = useState(false)
+  const [confirmationResult, setConfirmationResult] = useState(null)
+
   const [errors, setErrors] = useState({})
   const [showPassword, setShowPassword] = useState(false)
   const [loading, setLoading] = useState(false)
+  const [authError, setAuthError] = useState('')
 
-  const { login, user } = useStore()
+  const { login, user, addNotification } = useStore()
   const navigate = useNavigate()
 
   useEffect(() => {
@@ -42,24 +59,118 @@ export default function Login() {
 
   const handleLogin = async (e) => {
     e.preventDefault()
+    setAuthError('')
     const errs = validateLogin()
     if (Object.keys(errs).length > 0) { setErrors(errs); return }
     setLoading(true)
-    await new Promise(r => setTimeout(r, 900))
-    login({ name: loginData.email.split('@')[0], email: loginData.email })
-    navigate('/')
-    setLoading(false)
+    try {
+      const userCredential = await signInWithEmailAndPassword(auth, loginData.email, loginData.password)
+      const u = userCredential.user
+      login({
+        name: u.displayName || u.email.split('@')[0],
+        email: u.email,
+        uid: u.uid
+      })
+      navigate('/')
+    } catch (err) {
+      console.error(err)
+      setAuthError(err.code === 'auth/user-not-found' ? 'Account not found' : 'Invalid email or password')
+    } finally {
+      setLoading(false)
+    }
   }
 
   const handleSignup = async (e) => {
     e.preventDefault()
+    setAuthError('')
     const errs = validateSignup()
     if (Object.keys(errs).length > 0) { setErrors(errs); return }
     setLoading(true)
-    await new Promise(r => setTimeout(r, 900))
-    login({ name: signupData.name, email: signupData.email })
-    navigate('/')
-    setLoading(false)
+    try {
+      const userCredential = await createUserWithEmailAndPassword(auth, signupData.email, signupData.password)
+      const u = userCredential.user
+      await updateProfile(u, { displayName: signupData.name })
+      login({
+        name: signupData.name,
+        email: u.email,
+        uid: u.uid
+      })
+      navigate('/')
+    } catch (err) {
+      console.error(err)
+      setAuthError(err.code === 'auth/email-already-in-use' ? 'Email already in use' : 'Failed to create account')
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  const handleGoogleLogin = async () => {
+    setLoading(true)
+    setAuthError('')
+    try {
+      const result = await signInWithPopup(auth, googleProvider)
+      const u = result.user
+      login({
+        name: u.displayName,
+        email: u.email,
+        avatar: u.photoURL,
+        uid: u.uid
+      })
+      navigate('/')
+    } catch (err) {
+      console.error(err)
+      setAuthError('Google sign in failed')
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  const setupRecaptcha = () => {
+    if (window.recaptchaVerifier) return
+    window.recaptchaVerifier = new RecaptchaVerifier(auth, 'recaptcha-container', {
+      size: 'invisible',
+      callback: () => { }
+    })
+  }
+
+  const handleSendOtp = async (e) => {
+    e.preventDefault()
+    if (!phone) { setAuthError('Phone number required'); return }
+    setLoading(true)
+    setAuthError('')
+    try {
+      setupRecaptcha()
+      const confirmation = await signInWithPhoneNumber(auth, phone, window.recaptchaVerifier)
+      setConfirmationResult(confirmation)
+      setOtpSent(true)
+      addNotification('OTP Sent', `A verification code has been sent to ${phone}`, 'info')
+    } catch (err) {
+      console.error(err)
+      setAuthError('Failed to send OTP. Ensure number is in international format (e.g., +91...)')
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  const handleVerifyOtp = async (e) => {
+    e.preventDefault()
+    if (!otp) { setAuthError('OTP required'); return }
+    setLoading(true)
+    try {
+      const result = await confirmationResult.confirm(otp)
+      const u = result.user
+      login({
+        name: u.phoneNumber,
+        email: '',
+        uid: u.uid
+      })
+      navigate('/')
+    } catch (err) {
+      console.error(err)
+      setAuthError('Invalid OTP code')
+    } finally {
+      setLoading(false)
+    }
   }
 
   const switchMode = (m) => {
@@ -78,16 +189,16 @@ export default function Login() {
         />
         <div className="lv-content">
           <Link to="/" className="lv-logo">
-            <span>🌸</span>
+            <Sparkle size={28} weight="duotone" color="var(--white)" />
             <span>ZaraBeauty</span>
           </Link>
           <h2>Luxury Beauty,<br />Delivered to You</h2>
           <p>Join thousands of beauty enthusiasts who trust ZaraBeauty for their skincare, haircare, and makeup needs.</p>
           <div className="lv-perks">
-            <div className="lv-perk">✨ Exclusive member discounts</div>
-            <div className="lv-perk">🎁 Free birthday gift every year</div>
-            <div className="lv-perk">🚚 Free shipping on orders over $50</div>
-            <div className="lv-perk">💄 Early access to new launches</div>
+            <div className="lv-perk"><Sparkle size={18} weight="duotone" /> Exclusive member discounts</div>
+            <div className="lv-perk"><Gift size={18} weight="duotone" /> Free birthday gift every year</div>
+            <div className="lv-perk"><Truck size={18} weight="duotone" /> Free shipping on orders over $50</div>
+            <div className="lv-perk"><Lightning size={18} weight="duotone" /> Early access to new launches</div>
           </div>
         </div>
       </div>
@@ -103,74 +214,145 @@ export default function Login() {
 
           {/* Login Form */}
           {mode === 'login' && (
-            <form className="auth-form fade-up" onSubmit={handleLogin} noValidate>
-              <div className="form-welcome">
-                <h2>Welcome Back! 🌸</h2>
-                <p>Sign in to your ZaraBeauty account</p>
-              </div>
+            <div className="auth-form-wrapper fade-up">
+              {!phoneMode ? (
+                <form className="auth-form" onSubmit={handleLogin} noValidate>
+                  <div className="form-welcome">
+                    <h2>Welcome Back!</h2>
+                    <p>Sign in to your ZaraBeauty account</p>
+                  </div>
 
-              <div className="form-group">
-                <label>Email Address</label>
-                <div className="input-wrap">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-                  <input
-                    type="email"
-                    placeholder="hello@example.com"
-                    value={loginData.email}
-                    onChange={e => setLoginData({ ...loginData, email: e.target.value })}
-                    className={errors.email ? 'error' : ''}
-                  />
-                </div>
-                {errors.email && <span className="field-error">{errors.email}</span>}
-              </div>
+                  {authError && <div className="auth-message auth-message-error">{authError}</div>}
 
-              <div className="form-group">
-                <label>Password</label>
-                <div className="input-wrap">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-                  <input
-                    type={showPassword ? 'text' : 'password'}
-                    placeholder="Enter your password"
-                    value={loginData.password}
-                    onChange={e => setLoginData({ ...loginData, password: e.target.value })}
-                    className={errors.password ? 'error' : ''}
-                  />
-                  <button type="button" className="toggle-pw" onClick={() => setShowPassword(v => !v)}>
-                    {showPassword ? '👁️' : '🙈'}
+                  <div className="form-group">
+                    <label>Email Address</label>
+                    <div className="input-wrap">
+                      <Envelope size={18} weight="duotone" />
+                      <input
+                        type="email"
+                        placeholder="hello@example.com"
+                        value={loginData.email}
+                        onChange={e => setLoginData({ ...loginData, email: e.target.value })}
+                        className={errors.email ? 'error' : ''}
+                      />
+                    </div>
+                    {errors.email && <span className="field-error">{errors.email}</span>}
+                  </div>
+
+                  <div className="form-group">
+                    <label>Password</label>
+                    <div className="input-wrap">
+                      <Lock size={18} weight="duotone" />
+                      <input
+                        type={showPassword ? 'text' : 'password'}
+                        placeholder="Enter your password"
+                        value={loginData.password}
+                        onChange={e => setLoginData({ ...loginData, password: e.target.value })}
+                        className={errors.password ? 'error' : ''}
+                      />
+                      <button type="button" className="toggle-pw" onClick={() => setShowPassword(v => !v)}>
+                        {showPassword ? <Eye size={20} /> : <EyeSlash size={20} />}
+                      </button>
+                    </div>
+                    {errors.password && <span className="field-error">{errors.password}</span>}
+                  </div>
+
+                  <div className="form-row">
+                    <label className="checkbox-label">
+                      <input type="checkbox" /> Remember me
+                    </label>
+                    <a href="#" className="forgot-link">Forgot password?</a>
+                  </div>
+
+                  <button type="submit" className="btn btn-primary submit-btn" disabled={loading}>
+                    {loading ? <span className="spinner" /> : 'Sign In'}
                   </button>
-                </div>
-                {errors.password && <span className="field-error">{errors.password}</span>}
-              </div>
 
-              <div className="form-row">
-                <label className="checkbox-label">
-                  <input type="checkbox" /> Remember me
-                </label>
-                <a href="#" className="forgot-link">Forgot password?</a>
-              </div>
+                  <div className="phone-toggle">
+                    <button type="button" onClick={() => setPhoneMode(true)}>Sign in with Phone Number</button>
+                  </div>
 
-              <button type="submit" className="btn btn-primary submit-btn" disabled={loading}>
-                {loading ? <span className="spinner" /> : 'Sign In'}
-              </button>
+                  <div className="auth-divider">
+                    <span>Or continue with</span>
+                  </div>
+
+                  <div className="social-login">
+                    <button type="button" className="google-login-btn" onClick={handleGoogleLogin} disabled={loading}>
+                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="18px" height="18px"><path fill="#FFC107" d="M43.611,20.083H42V20H24v8h11.303c-1.649,4.657-6.08,8-11.303,8c-6.627,0-12-5.373-12-12c0-6.627,5.373-12,12-12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C12.955,4,4,12.955,4,24c0,11.045,8.955,20,20,20c11.045,0,20-8.955,20-20C44,22.659,43.862,21.35,43.611,20.083z" /><path fill="#FF3D00" d="M6.306,14.691l6.571,4.819C14.655,15.108,18.961,12,24,12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C16.318,4,9.656,8.337,6.306,14.691z" /><path fill="#4CAF50" d="M24,44c5.166,0,9.86-1.977,13.409-5.192l-6.19-5.238C29.211,35.091,26.715,36,24,36c-5.202,0-9.619-3.317-11.283-7.946l-6.522,5.025C9.505,39.556,16.227,44,24,44z" /><path fill="#1976D2" d="M43.611,20.083H42V20H24v8h11.303c-0.792,2.237-2.231,4.166-4.087,5.571c0.001-0.001,0.002-0.001,0.003-0.002l6.19,5.238C36.971,39.205,44,34,44,24C44,22.659,43.862,21.35,43.611,20.083z" /></svg>
+                      Google
+                    </button>
+                  </div>
+                </form>
+              ) : (
+                <form className="auth-form" onSubmit={otpSent ? handleVerifyOtp : handleSendOtp} noValidate>
+                  <div className="form-welcome">
+                    <h2>Phone Sign In</h2>
+                    <p>{otpSent ? 'Enter the code we sent to your phone' : 'Sign in with your mobile number'}</p>
+                  </div>
+
+                  {authError && <div className="auth-message auth-message-error">{authError}</div>}
+
+                  <div className="form-group">
+                    <label>Phone Number</label>
+                    <div className="input-wrap">
+                      <Phone size={18} weight="duotone" />
+                      <input
+                        type="tel"
+                        placeholder="+91 9876543210"
+                        value={phone}
+                        onChange={e => setPhone(e.target.value)}
+                        disabled={otpSent || loading}
+                      />
+                    </div>
+                  </div>
+
+                  {otpSent && (
+                    <div className="form-group">
+                      <label>Verification Code</label>
+                      <div className="input-wrap">
+                        <ShieldCheck size={18} weight="duotone" />
+                        <input
+                          type="text"
+                          placeholder="6-digit code"
+                          value={otp}
+                          onChange={e => setOtp(e.target.value)}
+                        />
+                      </div>
+                    </div>
+                  )}
+
+                  <div id="recaptcha-container"></div>
+
+                  <button type="submit" className="btn btn-primary submit-btn" disabled={loading}>
+                    {loading ? <span className="spinner" /> : (otpSent ? 'Verify Code' : 'Send OTP')}
+                  </button>
+
+                  <div className="phone-toggle">
+                    <button type="button" onClick={() => { setPhoneMode(false); setOtpSent(false); setAuthError(''); }}>Back to Email Sign In</button>
+                  </div>
+                </form>
+              )}
 
               <p className="switch-hint">
                 Don't have an account? <button type="button" onClick={() => switchMode('signup')}>Create one</button>
               </p>
-            </form>
+            </div>
           )}
 
           {/* Signup Form */}
           {mode === 'signup' && (
             <form className="auth-form fade-up" onSubmit={handleSignup} noValidate>
               <div className="form-welcome">
-                <h2>Join ZaraBeauty 🌸</h2>
+                <h2>Join ZaraBeauty</h2>
                 <p>Create your free account and start your glow journey</p>
               </div>
+
+              {authError && <div className="auth-message auth-message-error">{authError}</div>}
 
               <div className="form-group">
                 <label>Full Name</label>
                 <div className="input-wrap">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                  <User size={18} weight="duotone" />
                   <input
                     type="text"
                     placeholder="Your full name"
@@ -185,7 +367,7 @@ export default function Login() {
               <div className="form-group">
                 <label>Email Address</label>
                 <div className="input-wrap">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                  <Envelope size={18} weight="duotone" />
                   <input
                     type="email"
                     placeholder="hello@example.com"
@@ -200,7 +382,7 @@ export default function Login() {
               <div className="form-group">
                 <label>Password</label>
                 <div className="input-wrap">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                  <Lock size={18} weight="duotone" />
                   <input
                     type={showPassword ? 'text' : 'password'}
                     placeholder="Create a password (min. 6 chars)"
@@ -209,7 +391,7 @@ export default function Login() {
                     className={errors.password ? 'error' : ''}
                   />
                   <button type="button" className="toggle-pw" onClick={() => setShowPassword(v => !v)}>
-                    {showPassword ? '👁️' : '🙈'}
+                    {showPassword ? <Eye size={20} /> : <EyeSlash size={20} />}
                   </button>
                 </div>
                 {errors.password && <span className="field-error">{errors.password}</span>}
@@ -218,7 +400,7 @@ export default function Login() {
               <div className="form-group">
                 <label>Confirm Password</label>
                 <div className="input-wrap">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                  <Lock size={18} weight="duotone" />
                   <input
                     type="password"
                     placeholder="Repeat your password"
@@ -238,6 +420,17 @@ export default function Login() {
               <button type="submit" className="btn btn-primary submit-btn" disabled={loading}>
                 {loading ? <span className="spinner" /> : 'Create Account'}
               </button>
+
+              <div className="auth-divider">
+                <span>Or continue with</span>
+              </div>
+
+              <div className="social-login">
+                <button type="button" className="google-login-btn" onClick={handleGoogleLogin} disabled={loading}>
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="18px" height="18px"><path fill="#FFC107" d="M43.611,20.083H42V20H24v8h11.303c-1.649,4.657-6.08,8-11.303,8c-6.627,0-12-5.373-12-12c0-6.627,5.373-12,12-12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C12.955,4,4,12.955,4,24c0,11.045,8.955,20,20,20c11.045,0,20-8.955,20-20C44,22.659,43.862,21.35,43.611,20.083z" /><path fill="#FF3D00" d="M6.306,14.691l6.571,4.819C14.655,15.108,18.961,12,24,12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C16.318,4,9.656,8.337,6.306,14.691z" /><path fill="#4CAF50" d="M24,44c5.166,0,9.86-1.977,13.409-5.192l-6.19-5.238C29.211,35.091,26.715,36,24,36c-5.202,0-9.619-3.317-11.283-7.946l-6.522,5.025C9.505,39.556,16.227,44,24,44z" /><path fill="#1976D2" d="M43.611,20.083H42V20H24v8h11.303c-0.792,2.237-2.231,4.166-4.087,5.571c0.001-0.001,0.002-0.001,0.003-0.002l6.19,5.238C36.971,39.205,44,34,44,24C44,22.659,43.862,21.35,43.611,20.083z" /></svg>
+                  Google
+                </button>
+              </div>
 
               <p className="switch-hint">
                 Already have an account? <button type="button" onClick={() => switchMode('login')}>Sign in</button>

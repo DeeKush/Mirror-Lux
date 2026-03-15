@@ -1,5 +1,6 @@
 import { Link, useLocation } from 'react-router-dom'
 import { useStore } from '../context/StoreContext'
+import { House, ShoppingBag, Sparkle, Heart, ShoppingCart } from '@phosphor-icons/react'
 import './MobileBottomNav.css'
 
 export default function MobileBottomNav() {
@@ -7,11 +8,11 @@ export default function MobileBottomNav() {
   const { cartCount, wishlist } = useStore()
 
   const items = [
-    { to: '/', label: 'Home', icon: '🏠' },
-    { to: '/products', label: 'Shop', icon: '🛍️' },
-    { to: '/beauty-quiz', label: 'Quiz', icon: '✨' },
-    { to: '/wishlist', label: 'Wish', icon: '❤️', count: wishlist.length },
-    { to: '/cart', label: 'Cart', icon: '🧺', count: cartCount },
+    { to: '/', label: 'Home', icon: <House size={22} weight="duotone" /> },
+    { to: '/products', label: 'Shop', icon: <ShoppingBag size={22} weight="duotone" /> },
+    { to: '/beauty-quiz', label: 'Quiz', icon: <Sparkle size={22} weight="duotone" /> },
+    { to: '/wishlist', label: 'Wish', icon: <Heart size={22} weight="duotone" />, count: wishlist.length },
+    { to: '/cart', label: 'Cart', icon: <ShoppingCart size={22} weight="duotone" />, count: cartCount },
   ]
 
   if (location.pathname === '/login') {
