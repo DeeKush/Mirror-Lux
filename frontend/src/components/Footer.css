@@ -30,7 +30,7 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: .12em;
-  color: #fff;
+  color: #d4d4d4;
   margin-bottom: .3rem;
 }
 
@@ -56,7 +56,7 @@
   padding: .7rem 1rem;
   background: transparent;
   border: none;
-  color: #fff;
+  color: #d0d0d0;
   font-size: .8rem;
   outline: none;
   font-family: inherit;
@@ -109,7 +109,7 @@
   font-family: 'Playfair Display', serif;
   font-size: 1.5rem;
   font-weight: 700;
-  color: #fff;
+  color: #d8d8d8;
   letter-spacing: .02em;
 }
 
@@ -135,7 +135,7 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: .14em;
-  color: #fff;
+  color: #c8c8c8;
   margin-bottom: 1.25rem;
   font-family: inherit;
 }
@@ -153,7 +153,7 @@
   transition: color var(--transition);
 }
 
-.footer-section ul li a:hover { color: #fff; }
+.footer-section ul li a:hover { color: #d4d4d4; }
 
 /* 4. Contact */
 .footer-contact { font-style: normal; }
@@ -254,7 +254,7 @@
   font-size: .65rem;
   text-transform: uppercase;
   letter-spacing: .12em;
-  color: #444;
+  color: #666;
   white-space: nowrap;
 }
 
@@ -302,11 +302,11 @@
   flex-wrap: wrap;
 }
 
-.footer-bottom p { font-size: .72rem; color: #444; }
+.footer-bottom p { font-size: .72rem; color: #666; }
 
 .footer-tagline-bottom {
   font-style: italic;
-  color: #333;
+  color: #555;
 }
 
 /* ── Responsive ── */
