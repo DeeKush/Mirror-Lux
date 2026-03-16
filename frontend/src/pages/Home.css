@@ -138,7 +138,9 @@
 .marquee-track {
   display: flex;
   gap: 0;
-  animation: marquee 28s linear infinite;
+  width: max-content;
+  will-change: transform;
+  animation: marquee 22s linear infinite;
   white-space: nowrap;
 }
 
@@ -712,7 +714,8 @@
   .banner-actions { flex-direction: column; align-items: stretch; }
   .banner-actions .btn, .banner-actions .btn-outline-white { justify-content: center; width: 100%; }
   
-  .marquee-item { padding: 0 1.4rem; font-size: .76rem; }
+  .marquee-track { animation-duration: 16s; }
+  .marquee-item { padding: 0 1rem; font-size: .76rem; }
   
   .features-section, .categories-section, .new-arrivals-banner, .testimonials-section, .founder-section {
     padding-left: 1.25rem;
