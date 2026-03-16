@@ -20,6 +20,14 @@ import Account from './pages/Account'
 import Notifications from './pages/Notifications'
 import AdminLite from './pages/AdminLite'
 import SupportCenter from './pages/SupportCenter'
+import About from './pages/About'
+import Contact from './pages/Contact'
+import TrackOrder from './pages/TrackOrder'
+import ShippingPolicy from './pages/ShippingPolicy'
+import RefundPolicy from './pages/RefundPolicy'
+import Policies from './pages/Policies'
+import PrivacyPolicy from './pages/PrivacyPolicy'
+import Terms from './pages/Terms'
 import { useEffect } from 'react'
 
 function ScrollToTop() {
@@ -153,6 +161,70 @@ export default function App() {
             element={
               <Layout>
                 <BeautyJournal />
+              </Layout>
+            }
+          />
+          <Route
+            path="/about"
+            element={
+              <Layout>
+                <About />
+              </Layout>
+            }
+          />
+          <Route
+            path="/contact"
+            element={
+              <Layout>
+                <Contact />
+              </Layout>
+            }
+          />
+          <Route
+            path="/track-order"
+            element={
+              <Layout>
+                <TrackOrder />
+              </Layout>
+            }
+          />
+          <Route
+            path="/shipping-policy"
+            element={
+              <Layout>
+                <ShippingPolicy />
+              </Layout>
+            }
+          />
+          <Route
+            path="/refund-policy"
+            element={
+              <Layout>
+                <RefundPolicy />
+              </Layout>
+            }
+          />
+          <Route
+            path="/policies"
+            element={
+              <Layout>
+                <Policies />
+              </Layout>
+            }
+          />
+          <Route
+            path="/privacy-policy"
+            element={
+              <Layout>
+                <PrivacyPolicy />
+              </Layout>
+            }
+          />
+          <Route
+            path="/terms"
+            element={
+              <Layout>
+                <Terms />
               </Layout>
             }
           />

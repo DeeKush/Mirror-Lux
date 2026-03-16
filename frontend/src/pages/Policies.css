@@ -1,0 +1,125 @@
+/* ─── Policies Hub Page ─── */
+
+.policies-page {
+  background: var(--off-white);
+  padding-bottom: 5rem;
+}
+
+.policies-hero {
+  background: linear-gradient(135deg, #fff4f7 0%, #fffdf8 100%);
+  padding: 4rem 1.25rem 3rem;
+  border-bottom: 1px solid var(--gray-200);
+  text-align: center;
+}
+
+.policies-hero h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  margin: .75rem 0 1rem;
+}
+
+.policies-hero p {
+  max-width: 58ch;
+  margin: 0 auto;
+  color: var(--gray-600);
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.policies-grid-section { margin-top: 3rem; }
+
+.policies-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.policy-card {
+  background: #fff;
+  border: 1px solid var(--gray-200);
+  border-radius: 20px;
+  padding: 2rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: .75rem;
+  text-decoration: none;
+  color: inherit;
+  transition: box-shadow var(--transition), transform var(--transition), border-color var(--transition);
+}
+
+.policy-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-3px);
+  border-color: #f3d7df;
+}
+
+.policy-card-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: var(--pink-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--pink-dark);
+}
+
+.policy-card h2 {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.policy-card p {
+  font-size: .86rem;
+  color: var(--gray-600);
+  line-height: 1.75;
+  flex: 1;
+}
+
+.policy-card-cta {
+  font-size: .82rem;
+  font-weight: 600;
+  color: var(--pink-dark);
+  margin-top: .25rem;
+}
+
+/* ── Contact ── */
+.policies-contact {
+  margin-top: 4rem;
+}
+
+.policies-contact-inner {
+  background: linear-gradient(135deg, #fff4f7, #fffdf8);
+  border: 1px solid #f3d7df;
+  border-radius: 20px;
+  padding: 2.5rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.policies-contact-inner h3 {
+  font-size: 1.2rem;
+  margin-bottom: .4rem;
+}
+
+.policies-contact-inner p {
+  color: var(--gray-600);
+  font-size: .9rem;
+  max-width: 50ch;
+  line-height: 1.7;
+}
+
+.policies-contact-actions {
+  display: flex;
+  gap: .85rem;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 700px) {
+  .policies-grid { grid-template-columns: 1fr; }
+  .policies-contact-inner { flex-direction: column; text-align: center; }
+  .policies-contact-actions { justify-content: center; }
+}

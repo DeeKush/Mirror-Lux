@@ -1,0 +1,215 @@
+/* ─── Track Order Page ─── */
+
+.track-page {
+  background: var(--off-white);
+  padding-bottom: 5rem;
+}
+
+.track-hero {
+  background: linear-gradient(135deg, #fff4f7 0%, #fffdf8 100%);
+  padding: 4rem 1.25rem 3rem;
+  border-bottom: 1px solid var(--gray-200);
+  text-align: center;
+}
+
+.track-hero h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  margin: .75rem 0 1rem;
+}
+
+.track-hero p {
+  max-width: 55ch;
+  margin: 0 auto;
+  color: var(--gray-600);
+  line-height: 1.75;
+}
+
+.track-body {
+  display: grid;
+  grid-template-columns: 1.4fr .7fr;
+  gap: 2.5rem;
+  align-items: start;
+  margin-top: 3rem;
+}
+
+/* ── Form card ── */
+.track-form-card {
+  background: #fff;
+  border: 1px solid var(--gray-200);
+  border-radius: 20px;
+  padding: 2.5rem 2rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.track-form-card h2 {
+  font-size: 1.3rem;
+  margin-bottom: 1.75rem;
+}
+
+.track-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.track-form .form-group { display: flex; flex-direction: column; gap: .4rem; }
+
+.track-form label {
+  font-size: .8rem;
+  font-weight: 600;
+  color: var(--gray-700);
+  letter-spacing: .02em;
+}
+
+.track-form label span { color: var(--pink-dark); }
+
+.track-form input {
+  padding: .75rem 1rem;
+  border: 1.5px solid var(--gray-200);
+  border-radius: 10px;
+  font-size: .9rem;
+  font-family: inherit;
+  color: var(--black);
+  background: var(--off-white);
+  outline: none;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.track-form input:focus {
+  border-color: var(--pink);
+  box-shadow: 0 0 0 3px rgba(244,167,185,.18);
+  background: #fff;
+}
+
+.track-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  margin-top: .25rem;
+}
+
+/* ── Result ── */
+.track-result {
+  margin-top: 2rem;
+  padding: 2rem;
+  background: var(--off-white);
+  border: 1px dashed var(--gray-200);
+  border-radius: 14px;
+  text-align: center;
+}
+
+.track-result svg { color: var(--gray-400); margin-bottom: .85rem; }
+
+.track-result h3 {
+  font-size: 1.1rem;
+  margin-bottom: .5rem;
+}
+
+.track-result p {
+  color: var(--gray-600);
+  font-size: .88rem;
+  line-height: 1.7;
+  max-width: 44ch;
+  margin: 0 auto .7rem;
+}
+
+.track-result p a {
+  color: var(--pink-dark);
+  font-weight: 600;
+}
+
+.track-result .btn { margin-top: 1rem; }
+
+/* ── Help sidebar ── */
+.track-help {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  position: sticky;
+  top: 90px;
+}
+
+.track-help-card {
+  background: #fff;
+  border: 1px solid var(--gray-200);
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.track-help-card h3 {
+  font-size: 1rem;
+  margin-bottom: 1rem;
+}
+
+.track-help-steps {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: .9rem;
+}
+
+.track-help-steps li {
+  display: flex;
+  align-items: flex-start;
+  gap: .85rem;
+  font-size: .84rem;
+  color: var(--gray-600);
+  line-height: 1.6;
+}
+
+.step-num {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--pink-light);
+  color: var(--pink-dark);
+  font-size: .72rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1px;
+}
+
+.track-help-support p {
+  font-size: .84rem;
+  color: var(--gray-600);
+  line-height: 1.7;
+  margin-bottom: 1rem;
+}
+
+.track-help-contact {
+  display: flex;
+  flex-direction: column;
+  gap: .65rem;
+}
+
+.track-help-contact > div {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  font-size: .83rem;
+  color: var(--gray-600);
+}
+
+.track-help-contact svg { flex-shrink: 0; color: var(--pink-dark); }
+
+.track-help-contact a {
+  color: var(--gray-600);
+  transition: color var(--transition);
+}
+
+.track-help-contact a:hover { color: var(--pink-dark); }
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+  .track-body { grid-template-columns: 1fr; }
+  .track-help { position: static; }
+}
+
+@media (max-width: 540px) {
+  .track-form-card { padding: 1.5rem 1rem; }
+}
