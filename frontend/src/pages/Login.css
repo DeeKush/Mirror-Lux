@@ -177,7 +177,7 @@
   align-items: center;
 }
 
-.input-wrap svg {
+.input-wrap > svg {
   position: absolute;
   left: .9rem;
   color: var(--gray-400);
@@ -195,6 +195,8 @@
   color: var(--black);
   transition: all var(--transition);
   outline: none;
+  position: relative;
+  z-index: 1;
 }
 
 .input-wrap input:focus {
@@ -217,10 +219,16 @@
 .toggle-pw {
   position: absolute;
   right: .75rem;
+  top: 50%;
+  transform: translateY(-50%);
   border: none;
   background: none;
   font-size: .9rem;
   cursor: pointer;
+  display: flex;
+  align-items: center;
+  color: var(--gray-400);
+  z-index: 2;
 }
 
 /* Form row */

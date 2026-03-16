@@ -18,8 +18,10 @@ export default function Login() {
   const initialMode = searchParams.get('mode') === 'signup' ? 'signup' : 'login'
   const [mode, setMode] = useState(initialMode)
 
-  const [loginData, setLoginData] = useState({ email: '', password: '' })
+  const [loginData, setLoginData] = useState({ email: localStorage.getItem('zb_remember_email') || '', password: '' })
   const [signupData, setSignupData] = useState({ name: '', email: '', password: '', confirm: '' })
+  const [rememberMe, setRememberMe] = useState(!!localStorage.getItem('zb_remember_email'))
+  const [termsAccepted, setTermsAccepted] = useState(false)
   const [phone, setPhone] = useState('')
   const [otp, setOtp] = useState('')
   const [otpSent, setOtpSent] = useState(false)
@@ -54,6 +56,7 @@ export default function Login() {
     if (!signupData.password) e.password = 'Password is required'
     else if (signupData.password.length < 6) e.password = 'Minimum 6 characters'
     if (signupData.password !== signupData.confirm) e.confirm = 'Passwords do not match'
+    if (!termsAccepted) e.terms = 'You must agree to the Terms & Privacy Policy'
     return e
   }
 
@@ -67,6 +70,11 @@ export default function Login() {
     try {
       const userCredential = await signInWithEmailAndPassword(auth, loginData.email, loginData.password)
       const u = userCredential.user
+      if (rememberMe) {
+        localStorage.setItem('zb_remember_email', loginData.email)
+      } else {
+        localStorage.removeItem('zb_remember_email')
+      }
       login({
         name: u.displayName || u.email.split('@')[0],
         email: u.email,
@@ -100,7 +108,11 @@ export default function Login() {
       navigate('/')
     } catch (err) {
       console.error(err)
-      setAuthError(err.code === 'auth/email-already-in-use' ? 'Email already in use' : 'Failed to create account')
+      if (err.code === 'auth/email-already-in-use') {
+        setAuthError('email-in-use')
+      } else {
+        setAuthError('Failed to create account')
+      }
     } finally {
       setLoading(false)
     }
@@ -249,6 +261,7 @@ export default function Login() {
                       <input
                         type="email"
                         placeholder="hello@example.com"
+                        autoComplete="email"
                         value={loginData.email}
                         onChange={e => setLoginData({ ...loginData, email: e.target.value })}
                         className={errors.email ? 'error' : ''}
@@ -264,9 +277,11 @@ export default function Login() {
                       <input
                         type={showPassword ? 'text' : 'password'}
                         placeholder="Enter your password"
+                        autoComplete="current-password"
                         value={loginData.password}
                         onChange={e => setLoginData({ ...loginData, password: e.target.value })}
                         className={errors.password ? 'error' : ''}
+                        style={{ paddingRight: '2.75rem' }}
                       />
                       <button type="button" className="toggle-pw" onClick={() => setShowPassword(v => !v)}>
                         {showPassword ? <Eye size={20} /> : <EyeSlash size={20} />}
@@ -277,7 +292,7 @@ export default function Login() {
 
                   <div className="form-row">
                     <label className="checkbox-label">
-                      <input type="checkbox" /> Remember me
+                      <input type="checkbox" checked={rememberMe} onChange={e => setRememberMe(e.target.checked)} /> Remember me
                     </label>
                     <a href="#" className="forgot-link">Forgot password?</a>
                   </div>
@@ -365,7 +380,14 @@ export default function Login() {
                 <p>Create your free account and start your glow journey</p>
               </div>
 
-              {authError && <div className="auth-message auth-message-error">{authError}</div>}
+                  {authError === 'email-in-use' ? (
+                    <div className="auth-message auth-message-error">
+                      This email is already registered.{' '}
+                      <button type="button" style={{ background: 'none', border: 'none', color: 'var(--pink-dark)', fontWeight: 600, cursor: 'pointer', textDecoration: 'underline' }} onClick={() => switchMode('login')}>Sign In instead</button>
+                    </div>
+                  ) : authError ? (
+                    <div className="auth-message auth-message-error">{authError}</div>
+                  ) : null}
 
               <div className="form-group">
                 <label>Full Name</label>
@@ -374,6 +396,7 @@ export default function Login() {
                   <input
                     type="text"
                     placeholder="Your full name"
+                    autoComplete="name"
                     value={signupData.name}
                     onChange={e => setSignupData({ ...signupData, name: e.target.value })}
                     className={errors.name ? 'error' : ''}
@@ -389,6 +412,7 @@ export default function Login() {
                   <input
                     type="email"
                     placeholder="hello@example.com"
+                    autoComplete="email"
                     value={signupData.email}
                     onChange={e => setSignupData({ ...signupData, email: e.target.value })}
                     className={errors.email ? 'error' : ''}
@@ -404,9 +428,11 @@ export default function Login() {
                   <input
                     type={showPassword ? 'text' : 'password'}
                     placeholder="Create a password (min. 6 chars)"
+                    autoComplete="new-password"
                     value={signupData.password}
                     onChange={e => setSignupData({ ...signupData, password: e.target.value })}
                     className={errors.password ? 'error' : ''}
+                    style={{ paddingRight: '2.75rem' }}
                   />
                   <button type="button" className="toggle-pw" onClick={() => setShowPassword(v => !v)}>
                     {showPassword ? <Eye size={20} /> : <EyeSlash size={20} />}
@@ -422,6 +448,7 @@ export default function Login() {
                   <input
                     type="password"
                     placeholder="Repeat your password"
+                    autoComplete="new-password"
                     value={signupData.confirm}
                     onChange={e => setSignupData({ ...signupData, confirm: e.target.value })}
                     className={errors.confirm ? 'error' : ''}
@@ -431,9 +458,10 @@ export default function Login() {
               </div>
 
               <label className="checkbox-label accept">
-                <input type="checkbox" required />
-                I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>
+                <input type="checkbox" checked={termsAccepted} onChange={e => setTermsAccepted(e.target.checked)} />
+                I agree to the <Link to="/terms" target="_blank">Terms of Service</Link> and <Link to="/privacy-policy" target="_blank">Privacy Policy</Link>
               </label>
+              {errors.terms && <span className="field-error" style={{ marginTop: '-.5rem', marginBottom: '.75rem', display: 'block' }}>{errors.terms}</span>}
 
               <button type="submit" className="btn btn-primary submit-btn" disabled={loading}>
                 {loading ? <span className="spinner" /> : 'Create Account'}
