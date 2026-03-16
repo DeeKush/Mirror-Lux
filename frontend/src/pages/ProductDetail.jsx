@@ -6,6 +6,7 @@ import ProductCard from '../components/ProductCard'
 import { formatINR } from '../utils/currency'
 import { applyImageFallback } from '../utils/media'
 import { getInventoryMeta } from '../services/inventoryService'
+import VirtualLipTryOn from '../components/VirtualLipTryOn'
 import './ProductDetail.css'
 
 function StarRating({ rating, interactive = false, onRate }) {
@@ -67,12 +68,10 @@ export default function ProductDetail() {
   const [editingReviewId, setEditingReviewId] = useState(null)
   const [reviewFilters, setReviewFilters] = useState({ skinType: 'all', verifiedOnly: false, withPhotos: false })
   const [shadeInput, setShadeInput] = useState({ undertone: 'Neutral', depth: 'Medium' })
-  const [cameraOn, setCameraOn] = useState(false)
+  const [cameraOn, setCameraOn] = useState(() => localStorage.getItem('virtualTryOnEnabled') === 'true')
   const [showIssueForm, setShowIssueForm] = useState(false)
   const [issueForm, setIssueForm] = useState({ issueType: 'Quality issue', details: '', email: user?.email || '', proofImage: '' })
   const [socialProof] = useState(() => ({ viewing: Math.floor(Math.random() * 22) + 9, soldToday: Math.floor(Math.random() * 50) + 10 }))
-  const tryOnVideoRef = useRef(null)
-  const tryOnStreamRef = useRef(null)
 
   if (!product) {
     return (
@@ -171,31 +170,6 @@ export default function ProductDetail() {
 
     return Object.entries(glossary).filter(([key]) => product.ingredients.toLowerCase().includes(key))
   }, [product.ingredients])
-
-  useEffect(() => {
-    const start = async () => {
-      try {
-        const stream = await navigator.mediaDevices?.getUserMedia?.({ video: true })
-        if (!stream || !tryOnVideoRef.current) return
-        tryOnStreamRef.current = stream
-        tryOnVideoRef.current.srcObject = stream
-      } catch {
-        // Ignore camera denial and keep UI usable.
-      }
-    }
-
-    if (cameraOn) start()
-
-    return () => {
-      if (tryOnStreamRef.current) {
-        tryOnStreamRef.current.getTracks().forEach((track) => track.stop())
-        tryOnStreamRef.current = null
-      }
-      if (tryOnVideoRef.current) {
-        tryOnVideoRef.current.srcObject = null
-      }
-    }
-  }, [cameraOn])
 
   return (
     <div className="product-detail-page">
@@ -401,15 +375,14 @@ export default function ProductDetail() {
                 </select>
               </div>
               <p>Recommended shade: <strong>{shadeSuggestion}</strong></p>
-              <button className="btn btn-outline" onClick={() => setCameraOn((prev) => !prev)}>
+              <button className="btn btn-outline" onClick={() => setCameraOn((prev) => {
+                const nextState = !prev;
+                localStorage.setItem('virtualTryOnEnabled', nextState ? 'true' : 'false');
+                return nextState;
+              })}>
                 {cameraOn ? 'Close Virtual Try-On' : 'Try On Virtually'}
               </button>
-              {cameraOn && (
-                <div className="tryon-preview">
-                  <video autoPlay muted playsInline ref={tryOnVideoRef} />
-                  <span className="tryon-overlay">{shadeSuggestion}</span>
-                </div>
-              )}
+              <VirtualLipTryOn shadeSuggestion={shadeSuggestion} isActive={cameraOn} />
             </div>
           )}
         </div>
