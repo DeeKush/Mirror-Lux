@@ -54,9 +54,17 @@ function normalizeUser(user) {
 function normalizeProduct(product, fallbackId) {
   if (!product || typeof product !== 'object') return null
 
-  const safeImages = Array.isArray(product.images)
-    ? product.images.filter((img) => typeof img === 'string' && img.trim())
-    : (typeof product.images === 'string' && product.images.trim() ? [product.images.trim()] : [])
+  let safeImages = []
+  if (Array.isArray(product.images)) {
+    safeImages = product.images.filter((img) => typeof img === 'string' && img.trim())
+  } else if (product.images && typeof product.images === 'object') {
+    if (product.images.front) safeImages.push(product.images.front)
+    if (product.images.back) safeImages.push(product.images.back)
+    if (product.images.side) safeImages.push(product.images.side)
+    if (Array.isArray(product.images.gallery)) safeImages.push(...product.images.gallery.filter(Boolean))
+  } else if (typeof product.images === 'string' && product.images.trim()) {
+    safeImages = [product.images.trim()]
+  }
 
   const safeTags = Array.isArray(product.tags)
     ? product.tags.filter((tag) => typeof tag === 'string' && tag.trim())
