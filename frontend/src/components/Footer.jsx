@@ -25,14 +25,6 @@ const TRUST_BADGES = [
   },
 ]
 
-const PAYMENT_METHODS = [
-  { code: 'UPI', label: 'UPI' },
-  { code: 'CARD', label: 'Cards' },
-  { code: 'NB', label: 'Net Banking' },
-  { code: 'WALLET', label: 'Wallets' },
-  { code: 'COD', label: 'Cash on Delivery' },
-]
-
 export default function Footer() {
   const year = new Date().getFullYear()
   const [email, setEmail] = useState('')
@@ -145,24 +137,6 @@ export default function Footer() {
               {i < TRUST_BADGES.length - 1 && <span className="trust-divider" aria-hidden="true" />}
             </>
           ))}
-        </div>
-      </div>
-
-      {/* ── Payments + Live Chat ── */}
-      <div className="footer-mid">
-        <div className="container footer-mid-inner">
-          <div className="footer-payments" aria-label="Payment methods accepted">
-            <span className="footer-mid-label">We Accept</span>
-            <div className="payment-badges">
-              {PAYMENT_METHODS.map((pm) => (
-                <span key={pm.code} className="payment-badge">{pm.label}</span>
-              ))}
-            </div>
-          </div>
-          <div className="footer-livechat">
-            Need help?{' '}
-            <Link to="/support" className="livechat-link">Chat with our beauty experts 💬</Link>
-          </div>
         </div>
       </div>
 

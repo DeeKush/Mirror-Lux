@@ -4,8 +4,6 @@ import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import Toast from './components/Toast'
 import MobileBottomNav from './components/MobileBottomNav'
-import InstallPrompt from './components/InstallPrompt'
-import LiveAdvisor from './components/LiveAdvisor'
 import Home from './pages/Home'
 import Products from './pages/Products'
 import ProductDetail from './pages/ProductDetail'
@@ -44,8 +42,6 @@ function Layout({ children }) {
       <Footer />
       <Toast />
       <MobileBottomNav />
-      <InstallPrompt />
-      <LiveAdvisor />
     </>
   )
 }
