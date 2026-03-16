@@ -104,7 +104,19 @@ export default function Products() {
   const availableBrands = useMemo(() => ['all', ...new Set(catalog.map((item) => item.brand))], [catalog])
 
   const filtered = useMemo(() => {
-    let list = [...catalog]
+    // Normalize each product so Firestore products with string tags / missing fields don't crash
+    const normalize = (p) => ({
+      ...p,
+      name: p.name || '',
+      brand: p.brand || '',
+      category: p.category || '',
+      tags: Array.isArray(p.tags) ? p.tags : (typeof p.tags === 'string' ? p.tags.split(',').map(t => t.trim()).filter(Boolean) : []),
+      price: Number(p.price) || 0,
+      rating: Number(p.rating) || 0,
+      stock: Number(p.stock) || 0,
+    })
+
+    let list = catalog.map(normalize)
 
     if (filters.category !== 'all') {
       list = list.filter(p => p.category === filters.category)
@@ -145,6 +157,7 @@ export default function Products() {
 
     return list
   }, [filters, catalog])
+
 
   const compareRows = useMemo(() => {
     const rows = [
