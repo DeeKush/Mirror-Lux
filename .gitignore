@@ -24,3 +24,4 @@ npm-debug.log*
 # Editor
 .DS_Store
 .vscode/
+.idea/

@@ -28,6 +28,14 @@ export default function Cart() {
     }
   }
 
+  const handleCheckout = () => {
+    navigate('/checkout', {
+      state: {
+        couponCode: promoApplied ? 'ZARA10' : '',
+      },
+    })
+  }
+
   if (cart.length === 0) {
     return (
       <div className="cart-empty">
@@ -191,12 +199,4 @@ export default function Cart() {
       )}
     </div>
   )
-
-  function handleCheckout() {
-    navigate('/checkout', {
-      state: {
-        couponCode: promoApplied ? 'ZARA10' : '',
-      },
-    })
-  }
 }

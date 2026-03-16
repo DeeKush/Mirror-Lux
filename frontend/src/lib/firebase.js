@@ -22,12 +22,17 @@ const hasCoreFirebaseConfig = Boolean(
     firebaseConfig.appId,
 );
 
+if (!hasCoreFirebaseConfig) {
+    console.warn("Firebase configuration is missing or incomplete. Check your .env file.");
+}
+
 // Initialize Firebase App safely. Missing/invalid config should not crash the whole app.
 let appInstance = null;
 if (hasCoreFirebaseConfig) {
     try {
         appInstance = initializeApp(firebaseConfig);
-    } catch {
+    } catch (error) {
+        console.error("Firebase initialization failed:", error);
         appInstance = null;
     }
 }
