@@ -16,7 +16,7 @@ export default function Cart() {
   const discount = promoApplied ? cartTotal * 0.1 : 0
   const shipping = cartTotal >= 50 ? 0 : 5.99
   const finalTotal = cartTotal - discount + shipping
-  const catalog = [...products, ...customProducts]
+  const catalog = Object.values([...products, ...customProducts].reduce((acc, p) => { acc[p.id?.toString()] = p; return acc; }, {}))
   const cartCategories = [...new Set(cart.map((item) => item.category))]
   const recommendations = catalog
     .filter((item) => cartCategories.includes(item.category) && !cart.some((cartItem) => cartItem.id === item.id))

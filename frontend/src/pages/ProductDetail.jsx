@@ -51,7 +51,7 @@ export default function ProductDetail() {
     submitIssueReport,
   } = useStore()
 
-  const catalog = [...products, ...customProducts]
+  const catalog = Object.values([...products, ...customProducts].reduce((acc, p) => { acc[p.id?.toString()] = p; return acc; }, {}))
   const product = catalog.find(p => p.id === parseInt(id, 10))
 
   const [activeImage, setActiveImage] = useState(0)

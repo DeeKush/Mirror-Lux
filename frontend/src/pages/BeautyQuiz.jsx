@@ -64,7 +64,7 @@ export default function BeautyQuiz() {
       : answers.budget === '₹5,000 - ₹8,000' ? 80
       : Infinity
 
-    const catalog = [...products, ...customProducts]
+    const catalog = Object.values([...products, ...customProducts].reduce((acc, p) => { acc[p.id?.toString()] = p; return acc; }, {}))
 
     const ranked = catalog
       .map((product) => {

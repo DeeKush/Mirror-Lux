@@ -16,7 +16,7 @@ import BeautyQuiz from './pages/BeautyQuiz'
 import OrderHistory from './pages/OrderHistory'
 import Account from './pages/Account'
 import Notifications from './pages/Notifications'
-import AdminLite from './pages/AdminLite'
+import AdminLayout from './admin/AdminLayout'
 import SupportCenter from './pages/SupportCenter'
 import About from './pages/About'
 import Contact from './pages/Contact'
@@ -137,10 +137,10 @@ export default function App() {
             }
           />
           <Route
-            path="/admin-lite"
+            path="/admin/*"
             element={
               <Layout>
-                <AdminLite />
+                <AdminLayout />
               </Layout>
             }
           />

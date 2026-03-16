@@ -125,7 +125,7 @@ export default function Checkout() {
       // and place the order directly. This lets you test the full checkout flow locally.
       if (!window.Razorpay || !import.meta.env.VITE_RAZORPAY_KEY_ID) {
         console.warn('[DEV MODE] Razorpay not available — placing order directly without payment modal.')
-        const order = placeOrder({
+        const order = await placeOrder({
           address: { ...form, deliverySlot, giftMessage },
           paymentMethod: 'Mock Payment (Dev)',
           couponCode: appliedCoupon,
@@ -152,7 +152,7 @@ export default function Checkout() {
               razorpay_signature: response.razorpay_signature,
             })
             if (verifyRes.success) {
-              const order = placeOrder({
+              const order = await placeOrder({
                 address: { ...form, deliverySlot, giftMessage },
                 paymentMethod: 'Razorpay / UPI',
                 couponCode: appliedCoupon,

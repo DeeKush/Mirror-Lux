@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, Fragment } from 'react'
 import { Link } from 'react-router-dom'
 import './Footer.css'
 
@@ -129,13 +129,13 @@ export default function Footer() {
       <div className="footer-trust" role="list" aria-label="Trust badges">
         <div className="container footer-trust-inner">
           {TRUST_BADGES.map((badge, i) => (
-            <>
-              <div key={badge.label} className="trust-badge" role="listitem">
+            <Fragment key={badge.label}>
+              <div className="trust-badge" role="listitem">
                 <span className="trust-icon" aria-hidden="true">{badge.svg}</span>
                 <span className="trust-label">{badge.label}</span>
               </div>
               {i < TRUST_BADGES.length - 1 && <span className="trust-divider" aria-hidden="true" />}
-            </>
+            </Fragment>
           ))}
         </div>
       </div>

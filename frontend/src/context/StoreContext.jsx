@@ -4,6 +4,8 @@ import { createOrder } from '../services/orderService'
 import { createReview, getReviewStats } from '../services/reviewService'
 import { createIssueReport, createReturnRequest, isReturnEligible } from '../services/supportService'
 import { BEAUTY_FALLBACK_IMAGE } from '../utils/media'
+import { db } from '../lib/firebase'
+import { collection, getDocs, setDoc, doc, serverTimestamp } from 'firebase/firestore'
 
 const StoreContext = createContext(null)
 
@@ -354,6 +356,9 @@ function reducer(state, action) {
       return { ...state, searchHistory: [term, ...deduped].slice(0, 8) }
     }
 
+    case 'SET_CUSTOM_PRODUCTS':
+      return { ...state, customProducts: action.payload }
+
     case 'CLEAR_SEARCH_HISTORY':
       return { ...state, searchHistory: [] }
 
@@ -365,6 +370,22 @@ function reducer(state, action) {
 export function StoreProvider({ children }) {
   const [state, dispatch] = useReducer(reducer, undefined, loadInitialState)
   const [toasts, setToasts] = useState([])
+
+  useEffect(() => {
+    async function initFirestoreProducts() {
+      if (!db) return
+      try {
+        const snap = await getDocs(collection(db, 'products'))
+        const firestoreProducts = []
+        snap.forEach(d => firestoreProducts.push({ id: d.id, ...d.data() }))
+        // Overwrite standard customProducts with live Firestore feed
+        dispatch({ type: 'SET_CUSTOM_PRODUCTS', payload: firestoreProducts })
+      } catch (err) {
+        console.error("Failed to fetch products from Firestore", err)
+      }
+    }
+    initFirestoreProducts()
+  }, [])
 
   useEffect(() => {
     saveJsonStorage(STORAGE_KEY, {
@@ -471,7 +492,7 @@ export function StoreProvider({ children }) {
     dispatch({ type: 'ADD_RECENTLY_VIEWED', product })
   }, [])
 
-  const placeOrder = ({ address, paymentMethod, couponCode = '', discount = 0, shipping = 0 }) => {
+  const placeOrder = async ({ address, paymentMethod, couponCode = '', discount = 0, shipping = 0 }) => {
     if (!state.cart.length) {
       return null
     }
@@ -485,6 +506,21 @@ export function StoreProvider({ children }) {
       discount,
       shipping,
     })
+    
+    // Sync order back to Firestore
+    if (db) {
+      try {
+        await setDoc(doc(db, 'orders', order.id), {
+          ...order,
+          userId: state.user?.uid || 'guest',
+          orderStatus: 'Pending',
+          totalPrice: order.summary.total,
+          createdAt: serverTimestamp()
+        })
+      } catch (err) {
+        console.error("Error saving order to firestore", err)
+      }
+    }
 
     dispatch({ type: 'PLACE_ORDER', order })
     dispatch({ type: 'SAVE_ADDRESS', address })

@@ -282,7 +282,11 @@ export default function Navbar() {
                     <Link to="/notifications" className="dropdown-item" onClick={() => setUserMenuOpen(false)}>
                       <Bell size={16} weight="duotone" /> Notifications {notifications.some((note) => !note.read) ? '•' : ''}
                     </Link>
-                    <Link to="/admin-lite" className="dropdown-item" onClick={() => setUserMenuOpen(false)}><Wrench size={16} weight="duotone" /> Admin Lite</Link>
+                    {user?.role === 'admin' && (
+                      <Link to="/admin" className="dropdown-item" onClick={() => setUserMenuOpen(false)}>
+                        <Wrench size={16} weight="duotone" /> Admin Dashboard
+                      </Link>
+                    )}
                     <div className="dropdown-divider" />
                     <button className="dropdown-item danger" onClick={() => { logout(); setUserMenuOpen(false) }}>Sign Out</button>
                   </>

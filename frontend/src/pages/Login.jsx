@@ -9,7 +9,8 @@ import {
   RecaptchaVerifier,
   updateProfile
 } from 'firebase/auth'
-import { auth, googleProvider } from '../lib/firebase'
+import { auth, googleProvider, db } from '../lib/firebase'
+import { doc, getDoc, setDoc, serverTimestamp } from 'firebase/firestore'
 import { Sparkle, Eye, EyeSlash, Envelope, Lock, User, Phone, ShieldCheck, Gift, Truck, Lightning } from '@phosphor-icons/react'
 import './Login.css'
 
@@ -70,6 +71,27 @@ export default function Login() {
     try {
       const userCredential = await signInWithEmailAndPassword(auth, loginData.email, loginData.password)
       const u = userCredential.user
+      
+      let userRole = 'user'
+      if (db) {
+        try {
+          const userRef = doc(db, 'users', u.uid)
+          const snap = await getDoc(userRef)
+          if (!snap.exists()) {
+            await setDoc(userRef, {
+              name: u.displayName || u.email?.split('@')[0] || 'User',
+              email: u.email || '',
+              role: 'user', // default role
+              createdAt: serverTimestamp()
+            })
+          } else {
+            userRole = snap.data().role || 'user'
+          }
+        } catch (dbErr) {
+          console.error("Error ensuring user exists in db", dbErr)
+        }
+      }
+
       if (rememberMe) {
         localStorage.setItem('zb_remember_email', loginData.email)
       } else {
@@ -78,7 +100,8 @@ export default function Login() {
       login({
         name: u.displayName || u.email.split('@')[0],
         email: u.email,
-        uid: u.uid
+        uid: u.uid,
+        role: userRole
       })
       navigate('/')
     } catch (err) {
@@ -100,10 +123,26 @@ export default function Login() {
       const userCredential = await createUserWithEmailAndPassword(auth, signupData.email, signupData.password)
       const u = userCredential.user
       await updateProfile(u, { displayName: signupData.name })
+      
+      let userRole = 'user'
+      if (db) {
+        try {
+          await setDoc(doc(db, 'users', u.uid), {
+            name: signupData.name,
+            email: u.email || '',
+            role: 'user',
+            createdAt: serverTimestamp()
+          })
+        } catch (dbErr) {
+          console.error("Failed to save new user to firestore", dbErr)
+        }
+      }
+
       login({
         name: signupData.name,
         email: u.email,
-        uid: u.uid
+        uid: u.uid,
+        role: userRole
       })
       navigate('/')
     } catch (err) {
@@ -128,11 +167,33 @@ export default function Login() {
     try {
       const result = await signInWithPopup(auth, googleProvider)
       const u = result.user
+
+      let userRole = 'user'
+      if (db) {
+        try {
+          const userRef = doc(db, 'users', u.uid)
+          const snap = await getDoc(userRef)
+          if (!snap.exists()) {
+            await setDoc(userRef, {
+              name: u.displayName || u.email?.split('@')[0] || 'User',
+              email: u.email || '',
+              role: 'user',
+              createdAt: serverTimestamp()
+            })
+          } else {
+            userRole = snap.data().role || 'user'
+          }
+        } catch (dbErr) {
+          console.error("Failed to save google user to firestore", dbErr)
+        }
+      }
+
       login({
         name: u.displayName || u.email?.split('@')[0] || 'User',
         email: u.email,
         avatar: u.photoURL,
-        uid: u.uid
+        uid: u.uid,
+        role: userRole
       })
       navigate('/')
     } catch (err) {
@@ -189,10 +250,32 @@ export default function Login() {
     try {
       const result = await confirmationResult.confirm(otp)
       const u = result.user
+      
+      let userRole = 'user'
+      if (db) {
+        try {
+          const userRef = doc(db, 'users', u.uid)
+          const snap = await getDoc(userRef)
+          if (!snap.exists()) {
+            await setDoc(userRef, {
+              name: u.phoneNumber || 'User',
+              email: '',
+              role: 'user',
+              createdAt: serverTimestamp()
+            })
+          } else {
+            userRole = snap.data().role || 'user'
+          }
+        } catch (dbErr) {
+          console.error("Failed to save phone user to firestore", dbErr)
+        }
+      }
+
       login({
         name: u.phoneNumber,
         email: '',
-        uid: u.uid
+        uid: u.uid,
+        role: userRole
       })
       navigate('/')
     } catch (err) {

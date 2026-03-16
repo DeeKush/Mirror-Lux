@@ -50,7 +50,7 @@ export default function Products() {
   const [showDifferencesOnly, setShowDifferencesOnly] = useState(false)
   const compareTableRef = useRef(null)
 
-  const catalog = useMemo(() => [...products, ...customProducts], [customProducts])
+  const catalog = useMemo(() => Object.values([...products, ...customProducts].reduce((acc, p) => { acc[p.id?.toString()] = p; return acc; }, {})), [customProducts])
 
   const [filters, setFilters] = useState({
     category: searchParams.get('category') || 'all',

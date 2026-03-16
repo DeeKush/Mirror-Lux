@@ -11,7 +11,7 @@ const IconMap = { Sparkle, Wind, Palette, Drop, HandHeart }
 export default function Home() {
   const { customProducts, recentlyViewed, orders, membership, user } = useStore()
   const [activeSlide, setActiveSlide] = useState(0)
-  const catalog = useMemo(() => [...products, ...customProducts], [customProducts])
+  const catalog = useMemo(() => Object.values([...products, ...customProducts].reduce((acc, p) => { acc[p.id?.toString()] = p; return acc; }, {})), [customProducts])
 
   const featured = useMemo(() => catalog.filter((product) => product.tags.includes('bestseller')).slice(0, 8), [catalog])
   const recentArrivals = useMemo(() => catalog.filter((product) => product.tags.includes('new')).slice(0, 4), [catalog])
