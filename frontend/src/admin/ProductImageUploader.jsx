@@ -1,18 +1,18 @@
 import { useState, useRef } from 'react';
 import { storage } from '../lib/firebase';
 import { ref, uploadBytes, getDownloadURL } from 'firebase/storage';
-import { UploadSimple, Image as ImageIcon, CircleNotch, X } from '@phosphor-icons/react';
+import { UploadSimple, Image as ImageIcon, CircleNotch, X, Camera, Files } from '@phosphor-icons/react';
 
 function compressImage(file) {
   return new Promise((resolve) => {
-    if (!file.type.startsWith('image/')) return resolve(file);
+    if (!file || !file.type.startsWith('image/')) return resolve(file);
     const reader = new FileReader();
     reader.readAsDataURL(file);
     reader.onload = (event) => {
       const img = new Image();
       img.src = event.target.result;
       img.onload = () => {
-        const canvas = document.createElement("canvas");
+        const canvas = document.createElement('canvas');
         let { width, height } = img;
         const maxDim = 1200;
         if (width > maxDim || height > maxDim) {
@@ -26,7 +26,7 @@ function compressImage(file) {
         }
         canvas.width = width;
         canvas.height = height;
-        const ctx = canvas.getContext("2d");
+        const ctx = canvas.getContext('2d');
         ctx.drawImage(img, 0, 0, width, height);
         canvas.toBlob((blob) => {
           resolve(new File([blob], file.name, { type: 'image/jpeg' }));
@@ -41,12 +41,17 @@ export default function ProductImageUploader({ productId, onUploadComplete }) {
   const [previews, setPreviews] = useState({ front: '', back: '', side: '', extra1: '' });
   const [uploading, setUploading] = useState(false);
   const [progress, setProgress] = useState(0);
+  const [activeType, setActiveType] = useState(null);
+
+  const galleryInputRef = useRef(null);
+  const cameraInputRef = useRef(null);
 
   const handleFile = (type, file) => {
     if (file) {
       setFiles(prev => ({ ...prev, [type]: file }));
       setPreviews(prev => ({ ...prev, [type]: URL.createObjectURL(file) }));
     }
+    setActiveType(null); // close selection sheet
   };
 
   const removeFile = (type) => {
@@ -56,7 +61,7 @@ export default function ProductImageUploader({ productId, onUploadComplete }) {
 
   const startUpload = async () => {
     if (!files.front) {
-      alert("Front image is required.");
+      alert('Front image is required.');
       return;
     }
     setUploading(true);
@@ -81,50 +86,45 @@ export default function ProductImageUploader({ productId, onUploadComplete }) {
       setProgress(80);
       const extraUrl = await uploadSingle(files.extra1, 'extra1');
       if (extraUrl) uploadedUrls.gallery.push(extraUrl);
-      
+
       setProgress(100);
       onUploadComplete(uploadedUrls);
     } catch (err) {
-      console.error("Upload error", err);
-      alert("Failed to upload images. Check console / bucket CORS rules.");
-    } finally {
+      console.error('Upload error', err);
+      alert('Failed to upload images. Check console / bucket CORS rules.');
+    } {
       setUploading(false);
     }
   };
 
   const UploadBox = ({ type, label }) => {
-    const fileInputRef = useRef(null);
     return (
-      <div 
+      <div
         style={{
-          border: '2px dashed #ddd', borderRadius: '8px', padding: '20px', 
+          border: '2px dashed #ddd', borderRadius: '12px', padding: '20px',
           textAlign: 'center', position: 'relative', cursor: 'pointer',
           backgroundColor: previews[type] ? '#000' : '#f9f9f9',
           overflow: 'hidden', height: '180px', display: 'flex', flexDirection: 'column',
-          alignItems: 'center', justifyContent: 'center'
+          alignItems: 'center', justifyContent: 'center', transition: 'all 0.2s'
         }}
-        onClick={() => !previews[type] && fileInputRef.current?.click()}
+        onClick={() => !previews[type] && setActiveType(type)}
       >
-        <input 
-          type="file" ref={fileInputRef} accept="image/*" style={{ display: 'none' }}
-          onChange={(e) => handleFile(type, e.target.files[0])}
-        />
         {previews[type] ? (
           <>
             <img src={previews[type]} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', opacity: 0.6 }} alt={label} />
-            <button 
+            <button
               type="button" onClick={(e) => { e.stopPropagation(); removeFile(type); }}
-              style={{ position: 'absolute', top: '8px', right: '8px', background: 'rgba(255,0,0,0.8)', color: '#fff', border: 'none', borderRadius: '50%', width: '28px', height: '28px', cursor: 'pointer', zIndex: 2 }}
+              style={{ position: 'absolute', top: '8px', right: '8px', background: 'rgba(255,0,0,0.8)', color: '#fff', border: 'none', borderRadius: '50%', width: '28px', height: '28px', cursor: 'pointer', zIndex: 2, display: 'flex', alignItems: 'center', justifyContent: 'center' }}
             >
-              <X size={16} />
+              <X size={16} weight="bold" />
             </button>
-            <span style={{ position: 'relative', zIndex: 1, color: '#fff', fontWeight: 600, textShadow: '0 1px 4px rgba(0,0,0,0.8)' }}>{label}</span>
+            <span style={{ position: 'relative', zIndex: 1, color: '#fff', fontWeight: 600, textShadow: '0 1px 4px rgba(0,0,0,0.8)', fontSize: '13px' }}>{label}</span>
           </>
         ) : (
           <>
-            <ImageIcon size={32} color="#aaa" style={{ marginBottom: '8px' }} />
-            <span style={{ fontSize: '14px', color: '#666', fontWeight: 500 }}>{label}</span>
-            <span style={{ fontSize: '12px', color: '#999', marginTop: '4px' }}>Click to Browse</span>
+            <ImageIcon size={36} color="#aaa" style={{ marginBottom: '8px' }} />
+            <span style={{ fontSize: '14px', color: '#444', fontWeight: 600 }}>{label}</span>
+            <span style={{ fontSize: '11px', color: '#888', marginTop: '4px' }}>Add Photo</span>
           </>
         )}
       </div>
@@ -132,15 +132,25 @@ export default function ProductImageUploader({ productId, onUploadComplete }) {
   };
 
   return (
-    <div style={{ padding: '24px', backgroundColor: '#fff', borderRadius: '12px', boxShadow: '0 2px 8px rgba(0,0,0,0.05)' }}>
-      <h3 style={{ marginBottom: '16px', display: 'flex', alignItems: 'center', gap: '8px' }}>
-        <UploadSimple /> Step 1: Upload Product Images
+    <div style={{ padding: '24px', backgroundColor: '#fff', borderRadius: '12px', boxShadow: '0 2px 8px rgba(0,0,0,0.05)', position: 'relative' }}>
+      <h3 style={{ marginBottom: '16px', display: 'flex', alignItems: 'center', gap: '8px', fontSize: '18px' }}>
+        <UploadSimple size={22} weight="bold" color="var(--pink-dark)" /> Step 1: Upload Product Images
       </h3>
-      <p style={{ color: '#666', marginBottom: '24px', fontSize: '14px' }}>
-        Provide clear shots of the product so our AI can automatically extract details, shades, and categories. Front image is required.
+      <p style={{ color: '#666', marginBottom: '24px', fontSize: '13px', lineHeight: 1.4 }}>
+        Provide clear shots of the product for automatically AI extraction. Front image is required.
       </p>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '16px', marginBottom: '24px' }}>
+      {/* Inputs wrappers hidden */}
+      <input
+        type="file" ref={galleryInputRef} accept="image/*" style={{ display: 'none' }}
+        onChange={(e) => handleFile(activeType, e.target.files[0])}
+      />
+      <input
+        type="file" ref={cameraInputRef} accept="image/*" capture="environment" style={{ display: 'none' }}
+        onChange={(e) => handleFile(activeType, e.target.files[0])}
+      />
+
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: '12px', marginBottom: '24px' }}>
         <UploadBox type="front" label="Front View *" />
         <UploadBox type="back" label="Back View" />
         <UploadBox type="side" label="Side View" />
@@ -149,24 +159,84 @@ export default function ProductImageUploader({ productId, onUploadComplete }) {
 
       {uploading && (
         <div style={{ marginBottom: '24px' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '14px', marginBottom: '8px', fontWeight: 600 }}>
-            <span>Uploading...</span>
+          <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '13px', marginBottom: '8px', fontWeight: 600 }}>
+            <span>Compressing & Uploading...</span>
             <span>{progress}%</span>
           </div>
-          <div style={{ width: '100%', height: '8px', backgroundColor: '#eee', borderRadius: '4px', overflow: 'hidden' }}>
+          <div style={{ width: '100%', height: '6px', backgroundColor: '#eee', borderRadius: '3px', overflow: 'hidden' }}>
             <div style={{ height: '100%', backgroundColor: 'var(--pink-dark)', width: `${progress}%`, transition: 'width 0.3s ease' }}></div>
           </div>
         </div>
       )}
 
-      <button 
-        onClick={startUpload} 
+      <button
+        onClick={startUpload}
         disabled={uploading || !files.front}
-        className="btn btn-primary" 
-        style={{ width: '100%', padding: '14px', display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '8px' }}
+        className="btn btn-primary"
+        style={{ width: '100%', padding: '14px', display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '8px', minHeight: '48px', fontSize: '15px', fontWeight: 700 }}
       >
-        {uploading ? <CircleNotch size={20} className="spinner" /> : 'Upload & Proceed to AI Extraction'}
+        {uploading ? <CircleNotch size={20} className="spinner" /> : 'Process with AI ✨'}
       </button>
+
+      {/* ─── Custom Action Sheet for Photo Upload (Mobile First) ─── */}
+      {activeType && (
+        <div
+          style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(0,0,0,0.4)', backdropFilter: 'blur(2px)', zIndex: 9991, display: 'flex', alignItems: 'flex-end', justifyContent: 'center' }}
+          onClick={() => setActiveType(null)}
+        >
+          <div
+            style={{ width: '100%', maxWidth: '500px', backgroundColor: '#fff', borderTopLeftRadius: '20px', borderTopRightRadius: '20px', padding: '24px', animation: 'slideUp 0.3s ease-out', boxShadow: '0 -4px 12px rgba(0,0,0,0.08)' }}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div style={{ width: '40px', height: '4px', backgroundColor: '#e0e0e0', borderRadius: '2px', margin: '0 auto 20px' }} />
+            <h4 style={{ margin: 0, marginBottom: '6px', fontSize: '16px', fontWeight: 700 }}>Add Product Photo</h4>
+            <p style={{ margin: 0, marginBottom: '20px', fontSize: '13px', color: '#666' }}>
+              Choose with variant photo slot to upload for <span style={{ fontWeight: 600, color: 'var(--pink-dark)' }}>{activeType} view</span>
+            </p>
+
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+              <button
+                style={{ width: '100%', display: 'flex', alignItems: 'center', gap: '12px', padding: '14px 16px', border: '1px solid #e0e0e0', borderRadius: '12px', backgroundColor: '#fff', cursor: 'pointer', textAlign: 'left' }}
+                onClick={() => cameraInputRef.current.click()}
+              >
+                <div style={{ background: '#f5f0ff', padding: '10px', borderRadius: '10px' }}>
+                  <Camera size={22} color="#a855f7" weight="bold" />
+                </div>
+                <div>
+                  <div style={{ fontWeight: 700, fontSize: '14px' }}>Take Photo</div>
+                  <div style={{ fontSize: '12px', color: '#888' }}>Use phone camera</div>
+                </div>
+              </button>
+
+              <button
+                style={{ width: '100%', display: 'flex', alignItems: 'center', gap: '12px', padding: '14px 16px', border: '1px solid #e0e0e0', borderRadius: '12px', backgroundColor: '#fff', cursor: 'pointer', textAlign: 'left' }}
+                onClick={() => galleryInputRef.current.click()}
+              >
+                <div style={{ background: '#e0f2fe', padding: '10px', borderRadius: '10px' }}>
+                  <Files size={22} color="#0284c7" weight="bold" />
+                </div>
+                <div>
+                  <div style={{ fontWeight: 700, fontSize: '14px' }}>Choose from Gallery</div>
+                  <div style={{ fontSize: '12px', color: '#888' }}>Select existing images</div>
+                </div>
+              </button>
+
+              <button
+                style={{ width: '100%', padding: '14px', border: 'none', background: '#f5f5f5', borderRadius: '12px', marginTop: '8px', cursor: 'pointer', fontWeight: 600, color: '#444' }}
+                onClick={() => setActiveType(null)}
+              >
+                Cancel
+              </button>
+            </div>
+          </div>
+          <style>{`
+            @keyframes slideUp {
+              from { transform: translateY(100%); }
+              to { transform: translateY(0); }
+            }
+          `}</style>
+        </div>
+      )}
     </div>
   );
 }
