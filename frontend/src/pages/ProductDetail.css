@@ -256,14 +256,34 @@
 }
 
 .delivery-item {
-  display: grid;
-  grid-template-columns: 24px minmax(0, 1fr);
-  align-items: start;
-  column-gap: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
   font-size: .85rem;
   color: var(--gray-800);
   line-height: 1.45;
 }
+
+.pd-trust-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding-top: 12px;
+  margin-top: 4px;
+  border-top: 1px dashed rgba(224, 122, 149, 0.2);
+}
+
+.pd-trust-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--gray-600);
+}
+
 
 .delivery-item span:last-child {
   min-width: 0;
@@ -773,7 +793,15 @@ body.theme-dark .pd-delivery-info {
     border-radius: 12px;
   }
 
-  .pd-purchase-card,
+  .pd-purchase-card {
+    margin-top: .2rem;
+    margin-bottom: .2rem;
+    position: sticky;
+    bottom: calc(var(--navbar-height) + 12px);
+    z-index: 100;
+    box-shadow: 0 -4px 20px rgba(0,0,0,0.08);
+  }
+
   .issue-report-card,
   .shade-finder,
   .review-form,
@@ -786,12 +814,14 @@ body.theme-dark .pd-delivery-info {
   .image-thumbs {
     overflow-x: auto;
     padding-bottom: .2rem;
+    scroll-snap-type: x mandatory;
   }
 
   .thumb {
     flex: 0 0 70px;
     width: 70px;
     height: 70px;
+    scroll-snap-align: start;
   }
 
   .pd-delivery-info,

@@ -1,10 +1,11 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { useStore } from '../context/StoreContext'
 import { formatINR } from '../utils/currency'
 import { DELIVERY_STEPS, getDeliveryStatus } from '../services/deliveryService'
 import { getReturnByDate, isReturnEligible } from '../services/supportService'
 import { applyImageFallback } from '../utils/media'
+import { OrdersSkeleton } from '../components/Skeleton'
 import './OrderHistory.css'
 
 export default function OrderHistory() {
@@ -18,6 +19,22 @@ export default function OrderHistory() {
     email: user?.email || '',
     proofImage: '',
   })
+
+  const [loading, setLoading] = useState(true)
+
+  useEffect(() => {
+    const timer = setTimeout(() => setLoading(false), 500)
+    return () => clearTimeout(timer)
+  }, [])
+
+  if (loading) {
+    return (
+      <section className="orders-page container">
+        <h1>Order History</h1>
+        <OrdersSkeleton count={3} />
+      </section>
+    )
+  }
 
   if (!orders.length) {
     return (

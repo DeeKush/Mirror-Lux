@@ -5,6 +5,7 @@ import { formatINR } from '../utils/currency'
 import { applyImageFallback } from '../utils/media'
 import { calcDiscount, suggestBestCoupon, validateCoupon } from '../services/promoService'
 import { createRazorpayOrder, verifyPayment } from '../services/apiClient'
+import { Spinner } from '../components/Skeleton'
 import './Checkout.css'
 
 function getAddressErrors(form) {
@@ -421,8 +422,8 @@ export default function Checkout() {
             </label>
           </section>
 
-          <button className="btn btn-primary place-order-btn" disabled={isPlacingOrder}>
-            {isPlacingOrder ? 'Placing Order...' : 'Place Order'}
+          <button className="btn btn-primary place-order-btn" disabled={isPlacingOrder} onClick={onPlaceOrder}>
+            {isPlacingOrder ? <><Spinner size={16} color="currentColor" /> Processing...</> : 'Place Order'}
           </button>
         </form>
 

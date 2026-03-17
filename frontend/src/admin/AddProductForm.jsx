@@ -294,7 +294,7 @@ export default function AddProductForm() {
           onImageSet={handleSetDisplayImage}
         />
 
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '20px' }}>
           <div>
             <label style={{ display: 'block', marginBottom: '8px', fontWeight: 600 }}>Product Name</label>
             <input required type="text" name="name" value={formData.name} onChange={handleChange} style={{ width: '100%', padding: '10px' }} />
@@ -305,7 +305,7 @@ export default function AddProductForm() {
           </div>
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '20px' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '20px' }}>
           <div>
             <label style={{ display: 'block', marginBottom: '8px', fontWeight: 600 }}>Category</label>
             <select name="category" value={formData.category} onChange={handleChange} style={{ width: '100%', padding: '10px' }}>

@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { bannerSlides, categories, products, testimonials } from '../data/products'
 import ProductCard from '../components/ProductCard'
+import { ProductGridSkeleton } from '../components/Skeleton'
 import { useStore } from '../context/StoreContext'
 import { Truck, Leaf, Gift, Star, Sparkle, Wind, Palette, Drop, HandHeart, Quotes } from '@phosphor-icons/react'
 import './Home.css'
@@ -11,6 +12,8 @@ const IconMap = { Sparkle, Wind, Palette, Drop, HandHeart }
 export default function Home() {
   const { customProducts, recentlyViewed, orders, membership, user, getAllProductReviews } = useStore()
   const [activeSlide, setActiveSlide] = useState(0)
+  const [loading, setLoading] = useState(true)
+
   const catalog = useMemo(() => Object.values([...products, ...customProducts].reduce((acc, p) => { acc[p.id?.toString()] = p; return acc; }, {})), [customProducts])
 
   const featured = useMemo(() => catalog.filter((product) => product.tags.includes('bestseller')).slice(0, 8), [catalog])
@@ -50,11 +53,16 @@ export default function Home() {
   }, [getAllProductReviews, catalog])
 
   useEffect(() => {
-    const interval = window.setInterval(() => {
+    const slideInterval = window.setInterval(() => {
       setActiveSlide((current) => (current + 1) % bannerSlides.length)
     }, 6000)
 
-    return () => window.clearInterval(interval)
+    const loadingTimer = setTimeout(() => setLoading(false), 900)
+
+    return () => {
+      window.clearInterval(slideInterval)
+      clearTimeout(loadingTimer)
+    }
   }, [])
 
   return (
@@ -184,9 +192,13 @@ export default function Home() {
             <p className="subtitle">The formulas our community keeps repurchasing.</p>
             <div className="title-divider" />
           </div>
-          <div className="products-grid">
-            {featured.map((p) => <ProductCard key={p.id} product={p} />)}
-          </div>
+          {loading ? (
+            <ProductGridSkeleton count={8} />
+          ) : (
+            <div className="products-grid">
+              {featured.map((p) => <ProductCard key={p.id} product={p} />)}
+            </div>
+          )}
           <div className="view-all-wrap">
             <Link to="/products" className="btn btn-outline">View All Products</Link>
           </div>

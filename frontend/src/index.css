@@ -92,6 +92,8 @@ body.theme-dark {
 .app-main {
   flex: 1 0 auto;
   padding-top: var(--navbar-height);
+  display: flex;
+  flex-direction: column;
 }
 
 @media (max-width: 1200px) {

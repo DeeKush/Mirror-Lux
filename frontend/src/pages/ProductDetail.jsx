@@ -7,6 +7,7 @@ import { formatINR } from '../utils/currency'
 import { applyImageFallback } from '../utils/media'
 import { getInventoryMeta } from '../services/inventoryService'
 import VirtualLipTryOn from '../components/VirtualLipTryOn'
+import { ProductDetailSkeleton } from '../components/Skeleton'
 import './ProductDetail.css'
 
 function StarRating({ rating, interactive = false, onRate }) {
@@ -75,6 +76,21 @@ export default function ProductDetail() {
   const [issueForm, setIssueForm] = useState({ issueType: 'Quality issue', details: '', email: user?.email || '', proofImage: '' })
   const [socialProof] = useState(() => ({ viewing: Math.floor(Math.random() * 22) + 9, soldToday: Math.floor(Math.random() * 50) + 10 }))
 
+  const [loading, setLoading] = useState(!product)
+
+  useEffect(() => {
+    if (product) {
+      setLoading(false)
+    } else {
+      const timer = setTimeout(() => setLoading(false), 800)
+      return () => clearTimeout(timer)
+    }
+  }, [product])
+
+  if (loading) {
+    return <ProductDetailSkeleton />
+  }
+
   if (!product) {
     return (
       <div className="not-found container">
@@ -84,7 +100,6 @@ export default function ProductDetail() {
       </div>
     )
   }
-
   const inWish = isInWishlist(product.id)
   const discount = product.originalPrice > product.price
     ? Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100)
@@ -327,6 +342,12 @@ export default function ProductDetail() {
               >
                 {showIssueForm ? 'Close Issue Form' : 'Report Product Issue'}
               </button>
+            </div>
+
+            <div className="pd-trust-badges">
+              <span className="pd-trust-badge">🚚 Free Delivery</span>
+              <span className="pd-trust-badge">🔒 Secure Checkout</span>
+              <span className="pd-trust-badge">↺ 30-Day Return</span>
             </div>
           </div>
 

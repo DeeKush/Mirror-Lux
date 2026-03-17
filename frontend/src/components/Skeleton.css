@@ -1,0 +1,112 @@
+/* ─── Shimmer animation ─── */
+@keyframes skeleton-shimmer {
+  0%   { background-position: -400px 0; }
+  100% { background-position:  400px 0; }
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    #f0f0f0 25%,
+    #fafafa 50%,
+    #f0f0f0 75%
+  );
+  background-size: 800px 100%;
+  animation: skeleton-shimmer 1.4s ease infinite;
+  border-radius: 6px;
+}
+
+body.theme-dark .skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    #2a2c34 25%,
+    #33363f 50%,
+    #2a2c34 75%
+  );
+  background-size: 800px 100%;
+}
+
+/* ─── Product Card Skeleton ─── */
+.skeleton-card {
+  background: #fff;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+body.theme-dark .skeleton-card {
+  background: #1f2128;
+}
+
+.skeleton-card__image {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+}
+
+.skeleton-card__body {
+  padding: 14px 16px 16px;
+}
+
+/* ─── Product Detail Skeleton ─── */
+.skeleton-detail {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 40px var(--page-gutter);
+}
+
+.skeleton-detail__image {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.skeleton-detail__info {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding-top: 8px;
+}
+
+@media (max-width: 768px) {
+  .skeleton-detail {
+    grid-template-columns: 1fr;
+    padding: 20px var(--page-gutter);
+    gap: 20px;
+  }
+  .skeleton-detail__image {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+/* ─── Page Spinner ─── */
+.page-spinner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 40vh;
+  gap: 16px;
+}
+
+.page-spinner__ring {
+  width: 44px;
+  height: 44px;
+  border: 3px solid var(--pink-light);
+  border-top-color: var(--pink-dark);
+  border-radius: 50%;
+  animation: spin 0.75s linear infinite;
+}
+
+.page-spinner__text {
+  font-size: 0.875rem;
+  color: var(--gray-600);
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
