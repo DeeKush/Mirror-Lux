@@ -25,9 +25,9 @@ export default function AdminLayout() {
   }
 
   return (
-    <div style={{ display: 'flex', minHeight: 'calc(100vh - 70px)' }}>
+    <div style={{ display: 'flex', minHeight: '100%', backgroundColor: '#f5f5f5' }}>
       <AdminSidebar />
-      <div style={{ flex: 1, padding: '30px', backgroundColor: '#f9f9f9', overflowY: 'auto' }}>
+      <div style={{ flex: 1, padding: '24px', overflowY: 'auto' }}>
         <Routes>
           <Route path="/" element={<AdminDashboardOverview />} />
           <Route path="products" element={<ProductManager />} />

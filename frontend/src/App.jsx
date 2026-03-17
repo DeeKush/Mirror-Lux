@@ -46,6 +46,17 @@ function Layout({ children }) {
   )
 }
 
+// Admin pages get the Navbar but NOT the consumer Footer
+function AdminShell({ children }) {
+  return (
+    <div className="app-shell">
+      <Navbar />
+      <main className="app-main" style={{ padding: 0 }}>{children}</main>
+      <Toast />
+    </div>
+  )
+}
+
 export default function App() {
   return (
     <StoreProvider>
@@ -217,23 +228,15 @@ export default function App() {
             }
           />
 
-          <Route
-            path="/admin"
-            element={
-              <AdminLayout>
-                <div style={{ textAlign: 'center', padding: '6rem 2rem' }}>
-                  <h1 style={{ fontSize: '5rem', color: 'var(--pink-dark)' }}>Admin Dashboard</h1>
-                  <p style={{ fontSize: '1.2rem', color: 'var(--gray-600)', margin: '1rem 0 2rem' }}>
-                    Welcome to the admin dashboard.
-                  </p>
-                  <Link to="/" className="btn btn-primary">Back to Home</Link>
-                </div>
-              </AdminLayout>
-            }
-          />
+
+
           <Route
             path="/admin/*"
-            element={<AdminLayout />}
+            element={
+              <AdminShell>
+                <AdminLayout />
+              </AdminShell>
+            }
           />
 
           {/* 404 fallback */}

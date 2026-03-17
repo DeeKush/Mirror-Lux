@@ -3,12 +3,12 @@ import { ChartLineUp, Package, Tag, Users, Star, Ticket } from '@phosphor-icons/
 
 export default function AdminSidebar() {
   const navItems = [
-    { to: '.', label: 'Dashboard Overview', icon: <ChartLineUp size={20} /> },
-    { to: 'products', label: 'Products', icon: <Tag size={20} /> },
-    { to: 'orders', label: 'Orders', icon: <Package size={20} /> },
-    { to: 'users', label: 'Users', icon: <Users size={20} /> },
-    { to: 'reviews', label: 'Reviews Analytics', icon: <Star size={20} /> },
-    { to: 'coupons', label: 'Coupons', icon: <Ticket size={20} /> },
+    { to: '/admin', label: 'Dashboard Overview', icon: <ChartLineUp size={20} />, end: true },
+    { to: '/admin/products', label: 'Products', icon: <Tag size={20} />, end: false },
+    { to: '/admin/orders', label: 'Orders', icon: <Package size={20} />, end: false },
+    { to: '/admin/users', label: 'Users', icon: <Users size={20} />, end: false },
+    { to: '/admin/reviews', label: 'Reviews Analytics', icon: <Star size={20} />, end: false },
+    { to: '/admin/coupons', label: 'Coupons', icon: <Ticket size={20} />, end: false },
   ]
 
   return (
@@ -21,12 +21,13 @@ export default function AdminSidebar() {
       flexDirection: 'column'
     }}>
       <h3 style={{
-        padding: '0 20px',
-        marginBottom: '20px',
-        fontSize: '14px',
+        padding: '16px 20px',
+        marginBottom: '8px',
+        fontSize: '11px',
         textTransform: 'uppercase',
-        letterSpacing: '1px',
-        color: '#666'
+        letterSpacing: '1.5px',
+        color: '#aaa',
+        fontWeight: 700
       }}>Admin Panel</h3>
       
       <nav style={{ display: 'flex', flexDirection: 'column', gap: '5px' }}>
@@ -34,7 +35,7 @@ export default function AdminSidebar() {
           <NavLink
             key={item.label}
             to={item.to}
-            end={item.to === '.'}
+            end={item.end}
             style={({ isActive }) => ({
               display: 'flex',
               alignItems: 'center',

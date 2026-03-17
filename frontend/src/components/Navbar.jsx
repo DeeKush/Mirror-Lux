@@ -281,6 +281,11 @@ export default function Navbar() {
                     <Link to="/notifications" className="dropdown-item" onClick={() => setUserMenuOpen(false)}>
                       <Bell size={16} weight="duotone" /> Notifications {notifications.some((note) => !note.read) ? '•' : ''}
                     </Link>
+                    {user.role === 'admin' && (
+                      <Link to="/admin" className="dropdown-item" onClick={() => setUserMenuOpen(false)} style={{ color: 'var(--pink-dark)', fontWeight: 600 }}>
+                        🛡️ Admin Dashboard
+                      </Link>
+                    )}
                     <div className="dropdown-divider" />
                     <button className="dropdown-item danger" onClick={() => { logout(); setUserMenuOpen(false) }}>Sign Out</button>
                   </>
