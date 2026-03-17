@@ -51,6 +51,7 @@ export default function Cart() {
 
   return (
     <div className="cart-page">
+
       <div className="cart-header">
         <div className="container">
           <h1>Shopping Cart</h1>
@@ -63,8 +64,8 @@ export default function Cart() {
         <div className="cart-items">
           <div className="cart-items-header">
             <span>Product</span>
-            <span>Price</span>
             <span>Quantity</span>
+            <span>Price</span>
             <span>Total</span>
             <span />
           </div>
@@ -82,13 +83,13 @@ export default function Cart() {
                 </div>
               </div>
 
-              <div className="ci-price">{formatINR(item.price)}</div>
-
               <div className="ci-qty">
                 <button onClick={() => updateQuantity(item.id, item.quantity - 1)}>−</button>
                 <span>{item.quantity}</span>
                 <button onClick={() => updateQuantity(item.id, item.quantity + 1)}>+</button>
               </div>
+
+              <div className="ci-price">{formatINR(item.price)}</div>
 
               <div className="ci-total">{formatINR(item.price * item.quantity)}</div>
 
@@ -186,7 +187,7 @@ export default function Cart() {
       </div>
 
       {recommendations.length > 0 && (
-        <section className="container cart-recommendations">
+        <section className="container cart-recommendations" style={{ marginTop: '8rem' }}>
           <div className="section-title">
             <h2>Frequently Bought Together</h2>
             <p className="subtitle">Smart picks based on your cart</p>

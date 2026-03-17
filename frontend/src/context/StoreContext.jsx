@@ -1,3 +1,11 @@
+// Utility: Check if user has purchased a product
+function hasPurchasedProduct(orders, productId) {
+  if (!Array.isArray(orders)) return false;
+  return orders.some(order =>
+    Array.isArray(order.items) && order.items.some(item => item.id === productId)
+  );
+}
+
 import { createContext, useCallback, useContext, useEffect, useReducer, useState } from 'react'
 import { loadJsonStorage, saveJsonStorage } from '../lib/storage'
 import { createOrder } from '../services/orderService'
@@ -366,6 +374,14 @@ export function StoreProvider({ children }) {
   const [state, dispatch] = useReducer(reducer, undefined, loadInitialState)
   const [toasts, setToasts] = useState([])
 
+
+  // Add a product review
+  const addProductReview = (productId, reviewInput) => {
+    dispatch({ type: 'ADD_PRODUCT_REVIEW', productId, review: reviewInput })
+    showToast('Review added', 'success')
+  }
+
+  // Persist state to localStorage
   useEffect(() => {
     saveJsonStorage(STORAGE_KEY, {
       cart: state.cart,
@@ -414,6 +430,7 @@ export function StoreProvider({ children }) {
     state.theme,
   ])
 
+
   useEffect(() => {
     const isDark = state.theme === 'dark'
     document.body.classList.toggle('theme-dark', isDark)
@@ -438,6 +455,9 @@ export function StoreProvider({ children }) {
   }
 
   const clearCart = () => dispatch({ type: 'CLEAR_CART' })
+
+  // Expose hasPurchasedProduct utility
+  const hasPurchased = useCallback((productId) => hasPurchasedProduct(state.orders, productId), [state.orders])
 
   const toggleWishlist = (product) => {
     dispatch({ type: 'TOGGLE_WISHLIST', product })
@@ -512,22 +532,23 @@ export function StoreProvider({ children }) {
       },
     })
     showToast(`Order ${order.id} confirmed`, 'success')
-    return order
-  }
-
-  const addProductReview = (productId, reviewInput) => {
-    const review = createReview({
-      productId,
-      reviewInput,
-      user: state.user,
-      orders: state.orders,
-    })
-    dispatch({ type: 'ADD_PRODUCT_REVIEW', productId, review })
-    showToast('Thanks for sharing your review', 'success')
-  }
-
-  const removeProductReview = (productId, reviewId) => {
-    dispatch({ type: 'REMOVE_PRODUCT_REVIEW', productId, reviewId })
+    return (
+      <StoreContext.Provider
+        value={{
+          ...state,
+          addToCart,
+          removeFromCart,
+          updateQuantity,
+          clearCart,
+          // ...other actions...
+          showToast,
+          hasPurchased,
+        }}
+      >
+        {children}
+        {/* ...existing code... */}
+      </StoreContext.Provider>
+    )
     showToast('Review deleted', 'success')
   }
 
@@ -543,6 +564,16 @@ export function StoreProvider({ children }) {
   const getProductReviewStats = (product) => {
     const customReviews = Array.isArray(state.productReviews[product.id]) ? state.productReviews[product.id] : []
     return getReviewStats(product, customReviews)
+  }
+
+  const getAllProductReviews = () => {
+    const all = []
+    Object.values(state.productReviews).forEach((reviewsForProduct) => {
+      if (Array.isArray(reviewsForProduct)) {
+        all.push(...reviewsForProduct)
+      }
+    })
+    return all
   }
 
   const toggleCompare = (product) => {
@@ -698,6 +729,7 @@ export function StoreProvider({ children }) {
       updateProductReview,
       getProductReviews,
       getProductReviewStats,
+      getAllProductReviews,
       toggleCompare,
       clearCompare,
       isInCompare,
@@ -728,3 +760,8 @@ export const useStore = () => {
   if (!ctx) throw new Error('useStore must be used inside StoreProvider')
   return ctx
 }
+
+// Remove a product review
+const removeProductReview = (productId, reviewId) => {
+  dispatch({ type: 'REMOVE_PRODUCT_REVIEW', productId, reviewId });
+};

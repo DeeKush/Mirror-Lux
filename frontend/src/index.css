@@ -427,5 +427,4 @@ body.theme-dark .order-item-info p {
 }
 @media (max-width: 480px) {
   .container { padding: 0 .9rem; }
-  .products-grid { grid-template-columns: 1fr; }
 }

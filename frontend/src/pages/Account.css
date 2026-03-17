@@ -176,3 +176,74 @@ body.theme-dark .support-status.return {
   background: #1f314a;
   color: #9fc8ff;
 }
+
+/* Beauty Profile */
+.beauty-profile-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: .75rem;
+  margin-top: .75rem;
+}
+
+.profile-trait {
+  background: #fff8fb;
+  border: 1px solid var(--pink-light);
+  border-radius: var(--radius-sm);
+  padding: .85rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: .25rem;
+  transition: transform var(--transition);
+}
+
+.profile-trait:hover {
+  transform: translateY(-2px);
+  border-color: var(--pink-dark);
+}
+
+.trait-label {
+  font-size: .75rem;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: var(--pink-dark);
+  font-weight: 600;
+}
+
+.trait-value {
+  font-size: .95rem;
+  color: var(--black);
+  text-transform: capitalize;
+}
+
+.empty-profile {
+  margin-top: .75rem;
+  padding: 1.5rem;
+  background: var(--gray-100);
+  border-radius: var(--radius-sm);
+  text-align: center;
+}
+
+.empty-profile p {
+  font-size: .85rem;
+  color: var(--gray-600);
+  line-height: 1.6;
+}
+
+@media (max-width: 480px) {
+  .beauty-profile-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+body.theme-dark .profile-trait {
+  background: #2a2327;
+  border-color: rgba(242, 160, 183, 0.2);
+}
+
+body.theme-dark .trait-value {
+  color: var(--gray-800);
+}
+
+body.theme-dark .empty-profile {
+  background: #232632;
+}

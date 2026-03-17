@@ -1,3 +1,24 @@
+.qty-btn.minus {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: none;
+  background: var(--gray-100);
+  color: var(--pink-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  box-shadow: var(--shadow-xs);
+  transition: all var(--transition);
+  margin-right: 2px;
+  cursor: pointer;
+}
+
+.qty-btn.minus:hover {
+  background: var(--pink-light);
+  color: var(--pink);
+}
 /* Product Card */
 
 .product-card {

@@ -49,6 +49,7 @@ export default function ProductDetail() {
     customProducts,
     addStockAlert,
     submitIssueReport,
+    hasPurchased,
   } = useStore()
 
   const catalog = [...products, ...customProducts]
@@ -62,6 +63,7 @@ export default function ProductDetail() {
     title: '',
     comment: '',
     name: '',
+    place: '',
     skinType: 'Normal',
     photo: '',
   })
@@ -128,7 +130,7 @@ export default function ProductDetail() {
       })
     }
 
-    setReviewForm({ rating: 5, title: '', comment: '', name: '', skinType: 'Normal', photo: '' })
+    setReviewForm({ rating: 5, title: '', comment: '', name: '', place: '', skinType: 'Normal', photo: '' })
   }
 
   const handleIssueSubmit = (e) => {
@@ -170,6 +172,9 @@ export default function ProductDetail() {
 
     return Object.entries(glossary).filter(([key]) => product.ingredients.toLowerCase().includes(key))
   }, [product.ingredients])
+
+  // Only allow review/report if user purchased this product
+  const canReviewOrReport = user && hasPurchased && hasPurchased(product.id)
 
   return (
     <div className="product-detail-page">
@@ -314,13 +319,18 @@ export default function ProductDetail() {
                 <span>🔒</span>
                 <span>Secure checkout</span>
               </div>
-              <button className="btn btn-outline issue-toggle-btn" onClick={() => setShowIssueForm((prev) => !prev)}>
+              <button
+                className="btn btn-outline issue-toggle-btn"
+                onClick={() => setShowIssueForm((prev) => !prev)}
+                disabled={!canReviewOrReport}
+                title={canReviewOrReport ? '' : 'You can only report an issue after purchasing this product.'}
+              >
                 {showIssueForm ? 'Close Issue Form' : 'Report Product Issue'}
               </button>
             </div>
           </div>
 
-          {showIssueForm && (
+          {showIssueForm && canReviewOrReport && (
             <form className="issue-report-card" onSubmit={handleIssueSubmit}>
               <h4>Tell us what went wrong</h4>
               <p>Use this if product quality, packaging, shade match, or listing information has any problem.</p>
@@ -423,65 +433,80 @@ export default function ProductDetail() {
           {activeTab === 'howToUse' && <p>{product.howToUse}</p>}
           {activeTab === 'reviews' && (
             <div className="reviews-tab">
-              <form className="review-form" onSubmit={handleSubmitReview}>
-                <h3>Write a Review</h3>
-                <div className="review-grid">
+              {canReviewOrReport ? (
+                <form className="review-form" onSubmit={handleSubmitReview}>
+                  <h3>Write a Review</h3>
+                  <div className="review-grid">
+                    <label>
+                      Your Name
+                      <input
+                        value={reviewForm.name}
+                        onChange={(e) => setReviewForm((prev) => ({ ...prev, name: e.target.value }))}
+                        placeholder={user?.name || 'Beauty Lover'}
+                      />
+                    </label>
+                    <label>
+                      Review Title
+                      <input
+                        value={reviewForm.title}
+                        onChange={(e) => setReviewForm((prev) => ({ ...prev, title: e.target.value }))}
+                        required
+                      />
+                    </label>
+                    <label>
+                      Place/City
+                      <input
+                        value={reviewForm.place}
+                        onChange={(e) => setReviewForm((prev) => ({ ...prev, place: e.target.value }))}
+                        placeholder="e.g. Mumbai, Delhi, Bangalore"
+                        required
+                      />
+                    </label>
+                  </div>
                   <label>
-                    Your Name
-                    <input
-                      value={reviewForm.name}
-                      onChange={(e) => setReviewForm((prev) => ({ ...prev, name: e.target.value }))}
-                      placeholder={user?.name || 'Beauty Lover'}
+                    Rating
+                    <StarRating
+                      rating={reviewForm.rating}
+                      interactive
+                      onRate={(rating) => setReviewForm((prev) => ({ ...prev, rating }))}
                     />
                   </label>
                   <label>
-                    Review Title
-                    <input
-                      value={reviewForm.title}
-                      onChange={(e) => setReviewForm((prev) => ({ ...prev, title: e.target.value }))}
+                    Review
+                    <textarea
+                      value={reviewForm.comment}
+                      onChange={(e) => setReviewForm((prev) => ({ ...prev, comment: e.target.value }))}
+                      rows={4}
                       required
                     />
                   </label>
+                  <label>
+                    Skin Type
+                    <select value={reviewForm.skinType} onChange={(e) => setReviewForm((prev) => ({ ...prev, skinType: e.target.value }))}>
+                      {['Dry', 'Oily', 'Combination', 'Sensitive', 'Normal'].map((option) => <option key={option}>{option}</option>)}
+                    </select>
+                  </label>
+                  <label>
+                    Photo (optional)
+                    <input
+                      type="file"
+                      accept="image/*"
+                      onChange={(e) => {
+                        const file = e.target.files?.[0]
+                        if (!file) return
+                        const reader = new FileReader()
+                        reader.onload = () => setReviewForm((prev) => ({ ...prev, photo: String(reader.result || '') }))
+                        reader.readAsDataURL(file)
+                      }}
+                    />
+                  </label>
+                  <button className="btn btn-primary" type="submit">{editingReviewId ? 'Update Review' : 'Submit Review'}</button>
+                </form>
+              ) : (
+                <div className="review-purchase-required">
+                  <p>You can only write a review after purchasing this product.</p>
                 </div>
-                <label>
-                  Rating
-                  <StarRating
-                    rating={reviewForm.rating}
-                    interactive
-                    onRate={(rating) => setReviewForm((prev) => ({ ...prev, rating }))}
-                  />
-                </label>
-                <label>
-                  Review
-                  <textarea
-                    value={reviewForm.comment}
-                    onChange={(e) => setReviewForm((prev) => ({ ...prev, comment: e.target.value }))}
-                    rows={4}
-                    required
-                  />
-                </label>
-                <label>
-                  Skin Type
-                  <select value={reviewForm.skinType} onChange={(e) => setReviewForm((prev) => ({ ...prev, skinType: e.target.value }))}>
-                    {['Dry', 'Oily', 'Combination', 'Sensitive', 'Normal'].map((option) => <option key={option}>{option}</option>)}
-                  </select>
-                </label>
-                <label>
-                  Photo (optional)
-                  <input
-                    type="file"
-                    accept="image/*"
-                    onChange={(e) => {
-                      const file = e.target.files?.[0]
-                      if (!file) return
-                      const reader = new FileReader()
-                      reader.onload = () => setReviewForm((prev) => ({ ...prev, photo: String(reader.result || '') }))
-                      reader.readAsDataURL(file)
-                    }}
-                  />
-                </label>
-                <button className="btn btn-primary" type="submit">{editingReviewId ? 'Update Review' : 'Submit Review'}</button>
-              </form>
+              )}
 
               <div className="review-filters">
                 <select value={reviewFilters.skinType} onChange={(e) => setReviewFilters((prev) => ({ ...prev, skinType: e.target.value }))}>
@@ -498,6 +523,10 @@ export default function ProductDetail() {
                 )}
                 {filteredReviews.map((review) => (
                   <article className="review-card" key={review.id}>
+                    <div className="review-header">
+                      <span className="review-author">{review.name}</span>
+                      {review.place && <span className="review-place">{review.place}</span>}
+                    </div>
                     <div className="review-head">
                       <div>
                         <h4>{review.title}</h4>

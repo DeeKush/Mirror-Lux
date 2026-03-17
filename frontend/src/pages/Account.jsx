@@ -90,14 +90,29 @@ export default function Account() {
         <article className="account-card">
           <h2>Beauty Profile</h2>
           {quizProfile ? (
-            <ul>
-              <li>Skin: {quizProfile.skinType}</li>
-              <li>Hair: {quizProfile.hairType}</li>
-              <li>Goal: {quizProfile.goal}</li>
-              <li>Budget: {quizProfile.budget}</li>
-            </ul>
+            <div className="beauty-profile-grid">
+              <div className="profile-trait">
+                <span className="trait-label">Skin Type</span>
+                <span className="trait-value">{quizProfile.skinType}</span>
+              </div>
+              <div className="profile-trait">
+                <span className="trait-label">Hair Type</span>
+                <span className="trait-value">{quizProfile.hairType}</span>
+              </div>
+              <div className="profile-trait">
+                <span className="trait-label">Primary Goal</span>
+                <span className="trait-value">{quizProfile.goal}</span>
+              </div>
+              <div className="profile-trait">
+                <span className="trait-label">Monthly Budget</span>
+                <span className="trait-value">{quizProfile.budget}</span>
+              </div>
+            </div>
           ) : (
-            <p>No quiz profile saved yet.</p>
+            <div className="empty-profile">
+              <p>No beauty profile saved yet. Complete the quiz to get personalized recommendations tailored specifically to your needs.</p>
+              <Link to="/beauty-quiz" className="btn btn-outline" style={{ marginTop: '1rem', display: 'inline-flex' }}>Take the Quiz</Link>
+            </div>
           )}
         </article>
 

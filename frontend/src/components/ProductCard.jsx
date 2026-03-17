@@ -24,7 +24,7 @@ function StarRating({ rating }) {
 }
 
 export default function ProductCard({ product, style }) {
-  const { addToCart, toggleWishlist, isInWishlist, getProductReviewStats, cart } = useStore()
+  const { addToCart, updateQuantity, toggleWishlist, isInWishlist, getProductReviewStats, cart } = useStore()
   const inWish = isInWishlist(product.id)
   const reviewStats = getProductReviewStats(product)
   const discount = product.originalPrice > product.price
@@ -85,12 +85,38 @@ export default function ProductCard({ product, style }) {
             <span className="price">{formatINR(product.price)}</span>
             {discount > 0 && <span className="original-price">{formatINR(product.originalPrice)}</span>}
           </div>
-          <button className="add-cart-btn" onClick={() => addToCart(product)} aria-label="Add to cart">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-              <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
-            </svg>
-            {cartQty > 0 && <span className="cart-qty-badge">{cartQty}</span>}
-          </button>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+            {cartQty > 0 && (
+              <button
+                className="qty-btn minus"
+                aria-label="Decrease quantity"
+                onClick={() => updateQuantity(product.id, cartQty - 1)}
+                style={{
+                  width: 28,
+                  height: 28,
+                  borderRadius: '50%',
+                  border: 'none',
+                  background: 'var(--gray-100)',
+                  color: 'var(--pink-dark)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  fontSize: '1.2rem',
+                  boxShadow: 'var(--shadow-xs)',
+                  transition: 'all var(--transition)',
+                  marginRight: 2
+                }}
+              >
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </button>
+            )}
+            <button className="add-cart-btn" onClick={() => addToCart(product)} aria-label="Add to cart">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+              </svg>
+              {cartQty > 0 && <span className="cart-qty-badge">{cartQty}</span>}
+            </button>
+          </div>
         </div>
       </div>
 

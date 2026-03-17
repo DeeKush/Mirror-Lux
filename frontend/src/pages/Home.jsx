@@ -9,7 +9,7 @@ import './Home.css'
 const IconMap = { Sparkle, Wind, Palette, Drop, HandHeart }
 
 export default function Home() {
-  const { customProducts, recentlyViewed, orders, membership, user } = useStore()
+  const { customProducts, recentlyViewed, orders, membership, user, getAllProductReviews } = useStore()
   const [activeSlide, setActiveSlide] = useState(0)
   const catalog = useMemo(() => Object.values([...products, ...customProducts].reduce((acc, p) => { acc[p.id?.toString()] = p; return acc; }, {})), [customProducts])
 
@@ -26,6 +26,28 @@ export default function Home() {
   const reorderPicks = useMemo(() => {
     return (orders[0]?.items || []).slice(0, 4)
   }, [orders])
+
+  const combinedTestimonials = useMemo(() => {
+    const allUserReviews = getAllProductReviews()
+    const bestUserReviews = allUserReviews
+      .filter(review => review.rating === 5 && review.text && review.text.length > 10)
+      .map((review, index) => {
+        const product = catalog.find(p => p.id === review.productId)
+        return {
+          id: `user-review-${review.id || index}`,
+          name: review.userName || 'Verified Buyer',
+          city: 'Verified Purchase',
+          avatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=200&q=80', // generic nice avatar
+          rating: review.rating,
+          text: review.text,
+          product: product ? product.name : 'ZaraBeauty Care',
+        }
+      })
+      .slice(0, 4) // max 4 real reviews
+
+    // Deduplicate or just prepend
+    return [...bestUserReviews, ...testimonials].slice(0, 4)
+  }, [getAllProductReviews, catalog])
 
   useEffect(() => {
     const interval = window.setInterval(() => {
@@ -226,41 +248,22 @@ export default function Home() {
             <p className="subtitle">What the community is saying</p>
           </div>
 
-          <div className="testimonials-asym">
-            {/* The Featured Large Testimonial */}
-            <div className="t-col-main">
-              <article key={testimonials[0].id} className="testimonial-card featured">
-                <Quotes size={42} weight="duotone" color="var(--pink)" className="t-quote-icon" />
-                <p className="tcard-text">"{testimonials[0].text}"</p>
-                <div className="tcard-footer">
-                  <div className="tcard-user-info">
-                    <img className="tcard-avatar" src={testimonials[0].avatar} alt={testimonials[0].name} />
-                    <div>
-                      <h3 className="tcard-name">{testimonials[0].name}</h3>
-                      <p className="tcard-city">{testimonials[0].city}</p>
-                    </div>
-                  </div>
-                  <div className="tcard-meta">
-                    <div className="stars">{'★'.repeat(testimonials[0].rating)}{'☆'.repeat(5 - testimonials[0].rating)}</div>
-                    <span className="tcard-product">{testimonials[0].product}</span>
+          <div className="products-grid">
+            {combinedTestimonials.map((item) => (
+              <article key={item.id} className="testimonial-card small" style={{ display: 'flex', flexDirection: 'column', height: '100%', padding: '1rem' }}>
+                <div className="stars" style={{ color: '#D8A48F', letterSpacing: '1px', marginBottom: '0.25rem', fontSize: '0.75rem' }}>
+                  {'★'.repeat(Math.round(item.rating))}{'☆'.repeat(5 - Math.round(item.rating))}
+                </div>
+                <p className="tcard-text" style={{ flex: 1, fontSize: '0.8rem', lineHeight: 1.45, color: 'var(--gray-700)', fontStyle: 'italic', margin: '0.25rem 0 0.75rem' }}>"{item.text}"</p>
+                <div className="tcard-user-info" style={{ paddingTop: '0.75rem', borderTop: '1px solid var(--pink-light)', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                  <img className="tcard-avatar" src={item.avatar} alt={item.name} style={{ width: '28px', height: '28px', borderRadius: '50%', objectFit: 'cover' }} />
+                  <div>
+                    <h3 className="tcard-name" style={{ margin: 0, fontSize: '0.8rem', fontWeight: 600, color: 'var(--black)' }}>{item.name}</h3>
+                    <span className="tcard-city" style={{ fontSize: '0.7rem', color: 'var(--gray-500)' }}>{item.city}</span>
                   </div>
                 </div>
               </article>
-            </div>
-
-            {/* The Secondary Testimonials Stack */}
-            <div className="t-col-side">
-              {testimonials.slice(1, 3).map((item) => (
-                <article key={item.id} className="testimonial-card small">
-                  <div className="stars">{'★'.repeat(item.rating)}{'☆'.repeat(5 - item.rating)}</div>
-                  <p className="tcard-text">"{item.text}"</p>
-                  <div className="tcard-user-small">
-                    <h3 className="tcard-name">{item.name}</h3>
-                    <span className="tcard-city">• {item.city}</span>
-                  </div>
-                </article>
-              ))}
-            </div>
+            ))}
           </div>
         </div>
       </section>
