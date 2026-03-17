@@ -4,8 +4,6 @@ import { createOrder } from '../services/orderService'
 import { createReview, getReviewStats } from '../services/reviewService'
 import { createIssueReport, createReturnRequest, isReturnEligible } from '../services/supportService'
 import { BEAUTY_FALLBACK_IMAGE } from '../utils/media'
-import { db } from '../lib/firebase'
-import { collection, getDocs, setDoc, doc, serverTimestamp } from 'firebase/firestore'
 
 const StoreContext = createContext(null)
 
@@ -54,17 +52,9 @@ function normalizeUser(user) {
 function normalizeProduct(product, fallbackId) {
   if (!product || typeof product !== 'object') return null
 
-  let safeImages = []
-  if (Array.isArray(product.images)) {
-    safeImages = product.images.filter((img) => typeof img === 'string' && img.trim())
-  } else if (product.images && typeof product.images === 'object') {
-    if (product.images.front) safeImages.push(product.images.front)
-    if (product.images.back) safeImages.push(product.images.back)
-    if (product.images.side) safeImages.push(product.images.side)
-    if (Array.isArray(product.images.gallery)) safeImages.push(...product.images.gallery.filter(Boolean))
-  } else if (typeof product.images === 'string' && product.images.trim()) {
-    safeImages = [product.images.trim()]
-  }
+  const safeImages = Array.isArray(product.images)
+    ? product.images.filter((img) => typeof img === 'string' && img.trim())
+    : (typeof product.images === 'string' && product.images.trim() ? [product.images.trim()] : [])
 
   const safeTags = Array.isArray(product.tags)
     ? product.tags.filter((tag) => typeof tag === 'string' && tag.trim())
@@ -364,9 +354,6 @@ function reducer(state, action) {
       return { ...state, searchHistory: [term, ...deduped].slice(0, 8) }
     }
 
-    case 'SET_CUSTOM_PRODUCTS':
-      return { ...state, customProducts: action.payload }
-
     case 'CLEAR_SEARCH_HISTORY':
       return { ...state, searchHistory: [] }
 
@@ -378,22 +365,6 @@ function reducer(state, action) {
 export function StoreProvider({ children }) {
   const [state, dispatch] = useReducer(reducer, undefined, loadInitialState)
   const [toasts, setToasts] = useState([])
-
-  useEffect(() => {
-    async function initFirestoreProducts() {
-      if (!db) return
-      try {
-        const snap = await getDocs(collection(db, 'products'))
-        const firestoreProducts = []
-        snap.forEach(d => firestoreProducts.push({ id: d.id, ...d.data() }))
-        // Overwrite standard customProducts with live Firestore feed
-        dispatch({ type: 'SET_CUSTOM_PRODUCTS', payload: firestoreProducts })
-      } catch (err) {
-        console.error("Failed to fetch products from Firestore", err)
-      }
-    }
-    initFirestoreProducts()
-  }, [])
 
   useEffect(() => {
     saveJsonStorage(STORAGE_KEY, {
@@ -456,7 +427,6 @@ export function StoreProvider({ children }) {
 
   const addToCart = (product) => {
     dispatch({ type: 'ADD_TO_CART', product })
-    showToast(`${product.name} added to cart 🛒`)
   }
 
   const removeFromCart = (id) => {
@@ -470,9 +440,7 @@ export function StoreProvider({ children }) {
   const clearCart = () => dispatch({ type: 'CLEAR_CART' })
 
   const toggleWishlist = (product) => {
-    const inWishlist = state.wishlist.some(i => i.id === product.id)
     dispatch({ type: 'TOGGLE_WISHLIST', product })
-    showToast(inWishlist ? 'Removed from wishlist' : `Added to wishlist ❤️`)
   }
 
   const login = (user) => {
@@ -500,7 +468,7 @@ export function StoreProvider({ children }) {
     dispatch({ type: 'ADD_RECENTLY_VIEWED', product })
   }, [])
 
-  const placeOrder = async ({ address, paymentMethod, couponCode = '', discount = 0, shipping = 0 }) => {
+  const placeOrder = ({ address, paymentMethod, couponCode = '', discount = 0, shipping = 0 }) => {
     if (!state.cart.length) {
       return null
     }
@@ -514,21 +482,6 @@ export function StoreProvider({ children }) {
       discount,
       shipping,
     })
-    
-    // Sync order back to Firestore
-    if (db) {
-      try {
-        await setDoc(doc(db, 'orders', order.id), {
-          ...order,
-          userId: state.user?.uid || 'guest',
-          orderStatus: 'Pending',
-          totalPrice: order.summary.total,
-          createdAt: serverTimestamp()
-        })
-      } catch (err) {
-        console.error("Error saving order to firestore", err)
-      }
-    }
 
     dispatch({ type: 'PLACE_ORDER', order })
     dispatch({ type: 'SAVE_ADDRESS', address })
@@ -595,12 +548,10 @@ export function StoreProvider({ children }) {
   const toggleCompare = (product) => {
     const exists = state.compareList.some(item => item.id === product.id)
     if (!exists && state.compareList.length >= 3) {
-      showToast('You can compare up to 3 products', 'error')
       return
     }
 
     dispatch({ type: 'TOGGLE_COMPARE', product })
-    showToast(exists ? 'Removed from compare' : 'Added for comparison', 'success')
   }
 
   const clearCompare = () => dispatch({ type: 'CLEAR_COMPARE' })

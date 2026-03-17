@@ -4,6 +4,7 @@ import { products, categories } from '../data/products'
 import ProductCard from '../components/ProductCard'
 import { useStore } from '../context/StoreContext'
 import { formatINR } from '../utils/currency'
+import { applyImageFallback } from '../utils/media'
 import './Products.css'
 
 const SORT_OPTIONS = [
@@ -29,6 +30,8 @@ const correctionMap = {
   moustrizer: 'moisturizer',
 }
 
+const PRODUCTS_PER_PAGE = 16
+
 function normalizeSearchTerm(term) {
   const normalized = term.trim().toLowerCase().replace(/\s+/g, ' ')
   return correctionMap[normalized] || normalized
@@ -48,9 +51,11 @@ export default function Products() {
   const [searchParams, setSearchParams] = useSearchParams()
   const [sidebarOpen, setSidebarOpen] = useState(false)
   const [showDifferencesOnly, setShowDifferencesOnly] = useState(false)
+  const [currentPage, setCurrentPage] = useState(1)
+  const productsTopRef = useRef(null)
   const compareTableRef = useRef(null)
 
-  const catalog = useMemo(() => Object.values([...products, ...customProducts].reduce((acc, p) => { acc[p.id?.toString()] = p; return acc; }, {})), [customProducts])
+  const catalog = useMemo(() => [...products, ...customProducts], [customProducts])
 
   const [filters, setFilters] = useState({
     category: searchParams.get('category') || 'all',
@@ -97,6 +102,10 @@ export default function Products() {
     }
   }, [filters.search, addSearchHistory])
 
+  useEffect(() => {
+    setCurrentPage(1)
+  }, [filters])
+
   const setFilter = (key, value) => {
     setFilters(f => ({ ...f, [key]: value }))
   }
@@ -104,19 +113,7 @@ export default function Products() {
   const availableBrands = useMemo(() => ['all', ...new Set(catalog.map((item) => item.brand))], [catalog])
 
   const filtered = useMemo(() => {
-    // Normalize each product so Firestore products with string tags / missing fields don't crash
-    const normalize = (p) => ({
-      ...p,
-      name: p.name || '',
-      brand: p.brand || '',
-      category: p.category || '',
-      tags: Array.isArray(p.tags) ? p.tags : (typeof p.tags === 'string' ? p.tags.split(',').map(t => t.trim()).filter(Boolean) : []),
-      price: Number(p.price) || 0,
-      rating: Number(p.rating) || 0,
-      stock: Number(p.stock) || 0,
-    })
-
-    let list = catalog.map(normalize)
+    let list = [...catalog]
 
     if (filters.category !== 'all') {
       list = list.filter(p => p.category === filters.category)
@@ -158,7 +155,6 @@ export default function Products() {
     return list
   }, [filters, catalog])
 
-
   const compareRows = useMemo(() => {
     const rows = [
       { key: 'price', label: 'Price', values: compareList.map((item) => item.price), render: (value) => formatINR(value), winner: 'min' },
@@ -173,6 +169,36 @@ export default function Products() {
       return row.values.some((value) => String(value) !== first)
     })
   }, [compareList, showDifferencesOnly])
+
+  const totalPages = Math.max(1, Math.ceil(filtered.length / PRODUCTS_PER_PAGE))
+
+  useEffect(() => {
+    if (currentPage > totalPages) {
+      setCurrentPage(totalPages)
+    }
+  }, [currentPage, totalPages])
+
+  useEffect(() => {
+    // On pagination change, jump instantly to top as requested.
+    window.scrollTo({ top: 0, left: 0, behavior: 'auto' })
+  }, [currentPage])
+
+  const paginatedProducts = useMemo(() => {
+    const start = (currentPage - 1) * PRODUCTS_PER_PAGE
+    return filtered.slice(start, start + PRODUCTS_PER_PAGE)
+  }, [filtered, currentPage])
+
+  const visiblePages = useMemo(() => {
+    const pages = []
+    const start = Math.max(1, currentPage - 2)
+    const end = Math.min(totalPages, start + 4)
+
+    for (let page = start; page <= end; page += 1) {
+      pages.push(page)
+    }
+
+    return pages
+  }, [currentPage, totalPages])
 
   const clearFilters = () => {
     setFilters({
@@ -250,21 +276,22 @@ export default function Products() {
         </div>
       </div>
 
-      {searchHistory.length > 0 && (
-        <div className="container search-history-row">
-          <div className="history-label">Recent Searches:</div>
-          <div className="history-chips">
-            {searchHistory.slice(0, 6).map((term) => (
-              <button key={term} className="history-chip" onClick={() => handleHistorySearch(term)}>
-                {term}
-              </button>
-            ))}
-            <button className="history-clear" onClick={clearSearchHistory}>Clear</button>
+      <div className="products-content-block">
+        {searchHistory.length > 0 && (
+          <div className="container search-history-row">
+            <div className="history-label">Recent Searches:</div>
+            <div className="history-chips">
+              {searchHistory.slice(0, 6).map((term) => (
+                <button key={term} className="history-chip" onClick={() => handleHistorySearch(term)}>
+                  {term}
+                </button>
+              ))}
+              <button className="history-clear" onClick={clearSearchHistory}>Clear</button>
+            </div>
           </div>
-        </div>
-      )}
+        )}
 
-      <div className="container products-body">
+        <div className="container products-body" ref={productsTopRef}>
         {/* Sidebar */}
         <aside className={`filters-sidebar ${sidebarOpen ? 'open' : ''}`}>
           <div className="sidebar-header">
@@ -370,8 +397,9 @@ export default function Products() {
         {/* Grid */}
         <div className="products-main">
           {filtered.length > 0 ? (
-            <div className="products-grid">
-              {filtered.map((p, i) => (
+            <>
+              <div className="products-grid">
+              {paginatedProducts.map((p, i) => (
                 <div key={p.id} className="product-with-compare" style={{ animationDelay: `${i * 0.05}s` }}>
                   <ProductCard product={p} />
                   <button
@@ -383,7 +411,33 @@ export default function Products() {
                   </button>
                 </div>
               ))}
-            </div>
+              </div>
+
+              {totalPages > 1 && (
+                <nav className="pagination" aria-label="Products pagination">
+                  <button className="pagination-btn" onClick={() => setCurrentPage((page) => Math.max(1, page - 1))} disabled={currentPage === 1}>
+                    Previous
+                  </button>
+
+                  <div className="pagination-pages">
+                    {visiblePages.map((page) => (
+                      <button
+                        key={page}
+                        className={`pagination-page ${page === currentPage ? 'active' : ''}`}
+                        onClick={() => setCurrentPage(page)}
+                        aria-current={page === currentPage ? 'page' : undefined}
+                      >
+                        {page}
+                      </button>
+                    ))}
+                  </div>
+
+                  <button className="pagination-btn" onClick={() => setCurrentPage((page) => Math.min(totalPages, page + 1))} disabled={currentPage === totalPages}>
+                    Next
+                  </button>
+                </nav>
+              )}
+            </>
           ) : (
             <div className="empty-state">
               <span className="empty-icon">🔍</span>
@@ -392,6 +446,7 @@ export default function Products() {
               <button className="btn btn-primary" onClick={clearFilters}>Clear Filters</button>
             </div>
           )}
+        </div>
         </div>
       </div>
 
@@ -406,8 +461,12 @@ export default function Products() {
             <div className="compare-items">
               {compareList.map((item) => (
                 <article className="compare-item" key={item.id}>
-                  <img src={item.images[0]} alt={item.name} />
-                  <div>
+                  <img
+                    src={item.images[0]}
+                    alt={item.name}
+                    onError={(event) => applyImageFallback(event, item.images[1])}
+                  />
+                  <div className="compare-item-copy">
                     <h4>{item.name}</h4>
                     <p>{item.brand}</p>
                     <span>{formatINR(item.price)}</span>

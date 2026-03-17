@@ -1,6 +1,6 @@
 // Dummy product data for ZaraBeauty store
 
-export const products = [
+const seedProducts = [
   // ── Skincare ──
   {
     id: 1,
@@ -347,6 +347,107 @@ export const products = [
     ],
   },
 ];
+
+const categoryDescriptors = {
+  skincare: ['Radiance', 'Barrier', 'Dew', 'Glow', 'Velvet', 'Petal', 'Cloud', 'Crystal', 'Renew', 'Hydra'],
+  haircare: ['Silk', 'Nourish', 'Gloss', 'Repair', 'Botanical', 'Velvet', 'Shine', 'Root', 'Bloom', 'Luxe'],
+  makeup: ['Satin', 'Velvet', 'Glow', 'Soft', 'Air', 'Luminous', 'Cloud', 'Petal', 'Rose', 'Golden'],
+  fragrance: ['Rose', 'Amber', 'Oud', 'Velvet', 'Golden', 'Noir', 'Bloom', 'Musk', 'Luna', 'Jasmine'],
+  body: ['Silk', 'Glow', 'Golden', 'Soft', 'Velvet', 'Nourish', 'Petal', 'Honey', 'Cloud', 'Dew'],
+}
+
+const categoryAccents = {
+  skincare: ['Infusion', 'Essence', 'Therapy', 'Elixir', 'Renewal', 'Balance', 'Ritual', 'Complex', 'Veil', 'Boost'],
+  haircare: ['Repair', 'Infusion', 'Therapy', 'Gloss', 'Rescue', 'Elixir', 'Softening', 'Revive', 'Shine', 'Mask'],
+  makeup: ['Finish', 'Tint', 'Edit', 'Studio', 'Glow', 'Velvet', 'Touch', 'Sculpt', 'Flush', 'Fix'],
+  fragrance: ['No. 1', 'Reserve', 'Essence', 'Veil', 'Mist', 'Edition', 'Elixir', 'Bloom', 'Aura', 'Absolu'],
+  body: ['Polish', 'Butter', 'Souffle', 'Milk', 'Cream', 'Scrub', 'Ritual', 'Glow', 'Polish', 'Balm'],
+}
+
+const fallbackSubcategories = {
+  skincare: ['serums', 'moisturizers', 'toners', 'cleansers', 'eye care', 'suncare', 'masks'],
+  haircare: ['shampoo', 'conditioner', 'masks', 'styling', 'serum', 'oils'],
+  makeup: ['foundation', 'lips', 'brows', 'blush', 'mascara', 'concealer', 'palette'],
+  fragrance: ['perfume', 'body mist', 'eau de parfum', 'travel spray', 'attar'],
+  body: ['scrubs', 'moisturizers', 'body wash', 'body oil', 'lotions', 'care'],
+}
+
+const rotatingBrands = ['ZaraBeauty', 'Lumière', 'Veloura', 'Maison Éclat', 'Néora']
+
+function titleCase(value) {
+  return value
+    .split(' ')
+    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+    .join(' ')
+}
+
+function buildGeneratedProduct(seed, index, nextId) {
+  const descriptorList = categoryDescriptors[seed.category] || ['Signature']
+  const accentList = categoryAccents[seed.category] || ['Edition']
+  const subcategories = fallbackSubcategories[seed.category] || [seed.subCategory]
+  const descriptor = descriptorList[index % descriptorList.length]
+  const accent = accentList[(index + 3) % accentList.length]
+  const subCategory = subcategories[index % subcategories.length]
+  const productType = titleCase(subCategory)
+  const brand = rotatingBrands[(index + nextId) % rotatingBrands.length]
+  const price = Math.max(12, seed.price + ((index % 6) - 2) * 3 + Math.floor(index / 7))
+  const originalPrice = Math.max(price, price + 6 + (index % 5) * 2)
+  const rating = Number(Math.min(5, Math.max(4.1, seed.rating + ((index % 5) - 2) * 0.08)).toFixed(1))
+  const reviews = seed.reviews + index * 11 + 20
+  const stock = 18 + (index * 7) % 75
+  const tags = Array.from(new Set([
+    index % 4 === 0 ? 'bestseller' : null,
+    index % 5 === 0 ? 'new' : null,
+    seed.price >= 45 || index % 9 === 0 ? 'luxury' : null,
+  ].filter(Boolean)))
+
+  return {
+    ...seed,
+    id: nextId,
+    name: `${descriptor} ${accent} ${productType}`,
+    brand,
+    subCategory,
+    price,
+    originalPrice,
+    rating,
+    reviews,
+    stock,
+    tags,
+    description: `${descriptor} ${productType.toLowerCase()} designed for ${seed.category} lovers who want premium daily performance with a modern finish. ${seed.description}`,
+    howToUse: seed.howToUse,
+    ingredients: seed.ingredients,
+    images: [...seed.images],
+  }
+}
+
+function buildCatalog(targetPerCategory = 50) {
+  const grouped = seedProducts.reduce((acc, product) => {
+    acc[product.category] ||= []
+    acc[product.category].push(product)
+    return acc
+  }, {})
+
+  const expanded = []
+  let nextId = Math.max(...seedProducts.map((product) => product.id)) + 1
+
+  Object.entries(grouped).forEach(([category, categorySeeds]) => {
+    const categoryProducts = [...categorySeeds]
+    let generationIndex = 0
+
+    while (categoryProducts.length < targetPerCategory) {
+      const seed = categorySeeds[generationIndex % categorySeeds.length]
+      categoryProducts.push(buildGeneratedProduct(seed, generationIndex, nextId))
+      generationIndex += 1
+      nextId += 1
+    }
+
+    expanded.push(...categoryProducts)
+  })
+
+  return expanded
+}
+
+export const products = buildCatalog(50)
 
 export const categories = [
   {

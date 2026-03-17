@@ -51,7 +51,7 @@ export default function ProductDetail() {
     submitIssueReport,
   } = useStore()
 
-  const catalog = Object.values([...products, ...customProducts].reduce((acc, p) => { acc[p.id?.toString()] = p; return acc; }, {}))
+  const catalog = [...products, ...customProducts]
   const product = catalog.find(p => p.id === parseInt(id, 10))
 
   const [activeImage, setActiveImage] = useState(0)
@@ -269,53 +269,55 @@ export default function ProductDetail() {
             </div>
           </div>
 
-          {/* Quantity + Actions */}
-          <div className="pd-actions">
-            <div className="quantity-control">
-              <button onClick={() => setQuantity(q => Math.max(1, q - 1))}>−</button>
-              <span>{quantity}</span>
-              <button onClick={() => setQuantity(q => Math.min(product.stock, q + 1))}>+</button>
+          <div className="pd-purchase-card">
+            {/* Quantity + Actions */}
+            <div className="pd-actions">
+              <div className="quantity-control" aria-label="Quantity selector">
+                <button onClick={() => setQuantity(q => Math.max(1, q - 1))}>−</button>
+                <span>{quantity}</span>
+                <button onClick={() => setQuantity(q => Math.min(product.stock, q + 1))}>+</button>
+              </div>
+
+              <button
+                className="btn btn-primary add-to-cart-main"
+                onClick={handleAddToCart}
+                disabled={product.stock === 0}
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                  <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/>
+                </svg>
+                Add to Cart
+              </button>
+
+              <button
+                className={`wish-action-btn ${inWish ? 'active' : ''}`}
+                onClick={() => toggleWishlist(product)}
+                aria-label="Wishlist"
+              >
+                <svg width="20" height="20" viewBox="0 0 24 24" fill={inWish ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="2">
+                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                </svg>
+              </button>
             </div>
 
-            <button
-              className="btn btn-primary add-to-cart-main"
-              onClick={handleAddToCart}
-              disabled={product.stock === 0}
-            >
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/>
-              </svg>
-              Add to Cart
-            </button>
-
-            <button
-              className={`wish-action-btn ${inWish ? 'active' : ''}`}
-              onClick={() => toggleWishlist(product)}
-              aria-label="Wishlist"
-            >
-              <svg width="20" height="20" viewBox="0 0 24 24" fill={inWish ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="2">
-                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
-              </svg>
-            </button>
-          </div>
-
-          {/* Delivery info */}
-          <div className="pd-delivery-info">
-            <div className="delivery-item">
-              <span>🚚</span>
-              <span>Free delivery on orders over ₹5,000</span>
+            {/* Delivery info */}
+            <div className="pd-delivery-info">
+              <div className="delivery-item">
+                <span>🚚</span>
+                <span>Free delivery on orders over ₹5,000</span>
+              </div>
+              <div className="delivery-item">
+                <span>↩️</span>
+                <span>Free 30-day returns</span>
+              </div>
+              <div className="delivery-item">
+                <span>🔒</span>
+                <span>Secure checkout</span>
+              </div>
+              <button className="btn btn-outline issue-toggle-btn" onClick={() => setShowIssueForm((prev) => !prev)}>
+                {showIssueForm ? 'Close Issue Form' : 'Report Product Issue'}
+              </button>
             </div>
-            <div className="delivery-item">
-              <span>↩️</span>
-              <span>Free 30-day returns</span>
-            </div>
-            <div className="delivery-item">
-              <span>🔒</span>
-              <span>Secure checkout</span>
-            </div>
-            <button className="btn btn-outline issue-toggle-btn" onClick={() => setShowIssueForm((prev) => !prev)}>
-              {showIssueForm ? 'Close Issue Form' : 'Report Product Issue'}
-            </button>
           </div>
 
           {showIssueForm && (
@@ -385,16 +387,6 @@ export default function ProductDetail() {
               <VirtualLipTryOn shadeSuggestion={shadeSuggestion} isActive={cameraOn} />
             </div>
           )}
-        </div>
-      </div>
-
-      <div className="sticky-pdp-bar">
-        <div className="container sticky-pdp-inner">
-          <div>
-            <p>{product.name}</p>
-            <span>{formatINR(product.price)}</span>
-          </div>
-          <button className="btn btn-primary" onClick={handleAddToCart} disabled={product.stock === 0}>Add to Cart</button>
         </div>
       </div>
 

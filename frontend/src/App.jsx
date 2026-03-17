@@ -16,7 +16,6 @@ import BeautyQuiz from './pages/BeautyQuiz'
 import OrderHistory from './pages/OrderHistory'
 import Account from './pages/Account'
 import Notifications from './pages/Notifications'
-import AdminLayout from './admin/AdminLayout'
 import SupportCenter from './pages/SupportCenter'
 import About from './pages/About'
 import Contact from './pages/Contact'
@@ -26,6 +25,7 @@ import RefundPolicy from './pages/RefundPolicy'
 import Policies from './pages/Policies'
 import PrivacyPolicy from './pages/PrivacyPolicy'
 import Terms from './pages/Terms'
+import AdminLayout from './admin/AdminLayout'
 import { useEffect } from 'react'
 
 function ScrollToTop() {
@@ -36,13 +36,13 @@ function ScrollToTop() {
 
 function Layout({ children }) {
   return (
-    <>
+    <div className="app-shell">
       <Navbar />
-      <main style={{ paddingTop: '70px' }}>{children}</main>
+      <main className="app-main">{children}</main>
       <Footer />
       <Toast />
       <MobileBottomNav />
-    </>
+    </div>
   )
 }
 
@@ -137,14 +137,6 @@ export default function App() {
             }
           />
           <Route
-            path="/admin/*"
-            element={
-              <Layout>
-                <AdminLayout />
-              </Layout>
-            }
-          />
-          <Route
             path="/beauty-quiz"
             element={
               <Layout>
@@ -223,6 +215,25 @@ export default function App() {
                 <Terms />
               </Layout>
             }
+          />
+
+          <Route
+            path="/admin"
+            element={
+              <AdminLayout>
+                <div style={{ textAlign: 'center', padding: '6rem 2rem' }}>
+                  <h1 style={{ fontSize: '5rem', color: 'var(--pink-dark)' }}>Admin Dashboard</h1>
+                  <p style={{ fontSize: '1.2rem', color: 'var(--gray-600)', margin: '1rem 0 2rem' }}>
+                    Welcome to the admin dashboard.
+                  </p>
+                  <Link to="/" className="btn btn-primary">Back to Home</Link>
+                </div>
+              </AdminLayout>
+            }
+          />
+          <Route
+            path="/admin/*"
+            element={<AdminLayout />}
           />
 
           {/* 404 fallback */}

@@ -3,6 +3,19 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {
+  --space-1:    4px;
+  --space-2:    8px;
+  --space-3:   12px;
+  --space-4:   16px;
+  --space-5:   24px;
+  --space-6:   32px;
+  --space-7:   48px;
+  --space-8:   64px;
+  --container-max: 1280px;
+  --page-gutter: var(--space-5);
+  --page-gutter-mobile: var(--space-4);
+  --section-space: var(--space-7);
+
   --pink:       #f4a7b9;
   --pink-light: #fde8ef;
   --pink-dark:  #e07a95;
@@ -27,6 +40,7 @@
   --radius-lg:  20px;
   --radius-xl:  32px;
   --transition: .25s cubic-bezier(.4,0,.2,1);
+  --navbar-height: 68px;
 }
 
 html { scroll-behavior: smooth; }
@@ -35,7 +49,7 @@ body {
   font-family: 'Poppins', sans-serif;
   background: var(--off-white);
   color: var(--black);
-  line-height: 1.6;
+  line-height: 1.55;
   overflow-x: hidden;
   transition: background .25s ease, color .25s ease;
 }
@@ -69,6 +83,35 @@ body.theme-dark {
   overflow-x: hidden;
 }
 
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-main {
+  flex: 1 0 auto;
+  padding-top: var(--navbar-height);
+}
+
+@media (max-width: 1200px) {
+  :root {
+    --navbar-height: 64px;
+  }
+}
+
+@media (max-width: 520px) {
+  :root {
+    --navbar-height: 60px;
+  }
+}
+
+@media (max-width: 400px) {
+  :root {
+    --navbar-height: 56px;
+  }
+}
+
 h1, h2, h3, h4, h5 {
   font-family: 'Playfair Display', serif;
   line-height: 1.25;
@@ -93,18 +136,40 @@ input, select, textarea { font-family: inherit; }
 ::-webkit-scrollbar-thumb { background: var(--pink); border-radius: 3px; }
 
 /* Utility classes */
-.container { width: min(100%, 1280px); max-width: 1280px; margin: 0 auto; padding: 0 1.25rem; }
+.container {
+  width: min(100%, var(--container-max));
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--page-gutter);
+}
+
+main.app-main > :where(section, .products-page, .cart-page, .wishlist-page, .product-detail-page, .checkout-page, .beauty-quiz-page, .support-page, .account-page, .orders-page, .admin-page, .notifications-page) {
+  width: 100%;
+}
+
+:where(.account-page, .orders-page, .admin-page, .notifications-page) h1 {
+  margin-bottom: var(--space-4);
+  line-height: 1.2;
+}
 
 .btn {
   display: inline-flex;
   align-items: center;
   gap: .45rem;
-  padding: .65rem 1.5rem;
+  min-height: 44px;
+  padding: var(--space-3) var(--space-5);
   border: none;
   border-radius: var(--radius-xl);
-  font-size: .9rem;
+  font-size: .875rem;
   font-weight: 500;
+  line-height: 1.2;
   transition: all var(--transition);
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0 var(--page-gutter-mobile);
+  }
 }
 
 .btn-primary {

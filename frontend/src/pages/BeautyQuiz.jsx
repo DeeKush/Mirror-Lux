@@ -46,43 +46,95 @@ export default function BeautyQuiz() {
   const recommendations = useMemo(() => {
     if (!isCompleted) return []
 
-    const selected = []
+    // Skin type → preferred subCategories
+    const skinSubCatMap = {
+      Dry:         ['moisturizers', 'serums', 'oils', 'masks'],
+      Oily:        ['toners', 'serums', 'cleansers', 'suncare'],
+      Combination: ['toners', 'serums', 'moisturizers'],
+      Sensitive:   ['moisturizers', 'serums', 'cleansers'],
+      Normal:      ['serums', 'moisturizers', 'toners'],
+    }
 
-    const preferredTags = []
-    if (answers.goal === 'Luxury Routine') preferredTags.push('luxury')
-    if (answers.goal === 'Brightening') preferredTags.push('new')
-    if (answers.goal === 'Hydration') preferredTags.push('bestseller')
+    // Hair type → preferred subCategories
+    const hairSubCatMap = {
+      'Dry & Damaged':  ['masks', 'oils', 'conditioner'],
+      Frizzy:           ['shampoo', 'masks', 'styling', 'serums'],
+      Curly:            ['conditioner', 'masks', 'styling'],
+      Straight:         ['shampoo', 'conditioner', 'styling'],
+      'Color-treated':  ['masks', 'conditioner', 'shampoo'],
+    }
 
-    const categoryBoost = []
-    if (answers.goal === 'Repair' || answers.hairType) categoryBoost.push('haircare')
-    if (answers.goal === 'Hydration' || answers.skinType) categoryBoost.push('skincare')
-    if (answers.goal === 'Luxury Routine') categoryBoost.push('fragrance')
+    // Goal → primary categories + tag boost + subCategory boost
+    const goalMap = {
+      Hydration:        { categories: ['skincare', 'body'],       tags: ['bestseller'], subCats: ['moisturizers', 'serums', 'masks'] },
+      Brightening:      { categories: ['skincare', 'makeup'],     tags: ['new'],        subCats: ['serums', 'toners', 'foundation'] },
+      'Anti-Aging':     { categories: ['skincare'],               tags: ['luxury'],     subCats: ['serums', 'eye care', 'moisturizers'] },
+      Repair:           { categories: ['haircare', 'skincare'],   tags: [],             subCats: ['masks', 'serums', 'conditioner', 'shampoo'] },
+      'Luxury Routine': { categories: ['fragrance', 'skincare'],  tags: ['luxury'],     subCats: ['perfume', 'serums', 'eye care'] },
+    }
 
+    // Budget: price in data represents hundreds (price 42 = ₹4,200)
     const budgetMax =
-      answers.budget === 'Under ₹2,000' ? 20
+      answers.budget === 'Under ₹2,000'      ? 20
       : answers.budget === '₹2,000 - ₹5,000' ? 50
       : answers.budget === '₹5,000 - ₹8,000' ? 80
       : Infinity
 
-    const catalog = Object.values([...products, ...customProducts].reduce((acc, p) => { acc[p.id?.toString()] = p; return acc; }, {}))
+    const goalData          = goalMap[answers.goal]              || { categories: [], tags: [], subCats: [] }
+    const skinSubCats       = skinSubCatMap[answers.skinType]    || []
+    const hairSubCats       = hairSubCatMap[answers.hairType]    || []
+
+    const catalog = [...products, ...customProducts]
 
     const ranked = catalog
+      .filter((p) => p.price <= budgetMax) // hard exclude above-budget
       .map((product) => {
         let score = 0
-        if (categoryBoost.includes(product.category)) score += 3
-        if (preferredTags.some((tag) => product.tags.includes(tag))) score += 2
-        if (product.price <= budgetMax) score += 2
-        score += product.rating / 2
+
+        // Primary category match from goal (+4)
+        if (goalData.categories.includes(product.category)) score += 4
+
+        // SubCategory match from skin type (+5 — most specific signal)
+        if (skinSubCats.includes(product.subCategory)) score += 5
+
+        // SubCategory match from hair type (+5)
+        if (hairSubCats.includes(product.subCategory)) score += 5
+
+        // SubCategory match from goal (+3)
+        if (goalData.subCats.includes(product.subCategory)) score += 3
+
+        // Tag match from goal (+3)
+        if (goalData.tags.some((tag) => product.tags.includes(tag))) score += 3
+
+        // Budget fit — prefer items that use the budget well (+2)
+        const budgetMid = budgetMax === Infinity ? 100 : budgetMax
+        if (product.price >= budgetMid * 0.5) score += 2
+
+        // Quality signals
+        score += product.rating / 2                          // up to ~2.5
+        score += Math.min(product.reviews / 200, 1)         // up to 1
+
         return { product, score }
       })
       .sort((a, b) => b.score - a.score)
-      .map((item) => item.product)
 
-    ranked.forEach((item) => {
-      if (selected.length < 6 && !selected.some((p) => p.id === item.id)) {
-        selected.push(item)
+    // Pick top 6 with max 3 per category (diversity)
+    const selected = []
+    const catCount = {}
+
+    for (const { product } of ranked) {
+      if (selected.length >= 6) break
+      catCount[product.category] = (catCount[product.category] || 0) + 1
+      if (catCount[product.category] <= 3) selected.push(product)
+    }
+
+    // Fill remaining slots if < 6
+    if (selected.length < 6) {
+      for (const { product } of ranked) {
+        if (selected.length >= 6) break
+        if (!selected.some((p) => p.id === product.id)) selected.push(product)
       }
-    })
+    }
 
     return selected
   }, [answers, isCompleted, customProducts])
@@ -147,12 +199,34 @@ export default function BeautyQuiz() {
             </>
           ) : (
             <>
-              <h2>Your Beauty Profile</h2>
+              <div className="profile-header">
+                <span className="profile-emoji">✨</span>
+                <div>
+                  <h2>Your Beauty Profile</h2>
+                  <p className="profile-subtitle">Personalized picks are ready for you</p>
+                </div>
+              </div>
               <ul className="profile-list">
-                <li><strong>Skin:</strong> {answers.skinType}</li>
-                <li><strong>Hair:</strong> {answers.hairType}</li>
-                <li><strong>Goal:</strong> {answers.goal}</li>
-                <li><strong>Budget:</strong> {answers.budget}</li>
+                <li>
+                  <span className="profile-icon">🌿</span>
+                  <span className="profile-label">Skin Type</span>
+                  <span className="profile-chip">{answers.skinType}</span>
+                </li>
+                <li>
+                  <span className="profile-icon">💆</span>
+                  <span className="profile-label">Hair Type</span>
+                  <span className="profile-chip">{answers.hairType}</span>
+                </li>
+                <li>
+                  <span className="profile-icon">🎯</span>
+                  <span className="profile-label">Goal</span>
+                  <span className="profile-chip profile-chip--goal">{answers.goal}</span>
+                </li>
+                <li>
+                  <span className="profile-icon">💰</span>
+                  <span className="profile-label">Budget</span>
+                  <span className="profile-chip profile-chip--budget">{answers.budget}</span>
+                </li>
               </ul>
               <div className="quiz-actions">
                 <button className="btn btn-outline" onClick={restart}>Retake Quiz</button>

@@ -1,12 +1,16 @@
 .support-page {
-  padding: 2rem 0 4rem;
+  --support-box-gap: 1.4rem;
+  --support-inner-gap: 1rem;
+  display: grid;
+  row-gap: 2.2rem;
+  padding: var(--space-6) 0 var(--space-8);
   background: linear-gradient(180deg, #fff8fb 0%, #ffffff 28%, #fffdf8 100%);
 }
 
 .support-hero {
   display: grid;
   grid-template-columns: 1.25fr .95fr;
-  gap: 2rem;
+  gap: var(--support-box-gap);
   align-items: stretch;
 }
 
@@ -38,21 +42,21 @@
 }
 
 .support-hero-card {
-  padding: 1.75rem;
+  padding: 1.5rem;
   background: linear-gradient(145deg, #fff3f7, #fffdf9);
 }
 
 .support-mini-grid {
-  margin-top: 1.25rem;
+  margin-top: 1rem;
   display: grid;
-  gap: 1rem;
+  gap: var(--support-box-gap);
 }
 
 .support-mini-grid article {
   border: 1px solid rgba(193, 69, 98, .12);
   border-radius: 18px;
   background: rgba(255,255,255,.78);
-  padding: 1rem 1.25rem;
+  padding: 1rem 1.1rem;
 }
 
 .support-mini-grid strong,
@@ -71,10 +75,10 @@
 }
 
 .support-grid {
-  margin-top: 3rem;
+  margin-top: 0;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.5rem;
+  gap: var(--support-box-gap);
 }
 
 .support-panel {
@@ -85,10 +89,8 @@
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: .75rem;
+  gap: var(--support-inner-gap);
   margin-bottom: 1.5rem;
-  padding-bottom: 1rem;
-  border-bottom: 1px solid #f8e8ed;
 }
 
 .eyebrow {
@@ -105,31 +107,26 @@
   color: #9a6a00;
   font-size: .74rem;
   font-weight: 700;
-  padding: .3rem .7rem;
-  flex-shrink: 0;
+  padding: .25rem .55rem;
 }
 
 .support-tips {
   display: grid;
-  gap: .75rem;
-  padding-left: 1.1rem;
+  gap: var(--support-inner-gap);
+  padding-left: 1rem;
   margin-bottom: 1.5rem;
 }
 
 .support-tips li {
   color: var(--gray-600);
-  line-height: 1.6;
+  line-height: 1.55;
 }
 
 .support-links {
   display: flex;
   flex-wrap: wrap;
-  gap: .75rem;
+  gap: var(--support-inner-gap);
   margin-bottom: 1.5rem;
-  padding: 1rem 1.25rem;
-  background: #fff9fb;
-  border: 1px solid #f3d7df;
-  border-radius: 16px;
 }
 
 .support-inline-link {
@@ -140,13 +137,13 @@
 
 .support-history {
   display: grid;
-  gap: 1rem;
+  gap: var(--support-inner-gap);
 }
 
 .history-card {
   display: grid;
   grid-template-columns: 52px 1fr auto;
-  gap: 1rem;
+  gap: var(--support-inner-gap);
   align-items: center;
   border: 1px solid #f6dfe6;
   border-radius: 18px;
@@ -203,14 +200,14 @@
 .return-stepper {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1rem;
+  gap: var(--support-inner-gap);
   margin-bottom: 1.5rem;
 }
 
 .return-step {
   border: 1px solid #f5dce5;
   border-radius: 20px;
-  padding: 1.1rem 1rem;
+  padding: 1rem;
   background: #fff;
 }
 
@@ -241,10 +238,10 @@
 }
 
 .support-bottom {
-  margin-top: 3rem;
+  margin-top: 0;
   display: grid;
   grid-template-columns: 1.25fr .9fr;
-  gap: 1.5rem;
+  gap: var(--support-box-gap);
 }
 
 .support-bottom-card {
@@ -252,10 +249,10 @@
 }
 
 .help-links-grid {
-  margin-top: 1.25rem;
+  margin-top: 1.1rem;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
+  gap: var(--support-inner-gap);
 }
 
 .help-links-grid a {
@@ -266,21 +263,20 @@
   background: #fff;
   font-size: .84rem;
   font-weight: 600;
-  display: block;
 }
 
 .snapshot-grid {
-  margin-top: 1.25rem;
+  margin-top: 1.1rem;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1rem;
+  gap: var(--support-inner-gap);
 }
 
 .snapshot-grid div {
   border: 1px solid #f4d8e1;
   border-radius: 18px;
   background: #fff;
-  padding: 1.25rem 1rem;
+  padding: 1.2rem 1rem;
   text-align: center;
 }
 
@@ -355,7 +351,7 @@
 .drawer-meta-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: .75rem;
+  gap: var(--support-box-gap);
 }
 
 .drawer-meta-grid div,
@@ -384,7 +380,7 @@
 
 .drawer-actions {
   display: flex;
-  gap: .75rem;
+  gap: var(--support-box-gap);
   flex-wrap: wrap;
 }
 
@@ -404,6 +400,7 @@
 
 @media (max-width: 640px) {
   .support-page {
+    row-gap: 1.5rem;
     padding: 1.25rem 0 calc(6.5rem + env(safe-area-inset-bottom));
   }
 

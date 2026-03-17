@@ -4,13 +4,13 @@ import { useStore } from '../context/StoreContext'
 import {
   signInWithEmailAndPassword,
   createUserWithEmailAndPassword,
+  sendPasswordResetEmail,
   signInWithPopup,
   signInWithPhoneNumber,
   RecaptchaVerifier,
   updateProfile
 } from 'firebase/auth'
-import { auth, googleProvider, db } from '../lib/firebase'
-import { doc, getDoc, setDoc, serverTimestamp } from 'firebase/firestore'
+import { auth, googleProvider } from '../lib/firebase'
 import { Sparkle, Eye, EyeSlash, Envelope, Lock, User, Phone, ShieldCheck, Gift, Truck, Lightning } from '@phosphor-icons/react'
 import './Login.css'
 
@@ -30,9 +30,12 @@ export default function Login() {
   const [confirmationResult, setConfirmationResult] = useState(null)
 
   const [errors, setErrors] = useState({})
-  const [showPassword, setShowPassword] = useState(false)
+  const [showLoginPassword, setShowLoginPassword] = useState(false)
+  const [showSignupPassword, setShowSignupPassword] = useState(false)
+  const [showSignupConfirmPassword, setShowSignupConfirmPassword] = useState(false)
   const [loading, setLoading] = useState(false)
   const [authError, setAuthError] = useState('')
+  const [authInfo, setAuthInfo] = useState('')
 
   const { login, user, addNotification } = useStore()
   const navigate = useNavigate()
@@ -64,6 +67,7 @@ export default function Login() {
   const handleLogin = async (e) => {
     e.preventDefault()
     setAuthError('')
+    setAuthInfo('')
     if (!auth) { setAuthError('Authentication service is unavailable. Please try again later.'); return }
     const errs = validateLogin()
     if (Object.keys(errs).length > 0) { setErrors(errs); return }
@@ -71,27 +75,6 @@ export default function Login() {
     try {
       const userCredential = await signInWithEmailAndPassword(auth, loginData.email, loginData.password)
       const u = userCredential.user
-      
-      let userRole = 'user'
-      if (db) {
-        try {
-          const userRef = doc(db, 'users', u.uid)
-          const snap = await getDoc(userRef)
-          if (!snap.exists()) {
-            await setDoc(userRef, {
-              name: u.displayName || u.email?.split('@')[0] || 'User',
-              email: u.email || '',
-              role: 'user', // default role
-              createdAt: serverTimestamp()
-            })
-          } else {
-            userRole = snap.data().role || 'user'
-          }
-        } catch (dbErr) {
-          console.error("Error ensuring user exists in db", dbErr)
-        }
-      }
-
       if (rememberMe) {
         localStorage.setItem('zb_remember_email', loginData.email)
       } else {
@@ -100,8 +83,7 @@ export default function Login() {
       login({
         name: u.displayName || u.email.split('@')[0],
         email: u.email,
-        uid: u.uid,
-        role: userRole
+        uid: u.uid
       })
       navigate('/')
     } catch (err) {
@@ -115,6 +97,7 @@ export default function Login() {
   const handleSignup = async (e) => {
     e.preventDefault()
     setAuthError('')
+    setAuthInfo('')
     if (!auth) { setAuthError('Authentication service is unavailable. Please try again later.'); return }
     const errs = validateSignup()
     if (Object.keys(errs).length > 0) { setErrors(errs); return }
@@ -123,26 +106,10 @@ export default function Login() {
       const userCredential = await createUserWithEmailAndPassword(auth, signupData.email, signupData.password)
       const u = userCredential.user
       await updateProfile(u, { displayName: signupData.name })
-      
-      let userRole = 'user'
-      if (db) {
-        try {
-          await setDoc(doc(db, 'users', u.uid), {
-            name: signupData.name,
-            email: u.email || '',
-            role: 'user',
-            createdAt: serverTimestamp()
-          })
-        } catch (dbErr) {
-          console.error("Failed to save new user to firestore", dbErr)
-        }
-      }
-
       login({
         name: signupData.name,
         email: u.email,
-        uid: u.uid,
-        role: userRole
+        uid: u.uid
       })
       navigate('/')
     } catch (err) {
@@ -159,6 +126,7 @@ export default function Login() {
 
   const handleGoogleLogin = async () => {
     setAuthError('')
+    setAuthInfo('')
     if (!auth || !googleProvider) {
       setAuthError('Authentication service is unavailable. Please try again later.')
       return
@@ -167,33 +135,11 @@ export default function Login() {
     try {
       const result = await signInWithPopup(auth, googleProvider)
       const u = result.user
-
-      let userRole = 'user'
-      if (db) {
-        try {
-          const userRef = doc(db, 'users', u.uid)
-          const snap = await getDoc(userRef)
-          if (!snap.exists()) {
-            await setDoc(userRef, {
-              name: u.displayName || u.email?.split('@')[0] || 'User',
-              email: u.email || '',
-              role: 'user',
-              createdAt: serverTimestamp()
-            })
-          } else {
-            userRole = snap.data().role || 'user'
-          }
-        } catch (dbErr) {
-          console.error("Failed to save google user to firestore", dbErr)
-        }
-      }
-
       login({
         name: u.displayName || u.email?.split('@')[0] || 'User',
         email: u.email,
         avatar: u.photoURL,
-        uid: u.uid,
-        role: userRole
+        uid: u.uid
       })
       navigate('/')
     } catch (err) {
@@ -229,6 +175,7 @@ export default function Login() {
     if (!phone) { setAuthError('Phone number required'); return }
     setLoading(true)
     setAuthError('')
+    setAuthInfo('')
     try {
       setupRecaptcha()
       const confirmation = await signInWithPhoneNumber(auth, phone, window.recaptchaVerifier)
@@ -247,35 +194,14 @@ export default function Login() {
     e.preventDefault()
     if (!otp) { setAuthError('OTP required'); return }
     setLoading(true)
+    setAuthInfo('')
     try {
       const result = await confirmationResult.confirm(otp)
       const u = result.user
-      
-      let userRole = 'user'
-      if (db) {
-        try {
-          const userRef = doc(db, 'users', u.uid)
-          const snap = await getDoc(userRef)
-          if (!snap.exists()) {
-            await setDoc(userRef, {
-              name: u.phoneNumber || 'User',
-              email: '',
-              role: 'user',
-              createdAt: serverTimestamp()
-            })
-          } else {
-            userRole = snap.data().role || 'user'
-          }
-        } catch (dbErr) {
-          console.error("Failed to save phone user to firestore", dbErr)
-        }
-      }
-
       login({
         name: u.phoneNumber,
         email: '',
-        uid: u.uid,
-        role: userRole
+        uid: u.uid
       })
       navigate('/')
     } catch (err) {
@@ -289,6 +215,43 @@ export default function Login() {
   const switchMode = (m) => {
     setMode(m)
     setErrors({})
+    setAuthError('')
+    setAuthInfo('')
+  }
+
+  const handleForgotPassword = async () => {
+    setAuthError('')
+    setAuthInfo('')
+    if (!auth) {
+      setAuthError('Authentication service is unavailable. Please try again later.')
+      return
+    }
+
+    const email = loginData.email.trim()
+    if (!email) {
+      setAuthError('Please enter your email first, then tap Forgot password.')
+      return
+    }
+
+    if (!/\S+@\S+\.\S+/.test(email)) {
+      setAuthError('Please enter a valid email address.')
+      return
+    }
+
+    setLoading(true)
+    try {
+      await sendPasswordResetEmail(auth, email)
+      setAuthInfo(`Password reset link sent to ${email}`)
+    } catch (err) {
+      console.error(err)
+      if (err.code === 'auth/user-not-found') {
+        setAuthError('No account found with this email.')
+      } else {
+        setAuthError('Unable to send reset link right now. Please try again.')
+      }
+    } finally {
+      setLoading(false)
+    }
   }
 
   return (
@@ -335,6 +298,7 @@ export default function Login() {
                     <p>Sign in to your ZaraBeauty account</p>
                   </div>
 
+                  {authInfo && <div className="auth-message auth-message-warning">{authInfo}</div>}
                   {authError && <div className="auth-message auth-message-error">{authError}</div>}
 
                   <div className="form-group">
@@ -358,7 +322,7 @@ export default function Login() {
                     <div className="input-wrap">
                       <Lock size={18} weight="duotone" />
                       <input
-                        type={showPassword ? 'text' : 'password'}
+                        type={showLoginPassword ? 'text' : 'password'}
                         placeholder="Enter your password"
                         autoComplete="current-password"
                         value={loginData.password}
@@ -366,8 +330,8 @@ export default function Login() {
                         className={errors.password ? 'error' : ''}
                         style={{ paddingRight: '2.75rem' }}
                       />
-                      <button type="button" className="toggle-pw" onClick={() => setShowPassword(v => !v)}>
-                        {showPassword ? <Eye size={20} /> : <EyeSlash size={20} />}
+                      <button type="button" className="toggle-pw" onClick={() => setShowLoginPassword(v => !v)}>
+                        {showLoginPassword ? <Eye size={20} /> : <EyeSlash size={20} />}
                       </button>
                     </div>
                     {errors.password && <span className="field-error">{errors.password}</span>}
@@ -377,7 +341,7 @@ export default function Login() {
                     <label className="checkbox-label">
                       <input type="checkbox" checked={rememberMe} onChange={e => setRememberMe(e.target.checked)} /> Remember me
                     </label>
-                    <a href="#" className="forgot-link">Forgot password?</a>
+                    <button type="button" className="forgot-link" onClick={handleForgotPassword} disabled={loading}>Forgot password?</button>
                   </div>
 
                   <button type="submit" className="btn btn-primary submit-btn" disabled={loading}>
@@ -509,7 +473,7 @@ export default function Login() {
                 <div className="input-wrap">
                   <Lock size={18} weight="duotone" />
                   <input
-                    type={showPassword ? 'text' : 'password'}
+                    type={showSignupPassword ? 'text' : 'password'}
                     placeholder="Create a password (min. 6 chars)"
                     autoComplete="new-password"
                     value={signupData.password}
@@ -517,8 +481,8 @@ export default function Login() {
                     className={errors.password ? 'error' : ''}
                     style={{ paddingRight: '2.75rem' }}
                   />
-                  <button type="button" className="toggle-pw" onClick={() => setShowPassword(v => !v)}>
-                    {showPassword ? <Eye size={20} /> : <EyeSlash size={20} />}
+                  <button type="button" className="toggle-pw" onClick={() => setShowSignupPassword(v => !v)}>
+                    {showSignupPassword ? <Eye size={20} /> : <EyeSlash size={20} />}
                   </button>
                 </div>
                 {errors.password && <span className="field-error">{errors.password}</span>}
@@ -529,13 +493,17 @@ export default function Login() {
                 <div className="input-wrap">
                   <Lock size={18} weight="duotone" />
                   <input
-                    type="password"
+                    type={showSignupConfirmPassword ? 'text' : 'password'}
                     placeholder="Repeat your password"
                     autoComplete="new-password"
                     value={signupData.confirm}
                     onChange={e => setSignupData({ ...signupData, confirm: e.target.value })}
                     className={errors.confirm ? 'error' : ''}
+                    style={{ paddingRight: '2.75rem' }}
                   />
+                  <button type="button" className="toggle-pw" onClick={() => setShowSignupConfirmPassword(v => !v)}>
+                    {showSignupConfirmPassword ? <Eye size={20} /> : <EyeSlash size={20} />}
+                  </button>
                 </div>
                 {errors.confirm && <span className="field-error">{errors.confirm}</span>}
               </div>

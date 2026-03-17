@@ -125,7 +125,7 @@ export default function Checkout() {
       // and place the order directly. This lets you test the full checkout flow locally.
       if (!window.Razorpay || !import.meta.env.VITE_RAZORPAY_KEY_ID) {
         console.warn('[DEV MODE] Razorpay not available — placing order directly without payment modal.')
-        const order = await placeOrder({
+        const order = placeOrder({
           address: { ...form, deliverySlot, giftMessage },
           paymentMethod: 'Mock Payment (Dev)',
           couponCode: appliedCoupon,
@@ -152,7 +152,7 @@ export default function Checkout() {
               razorpay_signature: response.razorpay_signature,
             })
             if (verifyRes.success) {
-              const order = await placeOrder({
+              const order = placeOrder({
                 address: { ...form, deliverySlot, giftMessage },
                 paymentMethod: 'Razorpay / UPI',
                 couponCode: appliedCoupon,
@@ -384,14 +384,14 @@ export default function Checkout() {
             )}
           </section>
 
-          <section className="checkout-card">
+          <section className="checkout-card luxe-checkout-card">
             <h2>Luxe Checkout</h2>
             <label className="luxe-row">
               <input type="checkbox" checked={giftWrap} onChange={(e) => setGiftWrap(e.target.checked)} />
               Add gift wrap (+{formatINR(2)})
             </label>
 
-            <label>
+            <label className="luxe-field">
               Gift Message
               <textarea
                 placeholder="Write a sweet note"
@@ -401,7 +401,7 @@ export default function Checkout() {
               />
             </label>
 
-            <label>
+            <label className="luxe-field">
               Delivery Slot
               <select value={deliverySlot} onChange={(e) => setDeliverySlot(e.target.value)}>
                 <option>Anytime (9AM-9PM)</option>
@@ -411,7 +411,7 @@ export default function Checkout() {
               </select>
             </label>
 
-            <label>
+            <label className="luxe-field">
               Free Sample Pick
               <select value={sampleChoice} onChange={(e) => setSampleChoice(e.target.value)}>
                 <option>Hydration Minis</option>
