@@ -39,7 +39,7 @@ async function runGemini(images) {
   if (!apiKey) throw new Error("No Gemini key");
 
   const genAI = new GoogleGenerativeAI(apiKey);
-  const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" });
+  const model = genAI.getGenerativeModel({ model: "gemini-2.0-flash" });
 
   const urls = [images.front, images.back, images.side, ...(images.gallery || [])].filter(Boolean);
   const imageParts = await Promise.all(urls.map(urlToGeminiPart));
