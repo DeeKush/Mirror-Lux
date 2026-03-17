@@ -6,7 +6,7 @@
 .support-hero {
   display: grid;
   grid-template-columns: 1.25fr .95fr;
-  gap: 1.25rem;
+  gap: 2rem;
   align-items: stretch;
 }
 
@@ -38,21 +38,21 @@
 }
 
 .support-hero-card {
-  padding: 1.2rem;
+  padding: 1.75rem;
   background: linear-gradient(145deg, #fff3f7, #fffdf9);
 }
 
 .support-mini-grid {
-  margin-top: 1rem;
+  margin-top: 1.25rem;
   display: grid;
-  gap: .75rem;
+  gap: 1rem;
 }
 
 .support-mini-grid article {
   border: 1px solid rgba(193, 69, 98, .12);
   border-radius: 18px;
   background: rgba(255,255,255,.78);
-  padding: .9rem;
+  padding: 1rem 1.25rem;
 }
 
 .support-mini-grid strong,
@@ -71,14 +71,14 @@
 }
 
 .support-grid {
-  margin-top: 1.5rem;
+  margin-top: 3rem;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
+  gap: 1.5rem;
 }
 
 .support-panel {
-  padding: 1.1rem;
+  padding: 1.75rem;
 }
 
 .panel-head {
@@ -86,7 +86,9 @@
   align-items: flex-start;
   justify-content: space-between;
   gap: .75rem;
-  margin-bottom: 1rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #f8e8ed;
 }
 
 .eyebrow {
@@ -103,26 +105,31 @@
   color: #9a6a00;
   font-size: .74rem;
   font-weight: 700;
-  padding: .25rem .55rem;
+  padding: .3rem .7rem;
+  flex-shrink: 0;
 }
 
 .support-tips {
   display: grid;
-  gap: .55rem;
-  padding-left: 1rem;
-  margin-bottom: 1rem;
+  gap: .75rem;
+  padding-left: 1.1rem;
+  margin-bottom: 1.5rem;
 }
 
 .support-tips li {
   color: var(--gray-600);
-  line-height: 1.55;
+  line-height: 1.6;
 }
 
 .support-links {
   display: flex;
   flex-wrap: wrap;
   gap: .75rem;
-  margin-bottom: 1rem;
+  margin-bottom: 1.5rem;
+  padding: 1rem 1.25rem;
+  background: #fff9fb;
+  border: 1px solid #f3d7df;
+  border-radius: 16px;
 }
 
 .support-inline-link {
@@ -133,17 +140,17 @@
 
 .support-history {
   display: grid;
-  gap: .65rem;
+  gap: 1rem;
 }
 
 .history-card {
   display: grid;
   grid-template-columns: 52px 1fr auto;
-  gap: .75rem;
+  gap: 1rem;
   align-items: center;
   border: 1px solid #f6dfe6;
   border-radius: 18px;
-  padding: .65rem;
+  padding: 1rem 1.1rem;
   background: #fff;
 }
 
@@ -196,14 +203,14 @@
 .return-stepper {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: .6rem;
-  margin-bottom: 1rem;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
 }
 
 .return-step {
   border: 1px solid #f5dce5;
   border-radius: 20px;
-  padding: .75rem;
+  padding: 1.1rem 1rem;
   background: #fff;
 }
 
@@ -229,50 +236,51 @@
   border: 1px solid #f3e4b5;
   background: #fffdf2;
   border-radius: 18px;
-  padding: .85rem;
-  margin-bottom: 1rem;
+  padding: 1.1rem 1.25rem;
+  margin-bottom: 1.5rem;
 }
 
 .support-bottom {
-  margin-top: 1.5rem;
+  margin-top: 3rem;
   display: grid;
   grid-template-columns: 1.25fr .9fr;
-  gap: 1rem;
+  gap: 1.5rem;
 }
 
 .support-bottom-card {
-  padding: 1.1rem;
+  padding: 1.75rem;
 }
 
 .help-links-grid {
-  margin-top: .9rem;
+  margin-top: 1.25rem;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: .75rem;
+  gap: 1rem;
 }
 
 .help-links-grid a {
   border: 1px solid #f4d8e1;
   border-radius: 16px;
-  padding: .85rem;
+  padding: 1rem 1.1rem;
   color: var(--black);
   background: #fff;
   font-size: .84rem;
   font-weight: 600;
+  display: block;
 }
 
 .snapshot-grid {
-  margin-top: .9rem;
+  margin-top: 1.25rem;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: .75rem;
+  gap: 1rem;
 }
 
 .snapshot-grid div {
   border: 1px solid #f4d8e1;
   border-radius: 18px;
   background: #fff;
-  padding: .85rem;
+  padding: 1.25rem 1rem;
   text-align: center;
 }
 
