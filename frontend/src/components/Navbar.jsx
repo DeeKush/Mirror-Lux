@@ -343,6 +343,11 @@ export default function Navbar() {
               <Link to="/orders" className="mobile-quick-link" onClick={() => setMenuOpen(false)}><Package size={16} weight="duotone" /> My Orders</Link>
               <Link to="/account" className="mobile-quick-link" onClick={() => setMenuOpen(false)}><UserCircle size={16} weight="duotone" /> Account</Link>
               <Link to="/support" className="mobile-quick-link" onClick={() => setMenuOpen(false)}><ChatCircle size={16} weight="duotone" /> Support Center</Link>
+              {user.role === 'admin' && (
+                <Link to="/admin" className="mobile-quick-link" onClick={() => setMenuOpen(false)} style={{ color: 'var(--pink-dark)', fontWeight: 600 }}>
+                  🛡️ Admin Dashboard
+                </Link>
+              )}
             </div>
           </>
         )}
