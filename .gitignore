@@ -25,3 +25,8 @@ npm-debug.log*
 .DS_Store
 .vscode/
 .idea/
+
+# Setup files
+FIREBASE_SETUP.md
+backend/package.json
+backend/package-lock.json
