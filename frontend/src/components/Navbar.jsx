@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react'
-import { Link, NavLink, useNavigate } from 'react-router-dom'
+import { Link, NavLink, useNavigate, useLocation } from 'react-router-dom'
 import { useStore } from '../context/StoreContext'
 import {
   Flower,
@@ -158,12 +158,22 @@ export default function Navbar() {
     ? user.name.trim()[0].toUpperCase()
     : 'U'
 
+  const location = useLocation()
+
+  const handleLogoClick = (e) => {
+    setMenuOpen(false)
+    if (location.pathname === '/') {
+      e.preventDefault()
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+    }
+  }
+
   return (
     <header className={`navbar ${scrolled ? 'scrolled' : ''}`}>
       <div className="navbar-inner container">
 
         {/* Logo */}
-        <Link to="/" className="navbar-logo" onClick={() => setMenuOpen(false)}>
+        <Link to="/" className="navbar-logo" onClick={handleLogoClick}>
           <Flower size={28} weight="duotone" className="logo-icon" color="#D8A48F" />
           <span className="logo-text">ZaraBeauty</span>
         </Link>
@@ -281,7 +291,7 @@ export default function Navbar() {
           <div className="user-menu-wrapper" ref={userMenuRef}>
             <button
               className="icon-btn"
-              onClick={() => setUserMenuOpen(v => !v)}
+              onClick={() => { setUserMenuOpen(v => !v); setMenuOpen(false) }}
               aria-label="Account"
             >
               {user
