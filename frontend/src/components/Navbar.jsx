@@ -14,9 +14,37 @@ import {
 } from '@phosphor-icons/react'
 import './Navbar.css'
 
-function normalizeSearchTerm(term, correctionMap) {
-  const normalized = term.trim().toLowerCase().replace(/\s+/g, ' ')
-  return correctionMap[normalized] || normalized
+// Levenshtein distance for fuzzy typo matching
+function levenshtein(a, b) {
+  const m = a.length, n = b.length
+  const dp = Array.from({ length: m + 1 }, (_, i) => Array.from({ length: n + 1 }, (_, j) => (i === 0 ? j : j === 0 ? i : 0)))
+  for (let i = 1; i <= m; i++)
+    for (let j = 1; j <= n; j++)
+      dp[i][j] = a[i-1] === b[j-1] ? dp[i-1][j-1] : 1 + Math.min(dp[i-1][j], dp[i][j-1], dp[i-1][j-1])
+  return dp[m][n]
+}
+
+function fuzzyNormalize(term, candidates) {
+  const q = term.trim().toLowerCase().replace(/\s+/g, ' ')
+  if (!q) return q
+  // Check exact / prefix match first
+  const exactMatch = candidates.find(c => c.toLowerCase().startsWith(q))
+  if (exactMatch) return q
+  // Find best fuzzy match within threshold
+  let best = q, bestScore = Infinity
+  for (const c of candidates) {
+    const cLow = c.toLowerCase()
+    const words = cLow.split(' ')
+    for (const word of words) {
+      const dist = levenshtein(q, word)
+      const threshold = q.length <= 4 ? 1 : q.length <= 7 ? 2 : 3
+      if (dist < bestScore && dist <= threshold) {
+        bestScore = dist
+        best = cLow
+      }
+    }
+  }
+  return best
 }
 
 export default function Navbar() {
@@ -39,16 +67,11 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [userMenuOpen, setUserMenuOpen] = useState(false)
   const [searchSuggestionsOpen, setSearchSuggestionsOpen] = useState(false)
+  const allSearchCandidates = [...catalog.map(p => p.name), ...trendingSearches]
   const searchRef = useRef(null)
   const userMenuRef = useRef(null)
   const navigate = useNavigate()
   const catalog = [...customProducts]
-  const correctionMap = {
-    lipstik: 'lipstick',
-    parfum: 'perfume',
-    fondation: 'foundation',
-    moustrizer: 'moisturizer',
-  }
   const trendingSearches = ['hydrating serum', 'luxury fragrance', 'best seller', 'new makeup']
 
   useEffect(() => {
@@ -85,7 +108,7 @@ export default function Navbar() {
   }, [searchQuery])
 
   const runSearch = (value) => {
-    const corrected = normalizeSearchTerm(value, correctionMap)
+    const corrected = fuzzyNormalize(value, allSearchCandidates)
     if (!corrected) return
     addSearchHistory(corrected)
     navigate(`/products?search=${encodeURIComponent(corrected)}`)
@@ -105,7 +128,15 @@ export default function Navbar() {
     ...catalog.map((item) => item.name),
   ]
     .filter((entry, index, arr) => arr.findIndex((item) => item.toLowerCase() === entry.toLowerCase()) === index)
-    .filter((entry) => !searchQuery || entry.toLowerCase().includes(searchQuery.toLowerCase()))
+    .filter((entry) => {
+      if (!searchQuery) return true
+      const q = searchQuery.toLowerCase()
+      const e = entry.toLowerCase()
+      if (e.includes(q)) return true
+      // fuzzy: any word in entry within threshold distance
+      const threshold = q.length <= 4 ? 1 : q.length <= 7 ? 2 : 3
+      return e.split(' ').some(word => levenshtein(q, word) <= threshold)
+    })
     .slice(0, 6)
 
   const recentSuggestions = searchHistory.slice(0, 4)
@@ -335,22 +366,7 @@ export default function Navbar() {
           </NavLink>
         ))}
 
-        {user && (
-          <>
-            <div className="mobile-menu-section-label">My Account</div>
-            <div className="mobile-account-actions">
-              <Link to="/wishlist" className="mobile-quick-link" onClick={() => setMenuOpen(false)}><Heart size={16} weight="duotone" /> My Wishlist</Link>
-              <Link to="/orders" className="mobile-quick-link" onClick={() => setMenuOpen(false)}><Package size={16} weight="duotone" /> My Orders</Link>
-              <Link to="/account" className="mobile-quick-link" onClick={() => setMenuOpen(false)}><UserCircle size={16} weight="duotone" /> Account</Link>
-              <Link to="/support" className="mobile-quick-link" onClick={() => setMenuOpen(false)}><ChatCircle size={16} weight="duotone" /> Support Center</Link>
-              {user.role === 'admin' && (
-                <Link to="/admin" className="mobile-quick-link" onClick={() => setMenuOpen(false)} style={{ color: 'var(--pink-dark)', fontWeight: 600 }}>
-                  🛡️ Admin Dashboard
-                </Link>
-              )}
-            </div>
-          </>
-        )}
+
 
         <div className="mobile-menu-footer">
           {user ? (
