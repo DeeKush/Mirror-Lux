@@ -30,3 +30,4 @@ npm-debug.log*
 FIREBASE_SETUP.md
 backend/package.json
 backend/package-lock.json
+RAZORPAY_SETUP.md
