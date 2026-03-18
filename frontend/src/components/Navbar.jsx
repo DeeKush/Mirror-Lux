@@ -67,12 +67,12 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [userMenuOpen, setUserMenuOpen] = useState(false)
   const [searchSuggestionsOpen, setSearchSuggestionsOpen] = useState(false)
-  const allSearchCandidates = [...catalog.map(p => p.name), ...trendingSearches]
   const searchRef = useRef(null)
   const userMenuRef = useRef(null)
   const navigate = useNavigate()
   const catalog = [...customProducts]
   const trendingSearches = ['hydrating serum', 'luxury fragrance', 'best seller', 'new makeup']
+  const allSearchCandidates = [...catalog.map(p => p.name), ...trendingSearches]
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 20)
