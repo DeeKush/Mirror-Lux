@@ -7,12 +7,13 @@ const DEV_MODE = !import.meta.env.VITE_API_URL;
 /**
  * Calls the secure backend to generate a Razorpay order.
  * Falls back to a mock response in dev mode when the backend isn't running.
- * @param {number} amount Total order amount in INR
+ * @param {Array} items Array of cart items [{id, quantity, price}]
  */
-export async function createRazorpayOrder(amount) {
+export async function createRazorpayOrder(items) {
     // Dev fallback: if no backend is running, return a mock response
     if (DEV_MODE) {
         console.warn('[DEV MODE] Backend not configured. Using mock order for testing.');
+        const amount = items.reduce((sum, i) => sum + i.price * i.quantity, 0);
         return {
             success: true,
             order: {
@@ -27,7 +28,7 @@ export async function createRazorpayOrder(amount) {
         const response = await fetch(`${API_BASE_URL}/create-razorpay-order`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ amount }),
+            body: JSON.stringify({ items }),
         });
 
         if (!response.ok) throw new Error(`Failed to create order: ${response.statusText}`);

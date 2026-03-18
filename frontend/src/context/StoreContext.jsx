@@ -532,23 +532,12 @@ export function StoreProvider({ children }) {
       },
     })
     showToast(`Order ${order.id} confirmed`, 'success')
-    return (
-      <StoreContext.Provider
-        value={{
-          ...state,
-          addToCart,
-          removeFromCart,
-          updateQuantity,
-          clearCart,
-          // ...other actions...
-          showToast,
-          hasPurchased,
-        }}
-      >
-        {children}
-        {/* ...existing code... */}
-      </StoreContext.Provider>
-    )
+    return order
+  }
+
+  // Remove a product review
+  const removeProductReview = (productId, reviewId) => {
+    dispatch({ type: 'REMOVE_PRODUCT_REVIEW', productId, reviewId })
     showToast('Review deleted', 'success')
   }
 
@@ -760,8 +749,3 @@ export const useStore = () => {
   if (!ctx) throw new Error('useStore must be used inside StoreProvider')
   return ctx
 }
-
-// Remove a product review
-const removeProductReview = (productId, reviewId) => {
-  dispatch({ type: 'REMOVE_PRODUCT_REVIEW', productId, reviewId });
-};

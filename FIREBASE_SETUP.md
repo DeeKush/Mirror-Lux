@@ -28,8 +28,16 @@ Inside your Firebase project, enable the following from the left sidebar:
 4. Select a region closest to your users (e.g., `asia-south1` for India)
 
 ### 📦 Storage
-1. Click **"Build" → "Storage"**
+1. Click **"Build" → "Storage"** in the left sidebar
 2. Click **"Get started"** → Start in test mode
+3. **CORS Configuration (Crucial for AI parsing):**
+   To allow the AI parser to read images from Storage, you must set the CORS policy.
+   1. Install [Google Cloud CLI](https://cloud.google.com/sdk/docs/install)
+   2. Run this command in your project root:
+      ```bash
+      gsutil cors set cors.json gs://your-project-id.firebasestorage.app
+      ```
+      *(Replace `your-project-id.firebasestorage.app` with your actual bucket name found in the Storage tab)*
 
 ---
 

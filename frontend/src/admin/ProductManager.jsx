@@ -3,6 +3,7 @@ import { db } from '../lib/firebase'
 import { collection, getDocs, deleteDoc, doc, setDoc } from 'firebase/firestore'
 import { Link } from 'react-router-dom'
 import { Trash, PencilSimple, Plus, UploadSimple } from '@phosphor-icons/react'
+import { formatINR } from '../utils/currency'
 import { products as legacyProducts } from '../data/products'
 
 export default function ProductManager() {
@@ -112,7 +113,7 @@ export default function ProductManager() {
                           <div style={{ fontSize: '12px', color: '#666' }}>{product.category}</div>
                         </div>
                       </td>
-                      <td style={{ padding: '16px 20px', fontWeight: 600 }}>${Number(product.price || 0).toFixed(2)}</td>
+                      <td style={{ padding: '16px 20px', fontWeight: 600 }}>{formatINR(product.price || 0)}</td>
                       <td style={{ padding: '16px 20px' }}>
                         <span style={stockBadge(product.stock)}>{product.stock} in stock</span>
                       </td>
@@ -155,7 +156,7 @@ export default function ProductManager() {
 
                 <div className="admin-mobile-card-row">
                   <span className="admin-mobile-card-label">Price</span>
-                  <span style={{ fontWeight: 700, fontSize: '16px', color: 'var(--pink-dark)' }}>${Number(product.price || 0).toFixed(2)}</span>
+                  <span style={{ fontWeight: 700, fontSize: '16px', color: 'var(--pink-dark)' }}>{formatINR(product.price || 0)}</span>
                 </div>
 
                 <div className="admin-mobile-card-actions">

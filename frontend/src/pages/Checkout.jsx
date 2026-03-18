@@ -119,7 +119,7 @@ export default function Checkout() {
     setIsPlacingOrder(true)
     try {
       // Step 1: Get or mock an order ID from the backend
-      const orderRes = await createRazorpayOrder(summary.total)
+      const orderRes = await createRazorpayOrder(cart)
       if (!orderRes.success) throw new Error('Failed to initialize payment')
 
       // DEV MODE BYPASS: If window.Razorpay is not loaded (no real key), skip the modal

@@ -124,7 +124,7 @@ export default function EditProductForm() {
             </select>
           </div>
           <div>
-            <label style={{ display: 'block', marginBottom: '8px', fontWeight: 600 }}>Price ($)</label>
+            <label style={{ display: 'block', marginBottom: '8px', fontWeight: 600 }}>Price (₹)</label>
             <input required type="number" min="0" step="0.01" name="price" value={formData.price} onChange={handleChange} style={{ width: '100%', padding: '10px' }} />
           </div>
           <div>

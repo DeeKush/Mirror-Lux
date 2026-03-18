@@ -13,7 +13,7 @@
   --space-8:   64px;
   --container-max: 1280px;
   --page-gutter: var(--space-5);
-  --page-gutter-mobile: var(--space-4);
+  --page-gutter-mobile: var(--space-3);
   --section-space: var(--space-7);
 
   --pink:       #f4a7b9;
@@ -404,7 +404,7 @@ body.theme-dark .order-item-info p {
 
 /* Responsive helpers */
 @media (max-width: 768px) {
-  .products-grid { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+  .products-grid { grid-template-columns: repeat(2, 1fr); gap: 0.75rem; }
 
   body {
     padding-bottom: calc(88px + env(safe-area-inset-bottom));

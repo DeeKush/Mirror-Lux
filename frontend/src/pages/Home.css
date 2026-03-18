@@ -713,19 +713,23 @@
 }
 
 @media (max-width: 480px) {
-  .banner { min-height: 540px; }
-  .banner-title { font-size: 2rem; }
-  .banner-desc { font-size: .92rem; margin-bottom: 1.4rem; }
-  .banner-actions { flex-direction: column; align-items: stretch; }
-  .banner-actions .btn, .banner-actions .btn-outline-white { justify-content: center; width: 100%; }
+  .banner { min-height: 480px; }
+  .banner-title { font-size: 1.75rem; margin-bottom: 0.5rem; line-height: 1.2; }
+  .banner-desc { font-size: .85rem; margin-bottom: 1.4rem; }
+  .banner-actions { flex-direction: column; align-items: stretch; gap: 0.5rem; }
+  .banner-actions .btn, .banner-actions .btn-outline-white { justify-content: center; width: 100%; border-radius: 8px; padding: 0.75rem 1rem; }
   
   .marquee-track { animation-duration: 16s; }
   .marquee-item { padding: 0 1rem; font-size: .76rem; }
   
-  .features-section, .categories-section, .new-arrivals-banner, .testimonials-section, .founder-section {
-    padding-left: 1.25rem;
-    padding-right: 1.25rem;
+  .features-section, .categories-section, .new-arrivals-banner, .testimonials-section, .founder-section, .featured-section, .personalized-section, .reorder-section {
+    padding-left: 1rem;
+    padding-right: 1rem;
   }
+
+  .features-section { padding-top: 2rem; padding-bottom: 2rem; }
+  .categories-section { padding-top: 2.5rem; padding-bottom: 2.5rem; }
+  .featured-section { padding-top: 2.5rem; padding-bottom: 2.5rem; }
 
   .founder-section {
     padding-top: 1rem;
@@ -741,9 +745,27 @@
     object-position: center 14%;
   }
   
-  .feature-card.highlight { padding: 2rem; }
-  .categories-grid { grid-template-columns: 1fr 1fr; }
-  .cat-card { aspect-ratio: .72; }
+  .feature-card.highlight { padding: 1.5rem 1.25rem; gap: 1rem; }
+  .feature-card.highlight h4 { font-size: 1.15rem; }
+  
+  .categories-grid {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 0.75rem;
+    padding-bottom: 1rem;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .categories-grid::-webkit-scrollbar {
+    display: none;
+  }
+  .cat-card { 
+    aspect-ratio: .75; 
+    flex: 0 0 65%;
+    scroll-snap-align: start;
+  }
+  .cat-info { padding: 1rem 0.75rem; }
   
   .testimonial-card.featured { padding: 1.5rem; }
   .testimonial-card.featured .tcard-text { font-size: 1.05rem; }
