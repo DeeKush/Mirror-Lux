@@ -31,7 +31,7 @@ export const articles = [
     isFeatured: true,
     isTrending: true,
     metaTitle: 'Complete Skincare Routine for Oily Skin | ZaraBeauty Guide',
-    metaDescription: 'Discover the dermatologist-approved skincare routine for oily skin in India's climate. Control shine, prevent breakouts, and get glowing skin all day.',
+    metaDescription: 'Discover the dermatologist-approved skincare routine for oily skin in India\'s climate. Control shine, prevent breakouts, and get glowing skin all day.',
     relatedProductIds: [3, 4, 6, 1],
     sections: [
       {
