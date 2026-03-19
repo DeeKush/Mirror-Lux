@@ -413,9 +413,10 @@ body.theme-dark .dropdown-divider {
 .mobile-menu {
   display: none;
   flex-direction: column;
+  gap: .25rem;
   background: var(--white);
   border-top: 1px solid var(--pink-light);
-  padding: 1rem 1.5rem 1.5rem;
+  padding: 1.2rem 1.5rem 2rem;
   position: fixed;
   top: 68px;
   left: 0;
@@ -462,7 +463,7 @@ body.theme-dark .mobile-menu {
 }
 
 .mobile-menu-section-label {
-  margin: .8rem 0 .35rem;
+  margin: 1.1rem 0 .5rem;
   font-size: .72rem;
   font-weight: 700;
   letter-spacing: .09em;
@@ -471,13 +472,14 @@ body.theme-dark .mobile-menu {
 }
 
 .mobile-link {
-  padding: .95rem .8rem;
+  padding: 1rem .9rem;
   font-size: 1rem;
   color: var(--gray-800);
   border: 1px solid transparent;
   border-bottom-color: var(--gray-100);
   border-radius: var(--radius-md);
   transition: color var(--transition), background var(--transition), border-color var(--transition);
+  display: block;
 }
 
 .mobile-link:hover, .mobile-link.active {

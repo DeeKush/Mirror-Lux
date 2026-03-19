@@ -1,6 +1,6 @@
 .qty-btn.minus {
-  width: 28px;
-  height: 28px;
+  width: 30px;
+  height: 30px;
   border-radius: 50%;
   border: none;
   background: var(--gray-100);
@@ -11,8 +11,13 @@
   font-size: 1.2rem;
   box-shadow: var(--shadow-xs);
   transition: all var(--transition);
-  margin-right: 2px;
   cursor: pointer;
+  flex-shrink: 0;
+}
+
+.qty-spacer {
+  width: 30px;
+  flex-shrink: 0;
 }
 
 .qty-btn.minus:hover {
@@ -153,59 +158,88 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  margin-bottom: 0.6rem;
 }
 
 .price-group {
   display: flex;
-  align-items: baseline;
-  gap: .4rem;
-}
-
-.price {
-  font-size: 1.05rem;
-  font-weight: 700;
-  color: var(--pink-dark);
+  flex-direction: column;
+  gap: 0;
 }
 
 .original-price {
-  font-size: .82rem;
+  font-size: .73rem;
   color: var(--gray-400);
   text-decoration: line-through;
+  line-height: 1.2;
 }
 
-.add-cart-btn {
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  border: none;
-  background: linear-gradient(135deg, var(--pink-dark), var(--pink));
-  color: var(--white);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 3px 10px rgba(224, 122, 149, .4);
-  transition: all var(--transition);
-  position: relative;
-}
-
-.cart-qty-badge {
-  position: absolute;
-  top: -6px;
-  right: -6px;
-  background: var(--gold);
-  color: #fff;
-  font-size: .65rem;
+.price {
+  font-size: .98rem;
   font-weight: 700;
-  min-width: 18px;
-  height: 18px;
-  border-radius: 999px;
+  color: var(--pink-dark);
+  line-height: 1.2;
+}
+
+/* ── Sephora-style Add to Cart button ── */
+.atc-btn {
+  width: 100%;
+  padding: 0.55rem 0;
+  background: var(--pink-dark);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-md);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.atc-btn:hover {
+  background: var(--pink);
+  transform: translateY(-1px);
+}
+
+.atc-btn:active {
+  transform: translateY(0);
+}
+
+/* ── Cart stepper (replaces ATC btn when in cart) ── */
+.card-stepper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--pink-light);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  height: 34px;
+}
+
+.stepper-btn {
+  width: 36px;
+  height: 34px;
+  border: none;
+  background: var(--pink-dark);
+  color: #fff;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 0 4px;
-  pointer-events: none;
-  line-height: 1;
+  cursor: pointer;
+  transition: background 0.18s;
+  flex-shrink: 0;
 }
+
+.stepper-btn:hover { background: var(--pink); }
+
+.stepper-qty {
+  flex: 1;
+  text-align: center;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--pink-dark);
+}
+
 
 body.theme-dark .product-card {
   background: #1f2128;
