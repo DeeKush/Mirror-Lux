@@ -1,0 +1,15 @@
+User-agent: *
+Allow: /
+
+# Sitemaps
+Sitemap: https://zarabeautystudio.shop/sitemap.xml
+
+# Block admin area
+Disallow: /admin/
+
+# Block sensitive routes
+Disallow: /checkout
+Disallow: /cart
+Disallow: /account
+Disallow: /notifications
+Disallow: /orders

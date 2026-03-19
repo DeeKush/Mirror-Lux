@@ -1,0 +1,400 @@
+// ── ZaraBeauty Beauty Knowledge Hub — Article Data ──
+
+export const articleCategories = [
+  { id: 'all', label: 'All Articles' },
+  { id: 'skincare-routines', label: 'Skincare Routines' },
+  { id: 'acne', label: 'Acne & Breakouts' },
+  { id: 'pigmentation', label: 'Pigmentation & Dark Spots' },
+  { id: 'dry-skin', label: 'Dry Skin' },
+  { id: 'oily-skin', label: 'Oily Skin' },
+  { id: 'sensitive-skin', label: 'Sensitive Skin' },
+  { id: 'anti-aging', label: 'Anti-Aging' },
+  { id: 'ingredients', label: 'Ingredient Guides' },
+  { id: 'seasonal', label: 'Seasonal Skincare' },
+  { id: 'beginner', label: 'Beginner Guides' },
+]
+
+export const articles = [
+  {
+    id: 'complete-skincare-routine-oily-skin',
+    slug: 'complete-skincare-routine-oily-skin',
+    title: 'The Complete Skincare Routine for Oily Skin (India Climate)',
+    subtitle: 'Dermatologist-approved steps to control shine and keep your skin balanced all day — even in 40°C heat.',
+    category: 'oily-skin',
+    tags: ['oily skin', 'skincare routine', 'India', 'featured'],
+    skinTypes: ['Oily', 'Combination'],
+    readTime: '7 min read',
+    publishedAt: '2026-03-10',
+    author: { name: 'Dr. Sahista Mirza', title: 'Founder & Skincare Formulator', avatar: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=200&q=80' },
+    coverImage: 'https://images.unsplash.com/photo-1556228720-195a672e8a03?w=800&q=80',
+    excerpt: 'Oily skin in Indian weather is a unique challenge. Learn the exact steps dermatologists recommend to control sebum, prevent breakouts, and maintain a healthy glow — without stripping your skin barrier.',
+    isFeatured: true,
+    isTrending: true,
+    metaTitle: 'Complete Skincare Routine for Oily Skin | ZaraBeauty Guide',
+    metaDescription: 'Discover the dermatologist-approved skincare routine for oily skin in India's climate. Control shine, prevent breakouts, and get glowing skin all day.',
+    relatedProductIds: [3, 4, 6, 1],
+    sections: [
+      {
+        type: 'text',
+        heading: 'Why Oily Skin Behaves Differently in Indian Weather',
+        content: 'India\'s hot and humid climate triggers your sebaceous glands to work overtime, producing more sebum than skin needs. This isn\'t a flaw — it\'s your skin trying to protect itself. The mistake most people make is over-stripping this oil with harsh products, which paradoxically causes even more oil production.',
+      },
+      {
+        type: 'checklist',
+        heading: '🌅 Your AM Routine (Morning)',
+        items: [
+          { step: 1, label: 'Gentle Gel Cleanser', tip: 'Use a salicylic acid or tea tree cleanser. Avoid foamy sulfate-based ones.' },
+          { step: 2, label: 'Alcohol-Free Toner', tip: 'Look for witch hazel, niacinamide, or green tea as key ingredients.' },
+          { step: 3, label: 'Lightweight Serum', tip: 'Vitamin C in the morning for brightening. Skip heavy oils.' },
+          { step: 4, label: 'Oil-Free Moisturizer', tip: 'Non-comedogenic is non-negotiable. Gel-cream textures are ideal.' },
+          { step: 5, label: 'SPF 50 Sunscreen', tip: 'Never skip this. UV exposure worsens oiliness and hyperpigmentation.' },
+        ],
+      },
+      {
+        type: 'ingredient-card',
+        heading: '🧬 Hero Ingredients for Oily Skin',
+        ingredients: [
+          { name: 'Niacinamide', benefit: 'Regulates sebum production, minimizes pores, brightens skin tone', safeFor: 'All skin types' },
+          { name: 'Salicylic Acid (BHA)', benefit: 'Exfoliates inside pores, clears blackheads and whiteheads', safeFor: 'Oily, Acne-prone (avoid if sensitive)' },
+          { name: 'Hyaluronic Acid', benefit: 'Provides deep hydration without any oil. Plumps skin.', safeFor: 'All skin types' },
+          { name: 'Zinc PCA', benefit: 'Natural sebum regulator. Reduces shine and bacterial growth', safeFor: 'Oily, Combination' },
+        ],
+      },
+      {
+        type: 'text',
+        heading: '🌙 Your PM Routine (Night)',
+        content: 'Nighttime is when your skin repairs and regenerates. Focus on gentle exfoliation (2–3x/week), barrier repair, and hydration. A simple 3-step routine — cleanser, treatment, moisturizer — is more effective than layering 10 products.',
+      },
+      {
+        type: 'faq',
+        heading: 'Frequently Asked Questions',
+        items: [
+          { q: 'Should I skip moisturizer if my skin is oily?', a: 'Never. Skipping moisturizer signals your skin to produce more oil. Use an oil-free, non-comedogenic gel moisturizer instead.' },
+          { q: 'Can I use face oil if I have oily skin?', a: 'Some oils like Squalane and Jojoba are actually non-comedogenic and can help regulate sebum. Avoid coconut oil.' },
+          { q: 'How often should oily skin be exfoliated?', a: '2–3 times per week with a BHA like salicylic acid is ideal. Do not over-exfoliate — it worsens oiliness.' },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'acne-treatment-routine-india',
+    slug: 'acne-treatment-routine-india',
+    title: 'Science-Backed Acne Treatment Routine for Indian Skin',
+    subtitle: 'Beyond basic face wash — here\'s what actually clears acne according to dermatologists.',
+    category: 'acne',
+    tags: ['acne', 'breakouts', 'India', 'dermatologist'],
+    skinTypes: ['Oily', 'Combination', 'Sensitive'],
+    readTime: '9 min read',
+    publishedAt: '2026-03-08',
+    author: { name: 'Dr. Sahista Mirza', title: 'Founder & Skincare Formulator', avatar: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=200&q=80' },
+    coverImage: 'https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?w=800&q=80',
+    excerpt: 'Acne is not caused by "dirty skin". Learn the real science behind breakouts, which ingredients actually work, and a step-by-step routine to get clear, calm skin.',
+    isFeatured: true,
+    isTrending: true,
+    metaTitle: 'Acne Treatment Routine for Indian Skin | ZaraBeauty',
+    metaDescription: 'Science-backed acne treatment routines for Indian skin. Learn what ingredients dermatologists recommend for clear, calm skin.',
+    relatedProductIds: [4, 3, 1, 2],
+    sections: [
+      {
+        type: 'text',
+        heading: 'The Truth About Acne',
+        content: 'Acne happens when pores get clogged by a combination of excess sebum, dead skin cells, and sometimes Cutibacterium acnes bacteria. Hormones, stress, diet, and yes — humidity — can trigger it. The goal of any acne routine is to unclog pores, kill bacteria, reduce inflammation, and prevent new breakouts.',
+      },
+      {
+        type: 'checklist',
+        heading: '✅ The 5-Step Acne-Clearing Routine',
+        items: [
+          { step: 1, label: 'Double Cleanse (PM Only)', tip: 'Oil cleanser first to remove sunscreen and makeup, then a gentle salicylic acid wash.' },
+          { step: 2, label: 'BHA Toner (Salicylic Acid 1–2%)', tip: 'Apply on acne-prone areas only. Builds up slowly — start 3x/week.' },
+          { step: 3, label: 'Spot Treatment (Benzoyl Peroxide or Azelaic Acid)', tip: 'Apply directly on active pimples only. Do not use all over.' },
+          { step: 4, label: 'Non-Comedogenic Moisturizer', tip: 'Centella asiatica or ceramide-based formulas calm inflammation.' },
+          { step: 5, label: 'SPF 50 (AM Only)', tip: 'BHAs increase sun sensitivity. SPF is non-negotiable when using actives.' },
+        ],
+      },
+      {
+        type: 'ingredient-card',
+        heading: '🧬 Ingredients That Actually Fight Acne',
+        ingredients: [
+          { name: 'Salicylic Acid (BHA)', benefit: 'Oil-soluble — penetrates inside pores to dissolve the sebum plug causing acne', safeFor: 'Oily, Combination (avoid during pregnancy)' },
+          { name: 'Benzoyl Peroxide', benefit: 'Kills acne-causing bacteria directly. Highly effective for inflammatory acne.', safeFor: 'All acne-prone types (start 2.5%, not 10%)' },
+          { name: 'Azelaic Acid', benefit: 'Anti-inflammatory, kills bacteria AND fades post-acne marks simultaneously', safeFor: 'All types including Sensitive and Pregnant' },
+          { name: 'Centella Asiatica', benefit: 'Calms irritated, inflamed skin. Speeds up healing of active breakouts.', safeFor: 'All types especially Sensitive' },
+        ],
+      },
+      {
+        type: 'faq',
+        heading: 'Frequently Asked Questions',
+        items: [
+          { q: 'Can I use Vitamin C and Salicylic Acid together?', a: 'It\'s best to use them at different times — Vitamin C in the AM, Salicylic Acid in the PM to avoid irritation and maximize efficacy.' },
+          { q: 'How long does it take to see results?', a: 'Skin cell turnover takes 4–6 weeks. Give any new routine at least 8 weeks before judging results.' },
+          { q: 'Are scrubs good for acne?', a: 'Physical scrubs can spread bacteria and cause micro-tears. Stick to chemical exfoliants like BHAs instead.' },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'how-to-fix-skin-barrier',
+    slug: 'how-to-fix-skin-barrier',
+    title: 'How to Fix Your Skin Barrier (And Why It\'s the Root of All Skin Problems)',
+    subtitle: 'Redness, flaking, tightness, pimples? It might all come back to a damaged skin barrier.',
+    category: 'sensitive-skin',
+    tags: ['skin barrier', 'ceramides', 'sensitive', 'featured'],
+    skinTypes: ['Sensitive', 'Dry', 'Normal'],
+    readTime: '8 min read',
+    publishedAt: '2026-03-05',
+    author: { name: 'Dr. Sahista Mirza', title: 'Founder & Skincare Formulator', avatar: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=200&q=80' },
+    coverImage: 'https://images.unsplash.com/photo-1586495777744-4413f21062fa?w=800&q=80',
+    excerpt: 'Your skin barrier is the most important thing in skincare that no one talks about. Learn what it is, how it gets damaged, and the 4-week plan to fully restore it.',
+    isFeatured: true,
+    isTrending: false,
+    metaTitle: 'How to Fix Damaged Skin Barrier | ZaraBeauty Guide',
+    metaDescription: 'Learn how to fix your skin barrier with dermatologist-recommended ingredients like ceramides, fatty acids, and hyaluronic acid. Complete 4-week recovery plan.',
+    relatedProductIds: [2, 1, 4, 16],
+    sections: [
+      {
+        type: 'text',
+        heading: 'What Is the Skin Barrier?',
+        content: 'The stratum corneum — your outermost skin layer — acts like a brick wall. Skin cells are the bricks; lipids (ceramides, fatty acids, cholesterol) are the mortar. When this barrier is intact, it locks moisture in and keeps irritants out. When it\'s damaged, you experience tightness, redness, increased sensitivity, and paradoxically — more breakouts.',
+      },
+      {
+        type: 'ingredient-card',
+        heading: '🧬 Ingredients That Repair the Skin Barrier',
+        ingredients: [
+          { name: 'Ceramides (NP, AP, EOP)', benefit: 'The lipid "mortar" between skin cells. Directly rebuilds the barrier\'s structure.', safeFor: 'All skin types' },
+          { name: 'Fatty Acids (Linoleic Acid)', benefit: 'Replenishes the lipid matrix. Found in rosehip, hemp seed oil.', safeFor: 'All types especially Dry, Sensitive' },
+          { name: 'Cholesterol', benefit: 'Underrated barrier-repair ingredient. Works synergistically with ceramides.', safeFor: 'All skin types' },
+          { name: 'Niacinamide', benefit: 'Stimulates ceramide production naturally. Also soothes inflammation.', safeFor: 'All skin types' },
+        ],
+      },
+      {
+        type: 'checklist',
+        heading: '📅 4-Week Barrier Recovery Plan',
+        items: [
+          { step: 1, label: 'Week 1: Stop All Actives', tip: 'No retinol, AHAs, BHAs. Only cleanser, moisturizer, SPF. Let your barrier breathe.' },
+          { step: 2, label: 'Week 2: Introduce Ceramides', tip: 'Add a ceramide-rich moisturizer morning and night. Look for Ceramide NP/EOP/AP.' },
+          { step: 3, label: 'Week 3: Add a Barrier Oil', tip: 'A few drops of Squalane or Rosehip oil over your moisturizer to seal everything in.' },
+          { step: 4, label: 'Week 4: Reintroduce One Active', tip: 'Slowly bring back one gentle active (start with niacinamide). Monitor skin response.' },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'best-products-dry-skin-india',
+    slug: 'best-products-dry-skin-india',
+    title: 'Best Products for Dry Skin in India (Dermatologist\'s Honest Picks)',
+    subtitle: 'Not every moisturizer works in Indian weather. Here\'s what actually works for chronically dry skin.',
+    category: 'dry-skin',
+    tags: ['dry skin', 'moisturizer', 'India', 'trending'],
+    skinTypes: ['Dry'],
+    readTime: '6 min read',
+    publishedAt: '2026-03-02',
+    author: { name: 'Dr. Sahista Mirza', title: 'Founder & Skincare Formulator', avatar: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=200&q=80' },
+    coverImage: 'https://images.unsplash.com/photo-1617897903246-719242758050?w=800&q=80',
+    excerpt: 'Dry skin in India is often misdiagnosed. The climate in coastal cities vs. dry interiors vs. AC-heavy offices requires completely different approaches. Here\'s the complete guide.',
+    isFeatured: false,
+    isTrending: true,
+    metaTitle: 'Best Products for Dry Skin India | ZaraBeauty',
+    metaDescription: 'Discover the best skincare products for dry skin in India. Dermatologist-recommended moisturizers, serums, and routines for Indian climate.',
+    relatedProductIds: [2, 1, 5, 16],
+    sections: [
+      {
+        type: 'text',
+        heading: 'Dry Skin in India: Why It\'s Different',
+        content: 'Air conditioning, hard water, and sudden temperature changes between outdoors and offices create a unique skin environment. Most "dry skin" in Indian cities is actually dehydrated skin (lacking water) rather than truly dry skin (lacking oil). The treatment approach differs significantly.',
+      },
+      {
+        type: 'ingredient-card',
+        heading: '🧬 Best Ingredients for Dry Skin',
+        ingredients: [
+          { name: 'Hyaluronic Acid', benefit: 'Holds 1000x its weight in water. Best humectant for dehydrated skin.', safeFor: 'All skin types' },
+          { name: 'Shea Butter', benefit: 'Rich emollient that fills the gaps in the skin barrier. Deeply softening.', safeFor: 'Dry, Normal (may be heavy for Oily)' },
+          { name: 'Glycerin', benefit: 'Budget-friendly humectant that draws water into the skin from the environment.', safeFor: 'All skin types' },
+          { name: 'Squalane', benefit: 'Lightweight oil that mimics skin\'s own oils. Non-greasy, deeply moisturizing.', safeFor: 'All skin types' },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'beginner-skincare-routine-india',
+    slug: 'beginner-skincare-routine-india',
+    title: 'The Beginner\'s Guide to Skincare in India (Start Here)',
+    subtitle: 'No overwhelming 10-step routines. Just 3 steps that actually make a difference for Indian skin.',
+    category: 'beginner',
+    tags: ['beginner', 'India', 'skincare routine', 'featured', 'trending'],
+    skinTypes: ['Dry', 'Oily', 'Combination', 'Sensitive', 'Normal'],
+    readTime: '5 min read',
+    publishedAt: '2026-03-15',
+    author: { name: 'Dr. Sahista Mirza', title: 'Founder & Skincare Formulator', avatar: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=200&q=80' },
+    coverImage: 'https://images.unsplash.com/photo-1619451334792-150fd785ee74?w=800&q=80',
+    excerpt: 'Starting skincare is overwhelming. We make it simple — just 3 products, twice a day, consistently. That\'s it. This guide is for absolute beginners who want results without the confusion.',
+    isFeatured: true,
+    isTrending: true,
+    metaTitle: 'Beginner Skincare Routine India | ZaraBeauty Complete Guide',
+    metaDescription: 'Start your skincare journey with this simple 3-step routine for Indian skin. No overwhelm — just cleanse, moisturize, SPF. Beginner-friendly guide.',
+    relatedProductIds: [4, 2, 6, 1],
+    sections: [
+      {
+        type: 'text',
+        heading: 'The Only 3 Steps You Actually Need',
+        content: 'Forget 10-step K-beauty routines for now. If you\'re starting from zero, three steps done consistently will transform your skin more than 10 steps done sporadically. Master the basics, then layer on.',
+      },
+      {
+        type: 'checklist',
+        heading: '✅ Your Starter 3-Step Routine',
+        items: [
+          { step: 1, label: 'CLEANSE — Twice a Day', tip: 'Gentle, sulfate-free cleanser. Removes dirt, sunscreen, and pollution. Takes 60 seconds.' },
+          { step: 2, label: 'MOISTURIZE — Twice a Day', tip: 'Pick one based on your skin type: gel for oily, cream for dry. Apply to damp skin.' },
+          { step: 3, label: 'SPF — Every Single Morning', tip: 'This is non-negotiable. SPF prevents 90% of premature aging and keeps hyperpigmentation from getting worse.' },
+        ],
+      },
+      {
+        type: 'text',
+        heading: 'When to Add More Steps',
+        content: 'After 8 weeks of consistency with your 3-step routine, your skin will tell you what it needs next. Want to brighten? Add Vitamin C. Want smoother texture? Add a gentle AHA/BHA toner. But only add ONE thing at a time so you can track what\'s working.',
+      },
+      {
+        type: 'faq',
+        heading: 'Beginner FAQs',
+        items: [
+          { q: 'At what age should I start skincare?', a: 'A basic cleanser + moisturizer + SPF routine is ideal from your early teens. Anti-aging actives like retinol are best introduced in your mid-20s.' },
+          { q: 'Do I need a different routine for day and night?', a: 'Yes, slightly. SPF only in the morning (no need at night). You can use actives like retinol and AHAs only at night.' },
+          { q: 'Is expensive skincare always better?', a: 'Absolutely not. Ingredients are what matter, not price. Many budget products use the same actives as luxury brands.' },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'anti-aging-skincare-guide-india',
+    slug: 'anti-aging-skincare-guide-india',
+    title: 'Anti-Aging Skincare Guide for Indian Women in Their 30s',
+    subtitle: 'What actually works, what\'s overhyped, and how to build a routine that holds time back.',
+    category: 'anti-aging',
+    tags: ['anti-aging', 'retinol', 'India', '30s'],
+    skinTypes: ['Dry', 'Normal', 'Combination'],
+    readTime: '10 min read',
+    publishedAt: '2026-03-01',
+    author: { name: 'Dr. Sahista Mirza', title: 'Founder & Skincare Formulator', avatar: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=200&q=80' },
+    coverImage: 'https://images.unsplash.com/photo-1599305090598-fe179d501227?w=800&q=80',
+    excerpt: 'In your 30s, collagen production starts to slow down. The good news: it\'s the perfect time to start preventative skincare that will make a real difference by your 40s and 50s.',
+    isFeatured: false,
+    isTrending: false,
+    metaTitle: 'Anti-Aging Skincare Guide India | ZaraBeauty for 30s',
+    metaDescription: 'Science-backed anti-aging skincare for Indian women in their 30s. Learn about retinol, peptides, and SPF for younger-looking skin.',
+    relatedProductIds: [5, 1, 2, 13],
+    sections: [
+      {
+        type: 'text',
+        heading: 'The Real Causes of Aging Skin',
+        content: 'About 80% of visible skin aging is caused by UV exposure (photoaging). The remaining 20% is intrinsic — genetics and time. This means SPF alone is your most powerful anti-aging tool. Everything else builds on this foundation.',
+      },
+      {
+        type: 'ingredient-card',
+        heading: '🧬 Proven Anti-Aging Ingredients',
+        ingredients: [
+          { name: 'Retinol (Vitamin A)', benefit: 'Gold standard for anti-aging. Speeds cell turnover, stimulates collagen, reduces wrinkles.', safeFor: 'All types (start low 0.025%, not during pregnancy)' },
+          { name: 'Peptides', benefit: 'Signal skin to produce more collagen. Gentler alternative to retinol.', safeFor: 'All skin types' },
+          { name: 'Vitamin C', benefit: 'Antioxidant that protects from free radical damage and stimulates collagen.', safeFor: 'Most types. Sensitive may prefer Vitamin C derivative (MAP)' },
+          { name: 'SPF (Broad Spectrum)', benefit: 'Prevents UV-induced collagen breakdown. The single best anti-aging investment.', safeFor: 'All skin types' },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'summer-skincare-india',
+    slug: 'summer-skincare-india',
+    title: 'Summer Skincare Survival Guide for Indian Summer (March–June)',
+    subtitle: 'Protect your skin from 45°C heat, UV rays, and pollution without feeling gross and greasy.',
+    category: 'seasonal',
+    tags: ['summer', 'India', 'SPF', 'oily skin', 'seasonal'],
+    skinTypes: ['Oily', 'Combination', 'Normal', 'Sensitive'],
+    readTime: '6 min read',
+    publishedAt: '2026-03-12',
+    author: { name: 'Dr. Sahista Mirza', title: 'Founder & Skincare Formulator', avatar: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=200&q=80' },
+    coverImage: 'https://images.unsplash.com/photo-1526797890073-8676e9b9ac93?w=800&q=80',
+    excerpt: 'Indian summers are brutal on skin. The combination of extreme UV exposure, sweat, and humidity creates a perfect storm for breakouts, tanning, and dehydration — all at once.',
+    isFeatured: false,
+    isTrending: true,
+    metaTitle: 'Summer Skincare Routine India | ZaraBeauty Summer Guide',
+    metaDescription: 'The ultimate summer skincare guide for Indian skin. UV protection, lightweight moisturizers, and anti-sweat routines for March-June heat.',
+    relatedProductIds: [6, 3, 4, 2],
+    sections: [
+      {
+        type: 'text',
+        heading: 'What Summer Does to Indian Skin',
+        content: 'The UV Index in India during summer reaches 10–12 (extreme). At this level, unprotected skin starts burning in under 10 minutes. Combine this with sweat dissolving your sunscreen every 2 hours, and the challenge becomes clear. This guide covers exactly how to stay protected all day.',
+      },
+      {
+        type: 'checklist',
+        heading: '☀️ Summer Skincare Rules',
+        items: [
+          { step: 1, label: 'Lightweight, Non-Greasy SPF 50+', tip: 'Fluid or drop-texture sunscreens feel invisible on skin. Apply 15 minutes before stepping out.' },
+          { step: 2, label: 'Reapply Sunscreen Every 2 Hours', tip: 'Use a sunscreen mist or powder SPF for touch-ups over makeup.' },
+          { step: 3, label: 'Switch to Gel Moisturizer', tip: 'Heavy creams feel suffocating in summer. Gel-water textures hydrate without the weight.' },
+          { step: 4, label: 'Double Cleanse at Night', tip: 'SPF + sweat + pollution requires a thorough removal. Start with micellar water or oil cleanser.' },
+          { step: 5, label: 'Add a Vitamin C Serum (AM)', tip: 'Neutralizes free radical damage from UV. Brightens sun-induced tan over time.' },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'niacinamide-guide',
+    slug: 'niacinamide-complete-guide',
+    title: 'Niacinamide: The One Ingredient Everyone Should Be Using',
+    subtitle: 'It minimizes pores, controls oil, fades dark spots, AND strengthens your barrier. This is your complete guide.',
+    category: 'ingredients',
+    tags: ['niacinamide', 'ingredients', 'pores', 'brightening'],
+    skinTypes: ['Oily', 'Combination', 'Dry', 'Sensitive', 'Normal'],
+    readTime: '7 min read',
+    publishedAt: '2026-02-28',
+    author: { name: 'Dr. Sahista Mirza', title: 'Founder & Skincare Formulator', avatar: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=200&q=80' },
+    coverImage: 'https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=800&q=80',
+    excerpt: 'Niacinamide (Vitamin B3) might be the single most versatile skincare ingredient available. Works for ALL skin types, has almost no side effects, and addresses 10 different skin concerns at once.',
+    isFeatured: false,
+    isTrending: true,
+    metaTitle: 'Niacinamide Complete Guide | ZaraBeauty Ingredient Guide',
+    metaDescription: 'Everything you need to know about Niacinamide (Vitamin B3) — benefits, how to use it, what to combine it with, and the best niacinamide products.',
+    relatedProductIds: [3, 1, 2, 6],
+    sections: [
+      {
+        type: 'text',
+        heading: 'What Is Niacinamide?',
+        content: 'Niacinamide is the active form of Vitamin B3. Unlike many skincare actives with a narrow benefit, Niacinamide is a multi-tasking powerhouse: it regulates sebum, minimizes pores, fades hyperpigmentation, strengthens the skin barrier, soothes inflammation, and improves skin texture — all at once. The clinical studies backing these benefits are among the most robust in dermatology.',
+      },
+      {
+        type: 'ingredient-card',
+        heading: '🧬 What Niacinamide Does for Your Skin',
+        ingredients: [
+          { name: 'Sebum Regulation', benefit: 'Reduces oil production at the sebaceous gland level — 5–10% concentration effective', safeFor: 'Oily, Combination' },
+          { name: 'Pore Minimization', benefit: 'Keeps pores clear and reduces their visible size over consistent use', safeFor: 'All types' },
+          { name: 'Hyperpigmentation', benefit: 'Inhibits melanosome transfer — fades dark spots and post-acne marks', safeFor: 'All types, all skin tones' },
+          { name: 'Barrier Strengthening', benefit: 'Stimulates ceramide and fatty acid production in the skin', safeFor: 'All types especially Sensitive, Dry' },
+        ],
+      },
+      {
+        type: 'faq',
+        heading: 'Common Niacinamide Questions',
+        items: [
+          { q: 'Can I use Niacinamide with Vitamin C?', a: 'Yes — the myth that they cancel each other out is outdated. Modern, stable Vitamin C formulations work fine with Niacinamide.' },
+          { q: 'What percentage of Niacinamide should I use?', a: '5% is the sweet spot for most people. 10% is fine for oily skin. Above 10% may cause flushing in sensitive skin.' },
+          { q: 'How long to see results from Niacinamide?', a: 'Sebum control in 2–4 weeks. Pore size in 4–8 weeks. Dark spot fading in 8–12 weeks.' },
+        ],
+      },
+    ],
+  },
+]
+
+// Helper: Get articles by skin type from quiz profile
+export function getPersonalizedArticles(quizProfile) {
+  if (!quizProfile?.skinType) return articles.filter(a => a.isFeatured)
+  return articles.filter(a => a.skinTypes.includes(quizProfile.skinType)).slice(0, 6)
+}
+
+// Helper: Get related articles by category
+export function getRelatedArticles(currentId, category) {
+  return articles
+    .filter(a => a.id !== currentId && a.category === category)
+    .slice(0, 3)
+}
+
+export const featuredArticles = articles.filter(a => a.isFeatured)
+export const trendingArticles = articles.filter(a => a.isTrending)

@@ -15,6 +15,7 @@ const Cart           = lazy(() => import('./pages/Cart'))
 const Wishlist       = lazy(() => import('./pages/Wishlist'))
 const Login          = lazy(() => import('./pages/Login'))
 const BeautyJournal  = lazy(() => import('./pages/BeautyJournal'))
+const ArticleDetail  = lazy(() => import('./pages/ArticleDetail'))
 const Checkout       = lazy(() => import('./pages/Checkout'))
 const BeautyQuiz     = lazy(() => import('./pages/BeautyQuiz'))
 const OrderHistory   = lazy(() => import('./pages/OrderHistory'))
@@ -101,6 +102,7 @@ export default function App() {
           <Route path="/support"         element={<Layout><Page el={SupportCenter} /></Layout>} />
           <Route path="/beauty-quiz"     element={<Layout><Page el={BeautyQuiz} /></Layout>} />
           <Route path="/beauty-journal"  element={<Layout><Page el={BeautyJournal} /></Layout>} />
+          <Route path="/beauty-journal/:slug" element={<Layout><Page el={ArticleDetail} /></Layout>} />
           <Route path="/about"           element={<Layout><Page el={About} /></Layout>} />
           <Route path="/contact"         element={<Layout><Page el={Contact} /></Layout>} />
           <Route path="/track-order"     element={<Layout><Page el={TrackOrder} /></Layout>} />
