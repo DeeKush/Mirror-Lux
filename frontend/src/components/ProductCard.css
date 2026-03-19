@@ -33,6 +33,9 @@
   box-shadow: var(--shadow-sm);
   transition: transform var(--transition), box-shadow var(--transition);
   animation: fadeUp .5s ease forwards;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
 }
 
 .product-card:hover {
@@ -102,6 +105,9 @@
 
 .card-info {
   padding: 1rem 1rem .9rem;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
 }
 
 .card-meta {
@@ -159,6 +165,7 @@
   align-items: center;
   justify-content: space-between;
   margin-bottom: 0.6rem;
+  margin-top: auto;
 }
 
 .price-group {

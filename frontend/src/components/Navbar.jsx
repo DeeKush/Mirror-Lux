@@ -108,10 +108,10 @@ export default function Navbar() {
   }, [searchQuery])
 
   const runSearch = (value) => {
-    const corrected = fuzzyNormalize(value, allSearchCandidates)
-    if (!corrected) return
-    addSearchHistory(corrected)
-    navigate(`/products?search=${encodeURIComponent(corrected)}`)
+    const term = value?.trim()
+    if (!term) return
+    addSearchHistory(term)
+    navigate(`/products?search=${encodeURIComponent(term)}`)
     setSearchQuery('')
     setSearchOpen(false)
     setSearchSuggestionsOpen(false)
@@ -206,9 +206,8 @@ export default function Navbar() {
                 onFocus={() => setSearchSuggestionsOpen(true)}
                 onBlur={() => {
                   window.setTimeout(() => {
-                    if (!searchQuery) setSearchOpen(false)
                     setSearchSuggestionsOpen(false)
-                  }, 120)
+                  }, 150)
                 }}
               />
               <button type="submit" className="search-submit" aria-label="Search">

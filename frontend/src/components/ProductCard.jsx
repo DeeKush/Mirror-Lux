@@ -77,7 +77,6 @@ export default function ProductCard({ product, style }) {
 
         <div className="card-rating">
           <StarRating rating={reviewStats.rating} />
-          <span className="review-count">({reviewStats.reviews})</span>
         </div>
 
         <div className="card-footer">

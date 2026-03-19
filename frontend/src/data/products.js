@@ -137,7 +137,7 @@ const seedProducts = [
     category: "haircare",
     subCategory: "shampoo",
     price: 22,
-    originalPrice: 28,
+    originalPrice: 30,
     rating: 4.7,
     reviews: 178,
     stock: 50,

@@ -120,13 +120,15 @@ export default function Products() {
       list = list.filter(p => p.category === filters.category)
     }
     if (filters.search) {
-      const q = filters.search.toLowerCase()
-      list = list.filter(p =>
-        p.name.toLowerCase().includes(q) ||
-        p.brand.toLowerCase().includes(q) ||
-        p.category.toLowerCase().includes(q) ||
-        p.tags.some(tag => tag.toLowerCase().includes(q))
-      )
+      const q = normalizeSearchTerm(filters.search)
+      if (q) {
+        list = list.filter(p =>
+          p.name.toLowerCase().includes(q) ||
+          p.brand.toLowerCase().includes(q) ||
+          p.category.toLowerCase().includes(q) ||
+          p.tags.some(tag => tag.toLowerCase().includes(q))
+        )
+      }
     }
 
     if (filters.brand !== 'all') {
@@ -259,7 +261,7 @@ export default function Products() {
                 type="text"
                 placeholder="Search..."
                 value={filters.search}
-                onChange={e => setFilter('search', normalizeSearchTerm(e.target.value))}
+                onChange={e => setFilter('search', e.target.value)}
               />
             </div>
             {/* Sort */}

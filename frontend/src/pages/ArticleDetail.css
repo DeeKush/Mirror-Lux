@@ -154,8 +154,6 @@ body.theme-dark .ad-science-badge {
 .ad-science-badge p { margin: 0; line-height: 1.6; }
 
 /* ── Article Sections ── */
-.article-section { }
-
 .article-section h2 {
   font-size: clamp(1.15rem, 2vw, 1.4rem);
   color: var(--gray-900);
@@ -362,8 +360,8 @@ body.theme-dark .ad-shop-routine { background: #1f2128; border-color: rgba(255,2
 
 .ad-products-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 1.25rem 1rem;
   margin-bottom: 1.25rem;
 }
 
@@ -560,6 +558,7 @@ body.theme-dark .ad-sidebar-card h3 { color: var(--gray-100); }
   line-height: 1.4;
   display: -webkit-box;
   -webkit-line-clamp: 2;
+  line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
   transition: color 0.2s;
@@ -672,6 +671,7 @@ body.theme-dark .ad-related-card { background: #1f2128; border-color: rgba(255,2
   color: var(--gray-800);
   display: -webkit-box;
   -webkit-line-clamp: 3;
+  line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
   margin: 0;
@@ -736,7 +736,7 @@ body.theme-dark .ad-sticky-cta { background: #1f2128; border-color: rgba(255,255
 @media (max-width: 768px) {
   .ad-hero__image { aspect-ratio: 16/9; }
   .ad-hero__inner { padding: 2rem 0 1.5rem; }
-  .ad-products-grid { grid-template-columns: 1fr; }
+  .ad-products-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
   .ingredient-grid { grid-template-columns: 1fr; }
   .ad-related-grid { grid-template-columns: 1fr; }
   .ad-sidebar { grid-template-columns: 1fr; }
