@@ -1,15 +1,16 @@
 {
   "name": "zarabeauty",
-  "version": "1.0.0",
-  "description": "ZaraBeauty - Modern Beauty & Skincare E-Commerce",
+  "version": "1.2.0",
+  "description": "ZaraBeauty Studio — AI-powered luxury beauty & skincare e-commerce platform for India",
+  "homepage": "https://zarabeautystudio.shop",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview"
   },
-  "keywords": [],
-  "author": "",
+  "keywords": ["beauty", "skincare", "e-commerce", "react", "vite", "india", "virtual-try-on", "AI"],
+  "author": "TheTaheer1",
   "license": "ISC",
   "dependencies": {
     "@google/generative-ai": "^0.24.1",
