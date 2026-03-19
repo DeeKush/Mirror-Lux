@@ -9,3 +9,20 @@ yarn-error.log*
 pnpm-debug.log*
 coverage/
 *.local
+
+# IDE
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+
+# OS
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Temp / Debug
+build_error.txt
+check-error.js
