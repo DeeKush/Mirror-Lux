@@ -244,7 +244,10 @@ export default function Products() {
       <div className="products-header">
         <div className="container products-header-inner">
           <div>
-            <h1>
+            <h1
+              style={{ cursor: 'pointer', textDecoration: 'underline' }}
+              onClick={() => setCurrentPage(1)}
+            >
               {filters.category !== 'all'
                 ? categories.find(c => c.id === filters.category)?.label || 'Products'
                 : 'All Products'}

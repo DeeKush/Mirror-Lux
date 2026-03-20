@@ -396,19 +396,20 @@ body.theme-dark .pagination-page.active {
 
 .pagination-btn,
 .pagination-page {
-  min-height: 42px;
+  min-height: 32px;
+  min-width: 32px;
   border: 1px solid var(--pink-light);
   border-radius: var(--radius-xl);
   background: var(--white);
   color: var(--gray-800);
-  padding: 0 .95rem;
-  font-size: .85rem;
+  padding: 0 0.6rem;
+  font-size: 0.8rem;
   font-weight: 600;
   transition: all var(--transition);
 }
 
 .pagination-page {
-  min-width: 42px;
+  min-width: 32px;
   padding: 0;
 }
 
@@ -747,13 +748,30 @@ body.theme-dark .pagination-page.active {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1rem;
   }
+    .pagination {
+      gap: .6rem;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .pagination::-webkit-scrollbar {
+      display: none;
+    }
+    .pagination-pages {
+      flex-wrap: nowrap;
+    }
   .pagination {
     gap: .6rem;
   }
   .pagination-btn {
-    min-height: 40px;
-    padding: 0 .8rem;
-    font-size: .8rem;
+    min-height: 28px;
+    min-width: 28px;
+    padding: 0 0.4rem;
+    font-size: 0.7rem;
+  }
+  .pagination-page {
+    min-width: 28px;
+    font-size: 0.7rem;
   }
   .search-history-row {
     padding-top: 1rem;
