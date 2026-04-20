@@ -6,7 +6,7 @@ import ProductCard from '../components/ProductCard'
 import { formatINR } from '../utils/currency'
 import { applyImageFallback } from '../utils/media'
 import { getInventoryMeta } from '../services/inventoryService'
-import VirtualLipTryOn from '../components/VirtualLipTryOn'
+import VirtualTryOnStudio from '../components/VirtualTryOnStudio'
 import { ProductDetailSkeleton } from '../components/Skeleton'
 import './ProductDetail.css'
 
@@ -415,7 +415,7 @@ export default function ProductDetail() {
               })}>
                 {cameraOn ? 'Close Virtual Try-On' : 'Try On Virtually'}
               </button>
-              <VirtualLipTryOn shadeSuggestion={shadeSuggestion} isActive={cameraOn} />
+              <VirtualTryOnStudio shadeSuggestion={shadeSuggestion} isActive={cameraOn} />
             </div>
           )}
         </div>

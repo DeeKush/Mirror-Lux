@@ -26,7 +26,7 @@ const shadeColorMap = {
   'Universal Glow': '#ff0033' // Default red
 };
 
-export default function VirtualLipTryOn({ shadeSuggestion, isActive }) {
+export default function VirtualTryOnStudio({ shadeSuggestion, isActive }) {
   const videoRef = useRef(null);
   const canvasRef = useRef(null);
   const [model, setModel] = useState(null);
