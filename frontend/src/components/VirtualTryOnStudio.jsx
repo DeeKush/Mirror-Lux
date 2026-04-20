@@ -33,6 +33,7 @@ export default function VirtualTryOnStudio({ shadeSuggestion, isActive }) {
   const [isReady, setIsReady] = useState(false);
   const [hasStartedDetection, setHasStartedDetection] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
+  const [tryOnMode, setTryOnMode] = useState('Earrings');
   const animationRef = useRef(null);
   const shadeColor = shadeColorMap[shadeSuggestion] || '#d42a3a';
   const shadeColorRef = useRef(shadeColor);
@@ -212,6 +213,20 @@ export default function VirtualTryOnStudio({ shadeSuggestion, isActive }) {
       aspectRatio: '4/3',
       backgroundColor: '#f5f5f5'
     }}>
+      <div style={{ display: 'flex', justifyContent: 'center', gap: '10px', padding: '10px', background: '#fff', zIndex: 11, position: 'absolute', top: 0, width: '100%' }}>
+        <button 
+          onClick={() => setTryOnMode('Earrings')}
+          style={{ padding: '6px 12px', border: 'none', background: tryOnMode === 'Earrings' ? '#d42a3a' : '#eee', color: tryOnMode === 'Earrings' ? '#fff' : '#333', borderRadius: '16px', cursor: 'pointer', fontWeight: 600, fontSize: '14px' }}
+        >
+          Earrings
+        </button>
+        <button 
+          onClick={() => setTryOnMode('Necklace')}
+          style={{ padding: '6px 12px', border: 'none', background: tryOnMode === 'Necklace' ? '#d42a3a' : '#eee', color: tryOnMode === 'Necklace' ? '#fff' : '#333', borderRadius: '16px', cursor: 'pointer', fontWeight: 600, fontSize: '14px' }}
+        >
+          Necklace
+        </button>
+      </div>
       {errorMsg ? (
         <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#ff4d4f', padding: '20px', textAlign: 'center', zIndex: 10 }}>{errorMsg}</div>
       ) : (!isReady || !hasStartedDetection) ? (
