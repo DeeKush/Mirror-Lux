@@ -167,7 +167,7 @@ MirrorLux/
 │   │   │   ├── Footer.jsx
 │   │   │   ├── ProductCard.jsx
 │   │   │   ├── MobileBottomNav.jsx
-│   │   │   ├── VirtualLipTryOn.jsx
+│   │   │   ├── VirtualTryOnStudio.jsx
 │   │   │   └── Skeleton.jsx
 │   │   ├── context/
 │   │   │   └── StoreContext.jsx   # Global state (cart, auth, wishlist, orders)
@@ -253,7 +253,7 @@ Open the generated `*.trycloudflare.com` URL on your phone. No account required.
 
 ## 🧠 AI Try-On: Technical Deep Dive
 
-The Virtual Lip Try-On pipeline:
+The Real-Time Jewelry Try-On Studio powered by MediaPipe FaceMesh pipeline:
 
 ```
 Webcam Feed (getUserMedia)
@@ -262,15 +262,13 @@ Webcam Feed (getUserMedia)
        ↓
 MediaPipe FaceMesh (TensorFlow.js)
   → Detects 468 facial landmarks at ~60 FPS
-  → Filters for OUTER_LIPS (indices 0-39)
-  → Filters for INNER_LIPS (indices 40-79)
+  → Maps Ear and Jawline anchors
        ↓
 HTML5 <canvas> (absolutley layered over video)
-  → ctx.beginPath() traces polygon from extracted landmark coords
-  → Fills with chosen HEX shade + globalAlpha for blending
-  → requestAnimationFrame loop — non-blocking, GPU-accelerated
+  → Renders 2D Augmented Jewelry Assets
+  → Tracks frame-by-frame with scaling
        ↓
-Rendered Lip Try-On Overlay (real-time, browser-native)
+Rendered Jewelry Try-On Overlay (real-time, browser-native)
 ```
 
 **Key Optimizations:**
