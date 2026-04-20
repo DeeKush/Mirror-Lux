@@ -20,9 +20,9 @@
 
 ## 📖 Overview
 
-**MirrorLux** is a fully-featured, production-grade beauty and cosmetics e-commerce platform specifically crafted for the Indian market. It combines a Sephora-grade shopping experience with breakthrough browser-native AI features — including a **real-time Virtual Lip Try-On** powered by Google MediaPipe — all without requiring a mobile app download.
+**MirrorLux** is a browser-based AI jewelry virtual try-on platform that allows users to preview earrings and necklaces in real time using their webcam without installing any mobile application.
 
-Built from the ground up using **React 19 + Vite**, MirrorLux delivers sub-second navigation, an immersive admin control panel, and a recommendation engine that personalizes the storefront for every shopper.
+Built using React, Vite, and MediaPipe FaceMesh, MirrorLux tracks 468 facial landmarks per frame and renders augmented jewelry overlays aligned to ear and jawline anchor points directly inside the browser.
 
 ---
 
