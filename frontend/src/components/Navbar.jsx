@@ -145,6 +145,7 @@ export default function Navbar() {
   const navLinks = [
     { to: '/', label: 'Home' },
     { to: '/products', label: 'Shop' },
+    { to: '/try-on', label: 'Try-On Studio' },
     { to: '/beauty-quiz', label: 'Beauty Quiz' },
     { to: '/orders', label: 'Orders' },
     { to: '/support', label: 'Support' },
