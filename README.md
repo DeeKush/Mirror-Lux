@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="https://img.shields.io/badge/ZaraBeauty-E07A95?style=for-the-badge&logo=leaflet&logoColor=white" alt="ZaraBeauty" height="40" />
+<img src="https://img.shields.io/badge/MirrorLux-E07A95?style=for-the-badge&logo=leaflet&logoColor=white" alt="MirrorLux" height="40" />
 
-# ZaraBeauty 💄✨
+# MirrorLux 💄✨
 
 **A luxury, AI-powered beauty e-commerce experience — built for the Indian market.**
 
@@ -20,16 +20,16 @@
 
 ## 📖 Overview
 
-**ZaraBeauty** is a fully-featured, production-grade beauty and cosmetics e-commerce platform specifically crafted for the Indian market. It combines a Sephora-grade shopping experience with breakthrough browser-native AI features — including a **real-time Virtual Lip Try-On** powered by Google MediaPipe — all without requiring a mobile app download.
+**MirrorLux** is a fully-featured, production-grade beauty and cosmetics e-commerce platform specifically crafted for the Indian market. It combines a Sephora-grade shopping experience with breakthrough browser-native AI features — including a **real-time Virtual Lip Try-On** powered by Google MediaPipe — all without requiring a mobile app download.
 
-Built from the ground up using **React 19 + Vite**, ZaraBeauty delivers sub-second navigation, an immersive admin control panel, and a recommendation engine that personalizes the storefront for every shopper.
+Built from the ground up using **React 19 + Vite**, MirrorLux delivers sub-second navigation, an immersive admin control panel, and a recommendation engine that personalizes the storefront for every shopper.
 
 ---
 
 ## ✨ Features
 
 ### 🤳 AI-Powered Virtual Try-On _(USP)_
-> The most technically advanced feature — unique to ZaraBeauty.
+> The most technically advanced feature — unique to MirrorLux.
 
 - **Real-Time Lip Shade Preview** directly in the browser using the device webcam — no app required.
 - Powered by **Google MediaPipe FaceMesh via TensorFlow.js**, tracking **80+ lip boundary landmarks** per frame.
@@ -152,7 +152,7 @@ Built from the ground up using **React 19 + Vite**, ZaraBeauty delivers sub-seco
 ## 📁 Project Structure
 
 ```
-ZaraBeauty/
+MirrorLux/
 ├── frontend/
 │   ├── public/              # Static assets (favicon, PWA icons)
 │   ├── src/
@@ -213,8 +213,8 @@ ZaraBeauty/
 
 **1. Clone the repository**
 ```bash
-git clone https://github.com/TheTaheer1/ZaraBeauty.git
-cd ZaraBeauty
+git clone https://github.com/TheTaheer1/MirrorLux.git
+cd MirrorLux
 ```
 
 **2. Install frontend dependencies**

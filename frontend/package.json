@@ -1,8 +1,8 @@
 {
-  "name": "zarabeauty",
+  "name": "mirrorlux",
   "version": "1.2.0",
-  "description": "ZaraBeauty Studio — AI-powered luxury beauty & skincare e-commerce platform for India",
-  "homepage": "https://zarabeautystudio.shop",
+  "description": "MirrorLux Studio — AI-powered luxury beauty & skincare e-commerce platform for India",
+  "homepage": "https://mirrorluxstudio.shop",
   "type": "module",
   "scripts": {
     "dev": "vite",

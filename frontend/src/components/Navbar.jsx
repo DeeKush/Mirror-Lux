@@ -175,7 +175,7 @@ export default function Navbar() {
         {/* Logo */}
         <Link to="/" className="navbar-logo" onClick={handleLogoClick}>
           <Flower size={28} weight="duotone" className="logo-icon" color="#D8A48F" />
-          <span className="logo-text">ZaraBeauty</span>
+          <span className="logo-text">MirrorLux</span>
         </Link>
 
         {/* Desktop Nav */}

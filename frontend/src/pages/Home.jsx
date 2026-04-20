@@ -43,7 +43,7 @@ export default function Home() {
           avatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=200&q=80', // generic nice avatar
           rating: review.rating,
           text: review.text,
-          product: product ? product.name : 'ZaraBeauty Care',
+          product: product ? product.name : 'MirrorLux Care',
         }
       })
       .slice(0, 4) // max 4 real reviews
@@ -174,11 +174,11 @@ export default function Home() {
           </div>
           <div className="founder-content">
             <span className="badge badge-gold">Founder's Note</span>
-            <h2>"I built ZaraBeauty because I couldn't find skincare that felt luxurious but was still gentle enough for Indian weather."</h2>
+            <h2>"I built MirrorLux because I couldn't find skincare that felt luxurious but was still gentle enough for Indian weather."</h2>
             <p>Most premium products I tried either melted off in the humidity or stripped my skin barrier. I wanted textures that actually sink in, active ingredients that perform without irritation, and scents that feel like a ritual. Everything here is tested, loved, and approved by our team before it reaches your vanity.</p>
             <div className="founder-sig">
               <span className="sig-name">Sahista</span>
-              <span className="sig-title">Founder, ZaraBeauty</span>
+              <span className="sig-title">Founder, MirrorLux</span>
             </div>
           </div>
         </div>
