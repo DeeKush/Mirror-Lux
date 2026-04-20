@@ -7,26 +7,8 @@ import '@tensorflow/tfjs-backend-webgl';
 const OUTER_LIPS = [61, 146, 91, 181, 84, 17, 314, 405, 321, 375, 291, 409, 270, 269, 267, 0, 37, 39, 40, 185];
 const INNER_LIPS = [78, 95, 88, 178, 87, 14, 317, 402, 318, 324, 308, 415, 310, 311, 312, 13, 82, 81, 80, 191];
 
-const shadeColorMap = {
-  'Porcelain Rose': '#ff7bb4', // bright cool pink
-  'Ivory Gold': '#ffba94', // warm peach
-  'Fair Linen': '#f2aaa2', // neutral 
-  'Petal Beige': '#f56291', // medium cool pink
-  'Honey Light': '#fa8d57', // warm honey
-  'Soft Beige': '#ebb5ab', // neutral 
-  'Golden Beige': '#d6366b', // deeper cool berry
-  'Warm Sand': '#d45617', // warm orange-brick
-  'Natural Beige': '#c77874', // dusty neutral rose
-  'Caramel Rose': '#ab154a', // dark cool plum
-  'Sun Tan': '#b33e04', // warm rust
-  'Tan Neutral': '#9c3933', // neutral brick
-  'Cocoa Cool': '#800029', // deep cool maroon
-  'Rich Amber': '#a13000', // vibrant warm amber
-  'Espresso Neutral': '#4d1e1e', // espresso neutral
-  'Universal Glow': '#ff0033' // Default red
-};
 
-export default function VirtualTryOnStudio({ shadeSuggestion, isActive }) {
+export default function VirtualTryOnStudio({ isActive }) {
   const videoRef = useRef(null);
   const canvasRef = useRef(null);
   const [model, setModel] = useState(null);
@@ -35,12 +17,6 @@ export default function VirtualTryOnStudio({ shadeSuggestion, isActive }) {
   const [errorMsg, setErrorMsg] = useState('');
   const [tryOnMode, setTryOnMode] = useState('Earrings');
   const animationRef = useRef(null);
-  const shadeColor = shadeColorMap[shadeSuggestion] || '#d42a3a';
-  const shadeColorRef = useRef(shadeColor);
-
-  // Sync ref synchronously so the drawing loop gets the new color instantly
-  shadeColorRef.current = shadeColor;
-
   useEffect(() => {
     let active = true;
     const loadModel = async () => {
@@ -116,7 +92,7 @@ export default function VirtualTryOnStudio({ shadeSuggestion, isActive }) {
   }, [isActive]);
 
   useEffect(() => {
-    if (!isReady || !model || !isActive || !shadeColor) return;
+    if (!isReady || !model || !isActive) return;
 
     const video = videoRef.current;
     const canvas = canvasRef.current;
@@ -176,8 +152,9 @@ export default function VirtualTryOnStudio({ shadeSuggestion, isActive }) {
             }
             ctx.closePath();
 
-            ctx.fillStyle = shadeColorRef.current;
-            ctx.globalAlpha = 0.55; // 0.55 alpha with Normal blend mode to ensure vibrant visibility
+            // Placeholder for AR Overlay Modules rendering
+            ctx.fillStyle = 'rgba(0,0,0,0)'; // Hide lip mask logic as it's no longer used
+            ctx.globalAlpha = 0;
             ctx.fill('evenodd');
           } else {
              if (loopCount % 60 === 0) console.log("[VirtualTryOn] No faces detected in this frame.");
@@ -274,8 +251,7 @@ export default function VirtualTryOnStudio({ shadeSuggestion, isActive }) {
           gap: '8px',
           boxShadow: '0 2px 8px rgba(0,0,0,0.1)'
       }}>
-          <span style={{ width: '12px', height: '12px', borderRadius: '50%', background: shadeColor, display: 'inline-block' }}></span>
-          {shadeSuggestion}
+          <span>Jewelry Mode: {tryOnMode}</span>
       </div>
     </div>
   );
