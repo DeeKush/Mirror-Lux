@@ -31,12 +31,11 @@ Built using React, Vite, and MediaPipe FaceMesh, MirrorLux tracks 468 facial lan
 ### 🤳 AI-Powered Virtual Try-On _(USP)_
 > The most technically advanced feature — unique to MirrorLux.
 
-- **Real-Time Lip Shade Preview** directly in the browser using the device webcam — no app required.
-- Powered by **Google MediaPipe FaceMesh via TensorFlow.js**, tracking **80+ lip boundary landmarks** per frame.
-- Extracts `OUTER_LIPS` and `INNER_LIPS` polygons and overlays custom **HEX shade composites** in real-time.
-- Runs a `requestAnimationFrame` loop achieving **60+ FPS** tracking with zero UI thread blocking.
-- **Undertone-Aware Shade Recommender** — automatically suggests shades like *Espresso Neutral* or *Porcelain Rose* based on the user's skin undertone and depth.
-- Iris landmark detection is intentionally disabled to dramatically reduce CPU/battery load.
+Real-Time Jewelry Try-On Engine supporting:
+
+• Earrings try-on
+• Necklace try-on
+• Sunglasses try-on (optional)
 
 ---
 
