@@ -495,14 +495,14 @@ export const categories = [
 export const bannerSlides = [
   {
     id: 1,
-    title: "Sahista's Edit",
-    subtitle: "Curated For Indian Weather",
-    description: "Skincare that actually works. No sticky feeling, just hydrated, bouncy skin that thrives in heat and humidity.",
-    cta: "Shop Sahista's Picks",
-    ctaLink: "/products",
-    image: "https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=1400&q=80",
+    title: "Real-Time Jewelry Try-On Studio",
+    subtitle: "Powered by AI",
+    description: "Preview earrings and necklaces in real-time using our revolutionary AI try-on engine. No app installation needed.",
+    cta: "Try It Now",
+    ctaLink: "/try-on",
+    image: "https://images.unsplash.com/photo-1515562141207-7a8efbdbfac8?w=1400&q=80",
     fallback: "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=1400&q=80",
-    badge: "Founder's Choice",
+    badge: "New Feature",
   },
   {
     id: 2,
